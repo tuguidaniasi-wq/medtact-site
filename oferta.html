@@ -6,7 +6,7 @@
 <title>Ofertă de preț — MEDTACT</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=13">
+<link rel="stylesheet" href="assets/style.css?v=14">
 <style>
   body { background: var(--mist); }
   .of-tools { position: sticky; top: 0; z-index: 5; background: var(--navy-deep); padding: 12px 0; }
@@ -132,7 +132,7 @@
   </div>
 </main>
 
-<script src="assets/conversie.js?v=8"></script>
+<script src="assets/conversie.js?v=9"></script>
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function () {
@@ -152,9 +152,7 @@
     .filter(Boolean).map(function (s) { return s.replace(/[&<>]/g, ""); }).join("<br>");
   set("o-curs", c.nume); set("o-durata", "Durată: " + c.durata); set("o-loc", "Locul cursului: " + loc);
   set("o-n", n); set("o-pret", M.leiZec(g.pp)); set("o-val", M.lei(total)); set("o-total", M.lei(total));
-  document.getElementById("o-calc").textContent = g.mare
-    ? "Calcul: grupa de 10 " + M.lei(c.grupa) + (g.peste ? " + " + g.peste + " × " + c.extra + " lei pentru " + (g.peste === 1 ? c.unit + "ul" : M.PL[c.unit]) + " în plus" : "")
-    : "Calcul: " + n + " × " + c.mic + " lei";
+  document.getElementById("o-calc").textContent = "Calcul: " + g.calcul;
   set("o-temei", c.temei);
   set("o-transport", /^ia[sș]i$/i.test(loc.trim()) ? "Deplasarea în Iași este inclusă în preț."
     : "Pentru cursul din " + loc + ", costul deplasării se stabilește la confirmare, în funcție de distanță.");

@@ -13,26 +13,28 @@
     certificate: "https://tuguidaniasi-wq.github.io/medtact-verify/certificates.json"
   };
 
-  // Tarife, aceleași ca pe pagina Cursuri: sub 10 participanți, preț pe om (mic);
-  // de la 10, prețul grupei de 10 (grupa) plus un preț pentru fiecare participant în plus (extra).
+  // Tarife pe trepte cumulate, aceleași ca pe pagina Cursuri: primii 9 participanți la trepte[0],
+  // participanții 10-19 la trepte[1], de la al 20-lea la trepte[2]. Totalul crește cu fiecare participant.
   var CURSURI = {
     angajati: { nume: "Instructaj de prim ajutor pentru angajați", durata: "4-6 ore", unit: "angajat",
-      mic: 199, grupa: 1800, extra: 100,
+      trepte: [199, 150, 100],
       temei: "Pregătirea lucrătorilor desemnați pentru prim ajutor, conform art. 10 din Legea 319/2006 și HG 1425/2006." },
     mobile: { nume: "Prim ajutor pentru echipe mobile și agenți comerciali", durata: "3 ore", unit: "persoană",
-      mic: 149, grupa: 1350, extra: 80,
+      trepte: [149, 100, 80],
       temei: "Curs scurt, concentrat pe urgențele din mașină, de pe drum sau de la client." },
     bls: { nume: "Curs complet BLS-AED", durata: "6 ore", unit: "angajat",
-      mic: 199, grupa: 1800, extra: 100,
+      trepte: [199, 150, 100],
       temei: "Resuscitare, defibrilator, dezobstrucție, urgențe medicale și traumă, după ghidurile ERC 2025." }
   };
 
   var PL = { angajat: "angajați", cursant: "cursanți", "persoană": "persoane" };
 
-  // Prețul unei grupe: totalul crește cu fiecare participant, fără salturi.
+  // Prețul unei grupe pe trepte cumulate, ca tranșele de impozit.
   function pretGrupa(c, k) {
-    var mare = k >= 10, total = mare ? c.grupa + (k - 10) * c.extra : k * c.mic;
-    return { total: total, mare: mare, peste: mare ? k - 10 : 0, pp: Math.round(total / k * 100) / 100 };
+    var n = [Math.min(k, 9), Math.max(0, Math.min(k, 19) - 9), Math.max(0, k - 19)];
+    var total = n[0] * c.trepte[0] + n[1] * c.trepte[1] + n[2] * c.trepte[2];
+    var parti = n.map(function (x, i) { return x ? x + " × " + c.trepte[i] + " lei" : ""; }).filter(Boolean);
+    return { total: total, n: n, treapta: n[2] ? 2 : n[1] ? 1 : 0, calcul: parti.join(" + "), pp: Math.round(total / k * 100) / 100 };
   }
   function leiZec(n) { return n.toLocaleString("ro-RO", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " lei"; }
   function $(s, r) { return (r || document).querySelector(s); }
@@ -241,13 +243,12 @@
       out.total.textContent = lei(g.total);
       out.pp.textContent = leiZec(g.pp);
       out.unit.textContent = "/ " + c.unit + " în medie";
-      var t = $$(".calc-tier", root);
-      if (t[0]) { t[0].classList.toggle("on", !g.mare); $("b", t[0]).textContent = c.mic + " lei / " + c.unit; }
-      if (t[1]) { t[1].classList.toggle("on", g.mare); $("b", t[1]).textContent = lei(c.grupa) + " + " + c.extra + " lei / " + c.unit + " în plus"; }
-      out.hint.textContent = g.mare
-        ? "Grupa de 10: " + lei(c.grupa) + (g.peste ? ", plus " + g.peste + " × " + c.extra + " lei pentru " + (g.peste === 1 ? c.unit + "ul" : PL[c.unit]) + " în plus." : ".")
-        : "De la 10 " + PL[c.unit] + ": " + lei(c.grupa) + " grupa, plus " + c.extra + " lei pentru fiecare " + c.unit + " în plus.";
-      var pct = (Math.min(k, 30) - 0.5) / 30 * 100;
+      $$(".calc-tier", root).forEach(function (t, j) {
+        t.classList.toggle("on", j <= g.treapta);
+        var b = $("b", t); if (b) b.textContent = c.trepte[j] + " lei / " + c.unit;
+      });
+      out.hint.textContent = g.n[0] < k ? "Calcul: " + g.calcul + "." : (c.unit === "persoană" ? "De la a 10-a persoană" : "De la al 10-lea " + c.unit) + ", fiecare costă " + c.trepte[1] + " lei, iar de la " + (c.unit === "persoană" ? "a 20-a" : "al 20-lea") + ", " + c.trepte[2] + " lei.";
+      var pct = Math.min(k, 30) / 30 * 100;
       if (marker) marker.style.left = pct + "%";
       if (+range.value !== Math.min(k, 30)) range.value = Math.min(k, 30);
       root.dataset.total = g.total;
