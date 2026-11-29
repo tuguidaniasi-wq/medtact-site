@@ -622,3 +622,5 @@ form.is-sent input, form.is-sent select, form.is-sent textarea { opacity: .6; }
 .qq input { width: 120px; font: inherit; font-size: 1.8rem; font-weight: 800; text-align: center; border: 0; border-radius: 14px; padding: 8px; color: var(--navy); }
 .qq input:focus { outline: 3px solid var(--yellow); }
 @media (max-width: 760px) { .qq { grid-template-columns: 1fr; padding: 22px; } .qq-row { margin-right: 6px; } .qq input { width: 96px; } .qq .btn { flex: 1; } }
+
+.tier-note { font-size: .85rem; color: var(--gray); margin: -14px 0 18px; }

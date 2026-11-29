@@ -28,6 +28,19 @@
   };
 
   var PL = { angajat: "angajați", cursant: "cursanți", "persoană": "persoane" };
+
+  // Prețul unei grupe. Tariful pe treaptă se aplică, dar totalul nu scade niciodată
+  // când se adaugă un participant (tarif minim de grupă la trecerea pe treapta următoare).
+  function pretGrupa(c, k) {
+    var tier = function (x) { for (var i = 0; i < c.tiers.length; i++) if (x >= c.tiers[i][0] && x <= c.tiers[i][1]) return i; return c.tiers.length - 1; };
+    var best = 0;
+    for (var x = 1; x <= k; x++) best = Math.max(best, x * c.tiers[tier(x)][2]);
+    var i = tier(k), lista = k * c.tiers[i][2];
+    var pana = k;
+    if (best > lista) { while ((pana + 1) * c.tiers[tier(pana + 1)][2] <= best) pana++; }
+    return { total: best, tier: i, pretTreapta: c.tiers[i][2], minim: best > lista, panaLa: pana, pp: Math.round(best / k * 100) / 100 };
+  }
+  function leiZec(n) { return n.toLocaleString("ro-RO", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " lei"; }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function lei(n) { return n.toLocaleString("ro-RO") + " lei"; }
@@ -85,7 +98,7 @@
     return "mailto:" + CFG.email + "?subject=" + encodeURIComponent(subiect) + "&body=" + encodeURIComponent(linii.join("\n"));
   }
   function waDin(text) { return "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(text); }
-  window.MEDTACT = { trimite: trimite, CURSURI: CURSURI, PL: PL, lei: lei, wa: waDin, ev: ev, REF: REF };
+  window.MEDTACT = { trimite: trimite, CURSURI: CURSURI, PL: PL, lei: lei, pretGrupa: pretGrupa, leiZec: leiZec, wa: waDin, ev: ev, REF: REF };
   if (REF && new URLSearchParams(location.search).get("ref")) setTimeout(function () { ev("partener-" + REF); }, 1500);
 
   function campuriDin(form) {
@@ -208,21 +221,22 @@
     function n() { return Math.max(1, Math.min(500, parseInt(num.value, 10) || 1)); }
     function tierDe(c, k) { for (var i = 0; i < c.tiers.length; i++) if (k >= c.tiers[i][0] && k <= c.tiers[i][1]) return i; return 0; }
     function calc() {
-      var c = curs(), k = n(), i = tierDe(c, k), pret = c.tiers[i][2];
-      out.total.textContent = lei(k * pret);
-      out.pp.textContent = pret + " lei";
+      var c = curs(), k = n(), g = pretGrupa(c, k), i = g.tier;
+      out.total.textContent = lei(g.total);
+      out.pp.textContent = leiZec(g.pp);
       out.unit.textContent = "/ " + c.unit;
       $$(".calc-tier", root).forEach(function (t, j) {
         t.classList.toggle("on", j === i);
         var p = $("b", t); if (p) p.textContent = c.tiers[j][2] + " lei";
       });
       var next = c.tiers[i + 1];
-      out.hint.textContent = next ? "De la " + next[0] + " " + PL[c.unit] + ", prețul scade la " + next[2] + " lei pe " + c.unit + "."
-        : "Ați ajuns la cel mai mic preț pe " + c.unit + ".";
+      out.hint.textContent = g.minim
+        ? "Tarif minim de grupă: totalul rămâne " + lei(g.total) + " până la " + g.panaLa + " " + PL[c.unit] + ". De la " + (g.panaLa + 1) + " se aplică " + g.pretTreapta + " lei pe " + c.unit + "."
+        : next ? "De la " + next[0] + " " + PL[c.unit] + ", prețul pe " + c.unit + " scade." : "Ați ajuns la cel mai mic preț pe " + c.unit + ".";
       var pct = Math.min(k, 30) / 30 * 100;
       if (marker) marker.style.left = pct + "%";
       if (+range.value !== Math.min(k, 30)) range.value = Math.min(k, 30);
-      root.dataset.total = k * pret;
+      root.dataset.total = g.total;
     }
     var qs = new URLSearchParams(location.search), qn = parseInt(qs.get("n"), 10);
     if (qn > 0) num.value = Math.min(500, qn);
@@ -236,9 +250,9 @@
     calc();
 
     function oferta() {
-      var r = $("input[name=curs]:checked", root), c = curs(), k = n(), pret = c.tiers[tierDe(c, k)][2];
+      var r = $("input[name=curs]:checked", root), c = curs(), k = n(), g = pretGrupa(c, k);
       return {
-        curs: r ? r.value : "angajati", n: k, pret: pret, total: k * pret,
+        curs: r ? r.value : "angajati", n: k, pret: g.pp, total: g.total,
         firma: $("#calc-firma", root).value.trim(), pers: $("#calc-pers", root).value.trim(),
         tel: $("#calc-tel", root).value.trim(), email: $("#calc-email", root).value.trim(),
         loc: $("#calc-loc", root).value.trim() || "Iași"
@@ -260,7 +274,7 @@
       if (!w) location.href = "oferta.html?" + q.toString();
       trimite("Ofertă " + nr + " — " + (o.firma || o.pers || "fără nume"), {
         "Număr ofertă": nr, Firma: o.firma, "Persoană de contact": o.pers, Telefon: o.tel, Email: o.email,
-        Curs: c.nume, "Număr cursanți": String(o.n), Localitate: o.loc, "Preț pe cursant": lei(o.pret), Total: lei(o.total),
+        Curs: c.nume, "Număr cursanți": String(o.n), Localitate: o.loc, "Preț pe cursant": leiZec(o.pret), Total: lei(o.total),
         "Link ofertă": location.origin + "/oferta.html?" + q.toString()
       }).catch(function () {});
       st.className = "form-status ok";

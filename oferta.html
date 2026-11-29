@@ -6,7 +6,7 @@
 <title>Ofertă de preț — MEDTACT</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <style>
   body { background: var(--mist); }
   .of-tools { position: sticky; top: 0; z-index: 5; background: var(--navy-deep); padding: 12px 0; }
@@ -132,14 +132,14 @@
   </div>
 </main>
 
-<script src="assets/conversie.js?v=4"></script>
+<script src="assets/conversie.js?v=5"></script>
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function () {
   var M = window.MEDTACT, q = new URLSearchParams(location.search);
   var key = M.CURSURI[q.get("c")] ? q.get("c") : "angajati", c = M.CURSURI[key];
   var n = Math.max(1, Math.min(500, parseInt(q.get("n"), 10) || 10));
-  var pret = c.tiers.filter(function (t) { return n >= t[0] && n <= t[1]; })[0][2];
+  var g = M.pretGrupa(c, n), total = g.total;
   var dq = /^\d{4}-\d{2}-\d{2}$/.test(q.get("d") || "") ? new Date(q.get("d") + "T12:00:00") : null;
   var azi = dq || new Date(), val = new Date(azi.getTime() + 30 * 864e5);
   var fmt = function (d) { return d.toLocaleDateString("ro-RO", { day: "2-digit", month: "2-digit", year: "numeric" }); };
@@ -151,12 +151,13 @@
   document.getElementById("o-contact").innerHTML = [q.get("f") && q.get("p") ? "În atenția: " + q.get("p") : "", q.get("t"), q.get("e")]
     .filter(Boolean).map(function (s) { return s.replace(/[&<>]/g, ""); }).join("<br>");
   set("o-curs", c.nume); set("o-durata", "Durată: " + c.durata); set("o-loc", "Locul cursului: " + loc);
-  set("o-n", n); set("o-pret", M.lei(pret)); set("o-val", M.lei(n * pret)); set("o-total", M.lei(n * pret));
+  set("o-n", n); set("o-pret", M.leiZec(g.pp)); set("o-val", M.lei(total)); set("o-total", M.lei(total));
+  if (g.minim) document.getElementById("o-durata").textContent += " · Tarif minim de grupă";
   set("o-temei", c.temei);
   set("o-transport", /^ia[sș]i$/i.test(loc.trim()) ? "Deplasarea în Iași este inclusă în preț."
     : "Pentru cursul din " + loc + ", costul deplasării se stabilește la confirmare, în funcție de distanță.");
   document.title = "Ofertă " + (q.get("nr") || "") + " — MEDTACT — " + (q.get("f") || "");
-  document.getElementById("of-wa").href = M.wa("Bună ziua, confirm oferta " + (q.get("nr") || "") + ": " + c.nume + ", " + n + " " + M.PL[c.unit] + ", " + M.lei(n * pret) + ". Aș vrea să stabilim data.");
+  document.getElementById("of-wa").href = M.wa("Bună ziua, confirm oferta " + (q.get("nr") || "") + ": " + c.nume + ", " + n + " " + M.PL[c.unit] + ", " + M.lei(total) + ". Aș vrea să stabilim data.");
   document.getElementById("of-print").addEventListener("click", function () { window.print(); });
 
   // Partenerul care a recomandat clientul apare pe ofertă

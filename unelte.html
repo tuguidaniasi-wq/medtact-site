@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Unelte MEDTACT</title>
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <style>
   body { background: var(--mist); }
   .u-head { background: var(--navy-deep); color: #fff; padding: 26px 0 22px; position: relative; }
@@ -116,7 +116,7 @@
   </section>
 </main>
 
-<script src="assets/conversie.js?v=4"></script>
+<script src="assets/conversie.js?v=5"></script>
 <script>
 (function () {
   var M = window.MEDTACT, $ = function (id) { return document.getElementById(id); };
@@ -146,7 +146,7 @@
   $("of-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var c = $("u-curs").value, C = M.CURSURI[c], n = Math.max(1, parseInt($("u-n").value, 10) || 1);
-    var pret = C.tiers.filter(function (t) { return n >= t[0] && n <= t[1]; })[0][2], total = n * pret;
+    var g = M.pretGrupa(C, n), total = g.total;
     var azi = new Date().toISOString().slice(0, 10);
     var nr = "OF-" + azi.replace(/-/g, "") + "-" + String(Date.now()).slice(-4);
     var firma = $("u-firma").value.trim(), pers = $("u-pers").value.trim(), loc = $("u-loc").value.trim() || "Iași";
@@ -155,7 +155,7 @@
     if ($("u-tel").value.trim()) q.set("t", $("u-tel").value.trim());
     if ($("u-email").value.trim()) q.set("e", $("u-email").value.trim());
     var link = SITE + "oferta.html?" + q.toString();
-    $("of-total").innerHTML = M.lei(total) + '<span style="display:block;font-size:1rem;font-weight:600;color:var(--gray);font-stretch:100%;margin-top:6px">' + n + " " + M.PL[C.unit] + " × " + pret + " lei</span>";
+    $("of-total").innerHTML = M.lei(total) + '<span style="display:block;font-size:1rem;font-weight:600;color:var(--gray);font-stretch:100%;margin-top:6px">' + n + " " + M.PL[C.unit] + ", " + M.leiZec(g.pp) + " pe " + C.unit + (g.minim ? " (tarif minim de grupă)" : "") + "</span>";
     $("of-link").textContent = link; $("of-open").href = link;
     var salut = pers ? "Bună ziua, " + pers + "." : "Bună ziua.";
     var msg = salut + "\n\nSunt Dan Țugui, formator de prim ajutor (MEDTACT). Am pregătit pentru " + firma + " oferta pentru " + C.nume.toLowerCase() +
@@ -185,7 +185,7 @@
     var link = SITE + "firme.html?ref=" + c + "#calculator";
     $("pa-link").textContent = link;
     $("pa-msg").value = "Bună ziua, " + nume.split(" ")[0] + ".\n\nAcesta e linkul dumneavoastră de partener MEDTACT:\n" + link +
-      "\n\nTrimiteți-l firmelor care au nevoie de instructajul de prim ajutor. Își calculează prețul și descarcă oferta, iar pe ofertă apare că vine recomandată de dumneavoastră. Linkul ține minte clientul 90 de zile.\n\nPentru fiecare firmă care face cursul primiți comisionul stabilit.\n\nDan Țugui\n0790 383 235";
+      "\n\nTrimiteți-l firmelor care au nevoie de instructajul de prim ajutor. Își calculează prețul și descarcă oferta, iar pe ofertă apare că vine recomandată de dumneavoastră. Linkul ține minte clientul 90 de zile.\n\nPentru fiecare firmă care face cursul primiți 5% din valoarea cursului, după încasare.\n\nDan Țugui\n0790 383 235";
     $("pa-json").textContent = '"' + c + '": { "nume": "' + nume.replace(/"/g, "") + '", "firma": "' + firma.replace(/"/g, "") + '" }';
     $("pa-out").hidden = false;
   });
