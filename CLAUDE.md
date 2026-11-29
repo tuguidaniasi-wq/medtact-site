@@ -32,8 +32,8 @@ de obicei în 1-2 minute. Dan nu e programator: explică în română, simplu, f
 ## Fișiere importante
 
 - `assets/conversie.js`: tot ce aduce clienți. Aici sunt:
-  - `CURSURI`: prețurile pe trepte cumulate (`trepte`): primii 9 participanți la prima treaptă, participanții 10-19
-    la a doua, de la al 20-lea la a treia (angajați și BLS: 199 / 150 / 100; echipe mobile: 149 / 100 / 80).
+  - `CURSURI`: prețurile pe cursant (`tiers`). Prețul treptei în care intră grupul se aplică fiecărui cursant:
+    1-10, 11-20, 21+ (angajați și BLS: 199 / 150 / 100 lei; echipe mobile: 149 / 100 / 80 lei). Decizia lui Dan.
   - `pretGrupa()`: calculează totalul după regula de mai sus. Calculatorul, oferta și uneltele folosesc toate această funcție.
   - trimiterea formularelor prin FormSubmit (activat 29.11.2026; codul din `CFG.form` ascunde adresa de email),
     cu WhatsApp și email ca rezervă la eroare.

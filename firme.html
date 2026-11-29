@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Instructaj de prim ajutor pentru lucrătorii desemnați, conform Legii 319/2006. Curs la sediul firmei, certificat individual, echipament adus de noi.">
 <meta name="twitter:image" content="https://medtact.ro/assets/og-image.png">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 </head>
 <body>
 
@@ -106,7 +106,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Calculați prețul și luați oferta acum</h2>
-      <p>Alegeți cursul și numărul de angajați. Prețul scade pe trepte: primii 9 angajați la 199 lei, următorii 10 la 150 lei, restul la 100 lei. Oferta iese ca PDF, cu toate datele firmei, gata de pus pe masa directorului.</p>
+      <p>Alegeți cursul și numărul de angajați. Prețul pe angajat scade cu mărimea grupului: 199 lei până la 10 angajați, 150 lei între 11 și 20, 100 lei de la 21. Oferta iese ca PDF, cu toate datele firmei, gata de pus pe masa directorului.</p>
     </div>
     <div class="calc" data-calc>
       <div class="calc-in">
@@ -126,9 +126,9 @@
           <input type="range" id="calc-n-range" min="1" max="30" value="12" aria-label="Număr de angajați">
           <div class="calc-tiers" aria-hidden="true">
             <span class="calc-marker"></span>
-            <div class="calc-tier"><span>Primii 9</span><b>199 lei / angajat</b></div>
-            <div class="calc-tier"><span>Al 10-lea – al 19-lea</span><b>150 lei / angajat</b></div>
-            <div class="calc-tier"><span>De la al 20-lea</span><b>100 lei / angajat</b></div>
+            <div class="calc-tier"><span>1-10</span><b>199 lei / angajat</b></div>
+            <div class="calc-tier"><span>11-20</span><b>150 lei / angajat</b></div>
+            <div class="calc-tier"><span>21 sau mai mulți</span><b>100 lei / angajat</b></div>
           </div>
         </div>
       </div>
@@ -136,7 +136,7 @@
         <div class="calc-receipt" aria-live="polite">
           <span class="calc-label">Total pentru firmă</span>
           <output class="calc-total" data-out="total">1.800 lei</output>
-          <p class="calc-pp"><b data-out="pp">180 lei</b> <span data-out="unit">/ angajat în medie</span>, preț final, fără TVA</p>
+          <p class="calc-pp"><b data-out="pp">150 lei</b> <span data-out="unit">/ angajat</span>, preț final, fără TVA</p>
           <p class="calc-hint" data-out="hint"></p>
         </div>
         <form id="calc-form" novalidate>
@@ -260,7 +260,7 @@
 </nav>
 <dialog class="lightbox" aria-label="Fotografie mărită"><button class="lightbox-close" aria-label="Închide">×</button><img alt=""><p></p></dialog>
 <script src="assets/main.js?v=6"></script>
-<script src="assets/conversie.js?v=9"></script>
+<script src="assets/conversie.js?v=10"></script>
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
