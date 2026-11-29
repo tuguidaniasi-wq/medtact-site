@@ -33,6 +33,19 @@
   function lei(n) { return n.toLocaleString("ro-RO") + " lei"; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  /* ---------- Partener care a recomandat vizitatorul (?ref=COD) ---------- */
+  var REF = (function () {
+    var cod = (new URLSearchParams(location.search).get("ref") || "").replace(/[^A-Za-z0-9_-]/g, "").toUpperCase().slice(0, 24);
+    try {
+      if (cod) localStorage.setItem("medtact_ref", JSON.stringify({ cod: cod, t: Date.now() }));
+      else {
+        var v = JSON.parse(localStorage.getItem("medtact_ref") || "null");
+        if (v && Date.now() - v.t < 90 * 864e5) cod = v.cod;
+      }
+    } catch (e) {}
+    return cod;
+  })();
+
   /* ---------- Statistici de vizite (GoatCounter, fără cookie-uri) ---------- */
   function ev(name) {
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "ev-" + name, title: name, event: true }); } catch (e) {}
@@ -52,6 +65,7 @@
     var body = { _subject: subiect, _template: "table", _captcha: "false" };
     Object.keys(campuri).forEach(function (k) { if (campuri[k]) body[k] = campuri[k]; });
     body["Pagina"] = location.pathname.replace(/^\//, "") || "index.html";
+    if (REF) body["Recomandat de partener"] = REF;
     return fetch(CFG.form, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -67,7 +81,8 @@
     return "mailto:" + CFG.email + "?subject=" + encodeURIComponent(subiect) + "&body=" + encodeURIComponent(linii.join("\n"));
   }
   function waDin(text) { return "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(text); }
-  window.MEDTACT = { trimite: trimite, CURSURI: CURSURI, PL: PL, lei: lei, wa: waDin, ev: ev };
+  window.MEDTACT = { trimite: trimite, CURSURI: CURSURI, PL: PL, lei: lei, wa: waDin, ev: ev, REF: REF };
+  if (REF && new URLSearchParams(location.search).get("ref")) setTimeout(function () { ev("partener-" + REF); }, 1500);
 
   function campuriDin(form) {
     var o = {};
@@ -204,8 +219,11 @@
       if (+range.value !== Math.min(k, 30)) range.value = Math.min(k, 30);
       root.dataset.total = k * pret;
     }
-    var qn = parseInt(new URLSearchParams(location.search).get("n"), 10);
+    var qs = new URLSearchParams(location.search), qn = parseInt(qs.get("n"), 10);
     if (qn > 0) num.value = Math.min(500, qn);
+    if (qs.get("f")) $("#calc-firma", root).value = qs.get("f");
+    if (qs.get("p")) $("#calc-pers", root).value = qs.get("p");
+    if (qs.get("c") && $('input[name=curs][value="' + qs.get("c").replace(/[^a-z]/g, "") + '"]', root)) $('input[name=curs][value="' + qs.get("c").replace(/[^a-z]/g, "") + '"]', root).checked = true;
     range.addEventListener("input", function () { num.value = range.value; calc(); });
     num.addEventListener("input", calc);
     $$("input[name=curs]", root).forEach(function (r) { r.addEventListener("change", calc); });
@@ -231,12 +249,14 @@
       if (!o.tel && !o.email) { st.className = "form-status err"; st.textContent = "Lăsați un telefon sau un email, ca să vă pot confirma data cursului."; $("#calc-tel", root).focus(); return; }
       var nr = "OF-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + String(Date.now()).slice(-4);
       var q = new URLSearchParams({ nr: nr, c: o.curs, n: o.n, f: o.firma, p: o.pers, t: o.tel, e: o.email, l: o.loc });
+      if (REF) q.set("ref", REF);
       // Fereastra se deschide imediat, ca browserul să nu o blocheze
       var w = window.open("oferta.html?" + q.toString(), "_blank");
       if (!w) location.href = "oferta.html?" + q.toString();
       trimite("Ofertă " + nr + " — " + (o.firma || o.pers || "fără nume"), {
         "Număr ofertă": nr, Firma: o.firma, "Persoană de contact": o.pers, Telefon: o.tel, Email: o.email,
-        Curs: c.nume, "Număr cursanți": String(o.n), Localitate: o.loc, "Preț pe cursant": lei(o.pret), Total: lei(o.total)
+        Curs: c.nume, "Număr cursanți": String(o.n), Localitate: o.loc, "Preț pe cursant": lei(o.pret), Total: lei(o.total),
+        "Link ofertă": location.origin + "/oferta.html?" + q.toString()
       }).catch(function () {});
       st.className = "form-status ok";
       st.textContent = "Oferta " + nr + " s-a deschis într-o filă nouă. Am primit și eu o copie și vă sun pentru dată.";

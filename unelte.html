@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Unelte MEDTACT</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="assets/style.css?v=8">
+<style>
+  body { background: var(--mist); }
+  .u-head { background: var(--navy-deep); color: #fff; padding: 26px 0 22px; position: relative; }
+  .u-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--battenburg); }
+  .u-head h1 { font-size: 2rem; margin: 0 0 4px; }
+  .u-head p { color: #c7d4e2; margin: 0; }
+  .u-tabs { display: flex; gap: 8px; margin: 26px 0 18px; flex-wrap: wrap; }
+  .u-tabs button { font: inherit; font-weight: 700; padding: 12px 20px; border-radius: 999px; border: 2px solid var(--navy); background: #fff; color: var(--navy); cursor: pointer; }
+  .u-tabs button[aria-selected="true"] { background: var(--navy); color: #fff; }
+  .u-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; margin-bottom: 40px; }
+  .u-card { background: #fff; border-radius: var(--radius-l); padding: 24px; }
+  .u-card h2 { font-size: 1.3rem; }
+  .u-out { border-top: 8px solid var(--yellow); }
+  .u-link { word-break: break-all; background: var(--mist); border-radius: 8px; padding: 12px; font-size: .9rem; margin: 6px 0 12px; }
+  .u-msg { width: 100%; min-height: 150px; font: inherit; font-size: .95rem; padding: 12px; border: 2px solid var(--line); border-radius: 8px; margin: 6px 0 12px; }
+  .u-total { font-size: 2.4rem; font-weight: 900; font-stretch: 120%; color: var(--red); line-height: 1; margin: 4px 0 14px; }
+  .u-hist { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .u-hist th, .u-hist td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  .u-hist a { font-weight: 700; }
+  .u-small { font-size: .88rem; color: var(--gray); }
+  .contact-form { gap: 12px; }
+  .btn-sm { padding: 10px 16px; font-size: .92rem; }
+  pre { background: var(--navy-deep); color: #e6edf5; padding: 12px; border-radius: 8px; font-size: .85rem; white-space: pre-wrap; }
+  @media (max-width: 860px) { .u-panel { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="u-head">
+  <div class="wrap">
+    <h1>Unelte MEDTACT</h1>
+    <p>Pagină doar pentru tine. Nu are link pe site și nu apare în Google.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="u-tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="t-oferta">Ofertă pentru o firmă</button>
+    <button role="tab" aria-selected="false" data-tab="t-partener">Partener nou</button>
+  </div>
+
+  <!-- Ofertă personalizată -->
+  <section id="t-oferta" class="u-panel" style="padding:0">
+    <form class="u-card contact-form" id="of-form">
+      <h2>Datele firmei</h2>
+      <div class="form-row-2">
+        <div><label for="u-firma">Firma</label><input id="u-firma" required placeholder="SC Exemplu SRL"></div>
+        <div><label for="u-pers">Persoană de contact</label><input id="u-pers" placeholder="doamna Popescu"></div>
+      </div>
+      <div class="form-row-2">
+        <div><label for="u-tel">Telefon (pentru WhatsApp)</label><input id="u-tel" type="tel" placeholder="07..."></div>
+        <div><label for="u-email">Email</label><input id="u-email" type="email"></div>
+      </div>
+      <div class="form-row-2">
+        <div><label for="u-curs">Curs</label><select id="u-curs"><option value="angajati">Instructaj pentru angajați</option><option value="mobile">Echipe mobile și agenți</option><option value="bls">BLS-AED</option></select></div>
+        <div><label for="u-n">Angajați</label><input id="u-n" type="number" min="1" value="15"></div>
+      </div>
+      <div><label for="u-loc">Localitatea cursului</label><input id="u-loc" value="Iași"></div>
+      <button class="btn btn-primary" type="submit">Pregătește oferta</button>
+      <p class="u-small">Când firma deschide linkul, în statisticile GoatCounter apare evenimentul oferta-deschisa-numele-firmei. Așa știi când să suni.</p>
+    </form>
+    <div class="u-card u-out" id="of-out" hidden>
+      <h2>Oferta e gata</h2>
+      <div class="u-total" id="of-total"></div>
+      <label>Link către ofertă</label>
+      <div class="u-link" id="of-link"></div>
+      <div class="btn-row" style="margin:0 0 16px">
+        <button class="btn btn-outline-dark btn-sm" type="button" data-copy="of-link">Copiază linkul</button>
+        <a class="btn btn-outline-dark btn-sm" id="of-open" target="_blank" rel="noopener">Vezi oferta</a>
+      </div>
+      <label for="of-msg">Mesaj gata scris</label>
+      <textarea class="u-msg" id="of-msg"></textarea>
+      <div class="btn-row" style="margin:0">
+        <a class="btn btn-green btn-sm" id="of-wa" target="_blank" rel="noopener">Trimite pe WhatsApp</a>
+        <a class="btn btn-primary btn-sm" id="of-mail">Trimite pe email</a>
+        <button class="btn btn-outline-dark btn-sm" type="button" data-copy="of-msg">Copiază mesajul</button>
+      </div>
+    </div>
+    <div class="u-card" style="grid-column:1/-1">
+      <h2>Ofertele trimise</h2>
+      <p class="u-small">Lista stă doar în acest browser.</p>
+      <table class="u-hist"><thead><tr><th>Data</th><th>Firma</th><th>Angajați</th><th>Total</th><th></th></tr></thead><tbody id="of-hist"><tr><td colspan="5" class="u-small">Nicio ofertă încă.</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <!-- Partener nou -->
+  <section id="t-partener" class="u-panel" style="padding:0" hidden>
+    <form class="u-card contact-form" id="pa-form">
+      <h2>Partener nou</h2>
+      <div><label for="pa-nume">Nume</label><input id="pa-nume" required placeholder="Ion Popescu"></div>
+      <div><label for="pa-firma">Firma de consultanță SSM</label><input id="pa-firma" placeholder="SSM Expert SRL"></div>
+      <div><label for="pa-cod">Cod partener</label><input id="pa-cod" placeholder="se completează singur"></div>
+      <button class="btn btn-primary" type="submit">Creează linkurile</button>
+    </form>
+    <div class="u-card u-out" id="pa-out" hidden>
+      <h2>Linkurile partenerului</h2>
+      <label>Calculator de preț, cu codul lui</label>
+      <div class="u-link" id="pa-link"></div>
+      <button class="btn btn-outline-dark btn-sm" type="button" data-copy="pa-link">Copiază linkul</button>
+      <label style="display:block;margin-top:16px">Mesaj pentru partener</label>
+      <textarea class="u-msg" id="pa-msg"></textarea>
+      <button class="btn btn-outline-dark btn-sm" type="button" data-copy="pa-msg">Copiază mesajul</button>
+      <h3 style="margin-top:22px;font-size:1.05rem">Ca numele lui să apară pe oferte</h3>
+      <p class="u-small">Deschide fișierul parteneri.json pe GitHub, apasă creionul și adaugă rândul de mai jos în lista parteneri. Sau trimite-mi-l și îl adaug eu.</p>
+      <pre id="pa-json"></pre>
+      <a class="btn btn-outline-dark btn-sm" href="https://github.com/tuguidaniasi-wq/medtact-site/edit/main/data/parteneri.json" target="_blank" rel="noopener">Deschide parteneri.json</a>
+    </div>
+  </section>
+</main>
+
+<script src="assets/conversie.js?v=2"></script>
+<script>
+(function () {
+  var M = window.MEDTACT, $ = function (id) { return document.getElementById(id); };
+  var SITE = "https://medtact.ro/";
+
+  document.querySelectorAll("[data-tab]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-tab]").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); $(x.dataset.tab).hidden = x !== b; });
+    });
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]"); if (!b) return;
+    var el = $(b.dataset.copy), t = el.value !== undefined && el.tagName === "TEXTAREA" ? el.value : el.textContent;
+    navigator.clipboard.writeText(t).then(function () { var o = b.textContent; b.textContent = "Copiat"; setTimeout(function () { b.textContent = o; }, 1500); });
+  });
+
+  function intl(tel) { var d = (tel || "").replace(/\D/g, ""); if (d.indexOf("0") === 0) d = "4" + d; return d; }
+  function hist() { try { return JSON.parse(localStorage.getItem("medtact_oferte") || "[]"); } catch (e) { return []; } }
+  function drawHist() {
+    var h = hist(); if (!h.length) return;
+    $("of-hist").innerHTML = h.slice().reverse().map(function (x) {
+      return "<tr><td>" + x.data + "</td><td>" + x.firma.replace(/[<>&]/g, "") + "</td><td>" + x.n + "</td><td>" + x.total + '</td><td><a href="' + x.link + '" target="_blank" rel="noopener">deschide</a></td></tr>';
+    }).join("");
+  }
+  drawHist();
+
+  $("of-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var c = $("u-curs").value, C = M.CURSURI[c], n = Math.max(1, parseInt($("u-n").value, 10) || 1);
+    var pret = C.tiers.filter(function (t) { return n >= t[0] && n <= t[1]; })[0][2], total = n * pret;
+    var azi = new Date().toISOString().slice(0, 10);
+    var nr = "OF-" + azi.replace(/-/g, "") + "-" + String(Date.now()).slice(-4);
+    var firma = $("u-firma").value.trim(), pers = $("u-pers").value.trim(), loc = $("u-loc").value.trim() || "Iași";
+    var q = new URLSearchParams({ src: "dan", nr: nr, d: azi, c: c, n: n, f: firma, l: loc });
+    if (pers) q.set("p", pers);
+    if ($("u-tel").value.trim()) q.set("t", $("u-tel").value.trim());
+    if ($("u-email").value.trim()) q.set("e", $("u-email").value.trim());
+    var link = SITE + "oferta.html?" + q.toString();
+    $("of-total").innerHTML = M.lei(total) + '<span style="display:block;font-size:1rem;font-weight:600;color:var(--gray);font-stretch:100%;margin-top:6px">' + n + " " + M.PL[C.unit] + " × " + pret + " lei</span>";
+    $("of-link").textContent = link; $("of-open").href = link;
+    var salut = pers ? "Bună ziua, " + pers + "." : "Bună ziua.";
+    var msg = salut + "\n\nSunt Dan Țugui, formator de prim ajutor (MEDTACT). Am pregătit pentru " + firma + " oferta pentru " + C.nume.toLowerCase() +
+      (c === "angajati" ? ", conform art. 10 din Legea 319/2006" : "") + ":\n" + link +
+      "\n\nCursul se ține la sediul dumneavoastră, cu manechine și defibrilator de antrenament. Fiecare angajat primește certificat cu serie unică, verificabil online.\n\nVă pot suna mâine pentru o dată potrivită?\n\nDan Țugui\n0790 383 235";
+    $("of-msg").value = msg;
+    var tel = intl($("u-tel").value);
+    $("of-wa").href = "https://wa.me/" + (tel || "") + "?text=" + encodeURIComponent(msg);
+    $("of-mail").href = "mailto:" + encodeURIComponent($("u-email").value.trim()) + "?subject=" + encodeURIComponent("Ofertă curs de prim ajutor pentru " + firma) + "&body=" + encodeURIComponent(msg);
+    $("of-out").hidden = false;
+    var h = hist(); h.push({ data: new Date().toLocaleDateString("ro-RO"), firma: firma, n: n, total: M.lei(total), link: link });
+    try { localStorage.setItem("medtact_oferte", JSON.stringify(h.slice(-200))); } catch (er) {}
+    drawHist();
+    $("of-out").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  function cod(nume) {
+    var s = nume.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z ]/g, "").trim().split(/\s+/);
+    return (s.length > 1 ? s[0].slice(0, 3) + s[s.length - 1].slice(0, 3) : (s[0] || "PART").slice(0, 6));
+  }
+  $("pa-nume").addEventListener("input", function () { if (!$("pa-cod").dataset.manual) $("pa-cod").value = cod(this.value); });
+  $("pa-cod").addEventListener("input", function () { this.dataset.manual = "1"; });
+  $("pa-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nume = $("pa-nume").value.trim(), firma = $("pa-firma").value.trim();
+    var c = ($("pa-cod").value || cod(nume)).toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    var link = SITE + "firme.html?ref=" + c + "#calculator";
+    $("pa-link").textContent = link;
+    $("pa-msg").value = "Bună ziua, " + nume.split(" ")[0] + ".\n\nAcesta e linkul dumneavoastră de partener MEDTACT:\n" + link +
+      "\n\nTrimiteți-l firmelor care au nevoie de instructajul de prim ajutor. Își calculează prețul și descarcă oferta, iar pe ofertă apare că vine recomandată de dumneavoastră. Linkul ține minte clientul 90 de zile.\n\nPentru fiecare firmă care face cursul primiți comisionul stabilit.\n\nDan Țugui\n0790 383 235";
+    $("pa-json").textContent = '"' + c + '": { "nume": "' + nume.replace(/"/g, "") + '", "firma": "' + firma.replace(/"/g, "") + '" }';
+    $("pa-out").hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

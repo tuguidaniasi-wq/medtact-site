@@ -6,7 +6,7 @@
 <title>Ofertă de preț — MEDTACT</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
 <style>
   body { background: var(--mist); }
   .of-tools { position: sticky; top: 0; z-index: 5; background: var(--navy-deep); padding: 12px 0; }
@@ -128,11 +128,11 @@
 
   <div class="of-foot">
     <p>Ofertă generată pe medtact.ro. Data cursului se confirmă telefonic. Certificatele emise nu reprezintă calificare profesională acreditată.</p>
-    <p style="white-space:nowrap">Trainer: Dan Țugui</p>
+    <p style="text-align:right;flex-shrink:0">Trainer: Dan Țugui<span id="o-ref" style="display:block"></span></p>
   </div>
 </main>
 
-<script src="assets/conversie.js?v=1"></script>
+<script src="assets/conversie.js?v=2"></script>
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function () {
@@ -140,7 +140,8 @@
   var key = M.CURSURI[q.get("c")] ? q.get("c") : "angajati", c = M.CURSURI[key];
   var n = Math.max(1, Math.min(500, parseInt(q.get("n"), 10) || 10));
   var pret = c.tiers.filter(function (t) { return n >= t[0] && n <= t[1]; })[0][2];
-  var azi = new Date(), val = new Date(azi.getTime() + 30 * 864e5);
+  var dq = /^\d{4}-\d{2}-\d{2}$/.test(q.get("d") || "") ? new Date(q.get("d") + "T12:00:00") : null;
+  var azi = dq || new Date(), val = new Date(azi.getTime() + 30 * 864e5);
   var fmt = function (d) { return d.toLocaleDateString("ro-RO", { day: "2-digit", month: "2-digit", year: "numeric" }); };
   var set = function (id, v) { document.getElementById(id).textContent = v; };
   var loc = q.get("l") || "Iași";
@@ -157,6 +158,20 @@
   document.title = "Ofertă " + (q.get("nr") || "") + " — MEDTACT — " + (q.get("f") || "");
   document.getElementById("of-wa").href = M.wa("Bună ziua, confirm oferta " + (q.get("nr") || "") + ": " + c.nume + ", " + n + " " + M.PL[c.unit] + ", " + M.lei(n * pret) + ". Aș vrea să stabilim data.");
   document.getElementById("of-print").addEventListener("click", function () { window.print(); });
+
+  // Partenerul care a recomandat clientul apare pe ofertă
+  var ref = M.REF;
+  if (ref) fetch("data/parteneri.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+    var pr = (j.parteneri || {})[ref];
+    if (pr) document.getElementById("o-ref").textContent = "Recomandat de " + pr.nume + (pr.firma ? ", " + pr.firma : "");
+  }).catch(function () {});
+
+  // Oferta trimisă de Dan unei firme: contorul arată când a fost deschisă
+  if (q.get("src") === "dan") {
+    var slug = (q.get("f") || "firma").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+    setTimeout(function () { M.ev("oferta-deschisa-" + slug); }, 1500);
+    if (q.get("p")) document.querySelector(".of-tools p").textContent = "Bună ziua, " + q.get("p") + ". Oferta de mai jos e pregătită pentru " + (q.get("f") || "firma dumneavoastră") + ". O puteți salva ca PDF.";
+  }
 })();
 </script>
 </body>
