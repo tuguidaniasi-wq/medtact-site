@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", function () {
     f.tabIndex = 0;
     function open() {
       var i = f.querySelector("img");
-      img.src = i.src; img.alt = i.alt;
+      img.src = i.dataset.full || i.src; img.alt = i.alt;
       cap.textContent = f.querySelector("figcaption") ? f.querySelector("figcaption").textContent : "";
       dlg.showModal();
     }
