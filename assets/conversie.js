@@ -22,6 +22,9 @@
     mobile: { nume: "Prim ajutor pentru echipe mobile și agenți comerciali", durata: "3 ore", unit: "persoană",
       tiers: [[1, 9, 149], [10, 19, 100], [20, 9999, 80]],
       temei: "Curs scurt, concentrat pe urgențele din mașină, de pe drum sau de la client." },
+    parinti: { nume: "Prim ajutor pentru părinți: sugar și copil", durata: "3 ore", unit: "persoană",
+      tiers: [[1, 9999, 149]],
+      temei: "Dezobstrucția și resuscitarea la sugar și copil, febră și convulsii, arsuri, intoxicații, căderi, după ghidurile ERC 2025." },
     bls: { nume: "Prim ajutor de bază BLS-AED", durata: "6 ore", unit: "cursant",
       tiers: [[1, 9, 199], [10, 19, 150], [20, 9999, 100]],
       temei: "Resuscitare, defibrilator, dezobstrucție, urgențe medicale și traumă, după ghidurile ERC 2025." }
@@ -147,6 +150,9 @@
     if (tip === "grupa" && sel) { sel.value = "Curs pentru persoană fizică"; }
   })();
 
+  // Recomandări: seria vine completată din pagina de verificare
+  (function () { var el = $("#r-serie"), v = new URLSearchParams(location.search).get("serie"); if (el && v) el.value = v.slice(0, 40); })();
+
   /* ---------- Cifre reale, din registrul de certificate ---------- */
   (function () {
     var box = $("[data-live-stats]"); if (!box) return;
@@ -169,7 +175,8 @@
     var list = $(".cal-list", root), empty = $(".cal-empty", root), selData = $("#grupa-data");
     fetch(CFG.calendar + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (cal) {
       var azi = new Date(); azi.setHours(0, 0, 0, 0);
-      var g = (cal.grupe || []).filter(function (x) { return new Date(x.data) >= azi; })
+      var tip = root.getAttribute("data-calendar");
+      var g = (cal.grupe || []).filter(function (x) { return new Date(x.data) >= azi && (!tip || (x.curs || "bls") === tip); })
         .sort(function (a, b) { return a.data < b.data ? -1 : 1; });
       if (!g.length) return;
       var luni = ["ian", "feb", "mar", "apr", "mai", "iun", "iul", "aug", "sep", "oct", "nov", "dec"];
@@ -208,6 +215,64 @@
       location.href = "firme.html?n=" + v + "#calculator";
     });
   });
+
+  /* ---------- Test: sunteți pregătiți pentru un control? ---------- */
+  (function () {
+    var root = $("[data-quiz]"); if (!root) return;
+    var qs = $$(".quiz-q", root), out = $(".quiz-result", root), form = $("#quiz-form");
+    function stare() {
+      var raspunse = 0, da = 0, lipsuri = [];
+      qs.forEach(function (q) {
+        var r = $("input:checked", q);
+        q.classList.toggle("answered", !!r);
+        if (!r) return;
+        raspunse++;
+        if (r.value === "da") da++; else lipsuri.push(q);
+      });
+      return { raspunse: raspunse, da: da, lipsuri: lipsuri };
+    }
+    function arata() {
+      var s = stare(), total = qs.length;
+      $(".quiz-progress i", root).style.width = (s.raspunse / total * 100) + "%";
+      $(".quiz-count", root).textContent = s.raspunse + " din " + total;
+      if (s.raspunse < total) { out.hidden = true; return; }
+      var nivel = s.da === total ? ["ok", "Firma e pregătită", "Toate punctele verificate sunt în regulă. Păstrați certificatele la zi: expiră după 12 luni."]
+        : s.da >= total - 3 ? ["mid", "Aproape pregătită", "Mai sunt câteva puncte de rezolvat înainte de un control."]
+        : ["low", "Risc ridicat la un control", "Lipsesc mai multe obligații de bază. Se rezolvă cu un singur instructaj la sediu."];
+      out.className = "quiz-result lvl-" + nivel[0];
+      $(".quiz-score b", out).textContent = s.da;
+      $(".quiz-score span", out).textContent = "din " + total;
+      $(".quiz-level", out).textContent = nivel[1];
+      $(".quiz-sum", out).textContent = nivel[2];
+      $(".quiz-gaps", out).innerHTML = s.lipsuri.map(function (q) {
+        return "<li><b>" + esc($(".quiz-t", q).textContent) + "</b><span>" + esc(q.getAttribute("data-fix")) + "</span></li>";
+      }).join("");
+      $(".quiz-gaps-h", out).hidden = !s.lipsuri.length;
+      out.hidden = false;
+      if (!root.dataset.done) { root.dataset.done = "1"; ev("test-itm-terminat"); out.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    }
+    root.addEventListener("change", arata);
+    if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var s = stare(), st = $(".form-status", form), btn = $("button[type=submit]", form);
+      var firma = $("#qf-firma").value.trim(), email = $("#qf-email").value.trim(), tel = $("#qf-tel").value.trim();
+      if (!email && !tel) { st.className = "form-status err"; st.textContent = "Lăsați un email sau un telefon."; return; }
+      var raport = "Rezultat: " + s.da + " din " + qs.length + " puncte în regulă.\n\n" + (s.lipsuri.length ? "De rezolvat:\n" + s.lipsuri.map(function (q) {
+        return "- " + $(".quiz-t", q).textContent + "\n  " + q.getAttribute("data-fix");
+      }).join("\n") : "Toate punctele verificate sunt în regulă.") + "\n\nPrețul instructajului la sediu îl calculați pe medtact.ro/firme.html. Dan Țugui, MEDTACT, 0790 383 235";
+      var c = { Firma: firma, Email: email, Telefon: tel, "Scor test": s.da + " din " + qs.length, "Puncte lipsă": s.lipsuri.map(function (q) { return $(".quiz-t", q).textContent; }).join("; ") || "niciunul" };
+      if (email) { c.email = email; c._autoresponse = "Bună ziua,\n\nVă mulțumesc că ați completat testul de pregătire pentru un control.\n\n" + raport; }
+      btn.disabled = true;
+      trimite("Test control ITM — " + (firma || email || tel), c).then(function () {
+        st.className = "form-status ok";
+        st.textContent = email ? "Am trimis raportul pe email. Vă sun și eu, dacă vreți o ofertă." : "Am primit datele. Vă sun în cel mai scurt timp.";
+      }).catch(function () {
+        btn.disabled = false;
+        st.className = "form-status err";
+        st.innerHTML = 'Nu s-a trimis. Sunați la <a href="tel:' + CFG.tel + '">0790 383 235</a> sau scrieți pe <a href="' + waDin("Am făcut testul pentru control, am " + s.da + " din " + qs.length + " puncte.") + '">WhatsApp</a>.';
+      });
+    });
+  })();
 
   /* ---------- Calculator de preț pentru firme ---------- */
   (function () {

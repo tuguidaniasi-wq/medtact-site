@@ -23,6 +23,9 @@ de obicei în 1-2 minute. Dan nu e programator: explică în română, simplu, f
 | `cursuri.html` | Cele 3 cursuri cu prețuri, calendar de grupe (`data/calendar.json`), rezervare, date structurate Course |
 | `firme.html` | Calculator de preț cu ofertă PDF, reînnoirea certificatelor, material PDF Iașisting |
 | `parteneri.html` | Program pentru consultanți SSM, comision 5%, formular de înscriere |
+| `parinti.html` | Curs pentru părinți (sugar și copil), 3 ore, 149 lei; calendar `data-calendar="parinti"`, rezervare |
+| `control-itm.html` | Test de 8 întrebări pentru angajatori (Legea 319/2006, art. 10), scor, lipsuri, raport pe email (FormSubmit `_autoresponse`) |
+| `recomanda.html` | Absolvenții recomandă o firmă; recompensa: reîmprospătare gratuită dacă firma face cursul |
 | `contact.html` | Formular de contact; acceptă `?tip=reinnoire&serie=...`, `?tip=firma&n=...` |
 | `oferta.html` | Oferta A4 generată din parametri (noindex). `src=dan` = ofertă trimisă de Dan, cu eveniment de deschidere |
 | `unelte.html` | Doar pentru Dan (noindex, fără link): ofertă personalizată pentru o firmă, linkuri de partener |
@@ -38,7 +41,7 @@ de obicei în 1-2 minute. Dan nu e programator: explică în română, simplu, f
   - partenerii: `?ref=COD` se ține minte 90 de zile și apare în cereri și pe ofertă.
   - statistici GoatCounter (medtact.goatcounter.com) cu evenimente pentru apeluri, WhatsApp, oferte, rezervări.
 - `assets/main.js`: meniu, metronom, galerie cu mărire, animații.
-- `data/calendar.json`: grupele deschise pentru persoane fizice (format în README.md). Lista goală = formular de așteptare.
+- `data/calendar.json`: grupele deschise (format în README.md). Câmpul `curs` decide pagina: `bls` pe cursuri.html, `parinti` pe parinti.html. Lista goală = formular de așteptare.
 - `data/parteneri.json`: `"COD": {"nume", "firma"}`, ca numele partenerului să apară pe oferte.
 - `README.md`: instrucțiuni pentru Dan (grupe noi, prețuri, statistici).
 

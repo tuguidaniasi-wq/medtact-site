@@ -15,7 +15,7 @@ Deschide `data/calendar.json` pe GitHub, apasă creionul și adaugă grupa în l
 ```
 
 - `data` se scrie an-lună-zi.
-- `curs` poate fi `bls`, `angajati` sau `mobile`.
+- `curs` poate fi `bls` (apare pe pagina Cursuri) sau `parinti` (apare pe pagina pentru părinți, preț 149 lei).
 - Când cineva rezervă, crești `ocupate`. La `ocupate` egal cu `locuri`, site-ul scrie **Grupă completă**.
 - Grupele trecute dispar singure. Când lista e goală, site-ul arată formularul **Următoarea grupă se formează acum**.
 

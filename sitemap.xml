@@ -30,4 +30,19 @@
     <lastmod>2026-11-29</lastmod>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://medtact.ro/parinti.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://medtact.ro/control-itm.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://medtact.ro/recomanda.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.5</priority>
+  </url>
 </urlset>
