@@ -32,9 +32,9 @@ de obicei în 1-2 minute. Dan nu e programator: explică în română, simplu, f
 ## Fișiere importante
 
 - `assets/conversie.js`: tot ce aduce clienți. Aici sunt:
-  - `CURSURI`: prețurile pe trepte (1-9, 10-19, 20+) pentru `angajati`, `mobile`, `bls`.
-  - `pretGrupa()`: tariful minim de grupă. Totalul nu scade când crește grupul (10-11 angajați plătesc ca 9,
-    20-28 ca 19). Calculatorul, oferta și uneltele folosesc toate această funcție.
+  - `CURSURI`: prețurile. Sub 10 participanți: `mic` lei de om. De la 10: `grupa` lei pentru grupa de 10 plus
+    `extra` lei pentru fiecare participant în plus (angajați și BLS: 199 / 1.800 / 100; echipe mobile: 149 / 1.350 / 80).
+  - `pretGrupa()`: calculează totalul după regula de mai sus. Calculatorul, oferta și uneltele folosesc toate această funcție.
   - trimiterea formularelor prin FormSubmit (activat 29.11.2026; codul din `CFG.form` ascunde adresa de email),
     cu WhatsApp și email ca rezervă la eroare.
   - partenerii: `?ref=COD` se ține minte 90 de zile și apare în cereri și pe ofertă.

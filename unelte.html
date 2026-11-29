@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Unelte MEDTACT</title>
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=13">
 <style>
   body { background: var(--mist); }
   .u-head { background: var(--navy-deep); color: #fff; padding: 26px 0 22px; position: relative; }
@@ -116,7 +116,7 @@
   </section>
 </main>
 
-<script src="assets/conversie.js?v=7"></script>
+<script src="assets/conversie.js?v=8"></script>
 <script>
 (function () {
   var M = window.MEDTACT, $ = function (id) { return document.getElementById(id); };
@@ -155,7 +155,7 @@
     if ($("u-tel").value.trim()) q.set("t", $("u-tel").value.trim());
     if ($("u-email").value.trim()) q.set("e", $("u-email").value.trim());
     var link = SITE + "oferta.html?" + q.toString();
-    $("of-total").innerHTML = M.lei(total) + '<span style="display:block;font-size:1rem;font-weight:600;color:var(--gray);font-stretch:100%;margin-top:6px">' + n + " " + M.PL[C.unit] + ", " + M.leiZec(g.pp) + " pe " + C.unit + (g.minim ? " (tarif minim de grupă)" : "") + "</span>";
+    $("of-total").innerHTML = M.lei(total) + '<span style="display:block;font-size:1rem;font-weight:600;color:var(--gray);font-stretch:100%;margin-top:6px">' + n + " " + M.PL[C.unit] + ", " + M.leiZec(g.pp) + " pe " + C.unit + " în medie" + (g.mare ? " (grupa de 10 + " + g.peste + " în plus)" : "") + "</span>";
     $("of-link").textContent = link; $("of-open").href = link;
     var salut = pers ? "Bună ziua, " + pers + "." : "Bună ziua.";
     var msg = salut + "\n\nSunt Dan Țugui, formator de prim ajutor (MEDTACT). Am pregătit pentru " + firma + " oferta pentru " + C.nume.toLowerCase() +

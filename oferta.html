@@ -6,7 +6,7 @@
 <title>Ofertă de preț — MEDTACT</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=13">
 <style>
   body { background: var(--mist); }
   .of-tools { position: sticky; top: 0; z-index: 5; background: var(--navy-deep); padding: 12px 0; }
@@ -98,9 +98,9 @@
   </div>
 
   <table class="of">
-    <thead><tr><th>Curs</th><th class="num">Cursanți</th><th class="num">Preț / cursant</th><th class="num">Valoare</th></tr></thead>
+    <thead><tr><th>Curs</th><th class="num">Cursanți</th><th class="num">Preț mediu / cursant</th><th class="num">Valoare</th></tr></thead>
     <tbody><tr>
-      <td><b id="o-curs"></b><small id="o-durata"></small><small id="o-loc"></small></td>
+      <td><b id="o-curs"></b><small id="o-durata"></small><small id="o-loc"></small><small id="o-calc"></small></td>
       <td class="num" id="o-n"></td><td class="num" id="o-pret"></td><td class="num"><b id="o-val"></b></td>
     </tr></tbody>
   </table>
@@ -132,7 +132,7 @@
   </div>
 </main>
 
-<script src="assets/conversie.js?v=7"></script>
+<script src="assets/conversie.js?v=8"></script>
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function () {
@@ -152,7 +152,9 @@
     .filter(Boolean).map(function (s) { return s.replace(/[&<>]/g, ""); }).join("<br>");
   set("o-curs", c.nume); set("o-durata", "Durată: " + c.durata); set("o-loc", "Locul cursului: " + loc);
   set("o-n", n); set("o-pret", M.leiZec(g.pp)); set("o-val", M.lei(total)); set("o-total", M.lei(total));
-  if (g.minim) document.getElementById("o-durata").textContent += " · Tarif minim de grupă";
+  document.getElementById("o-calc").textContent = g.mare
+    ? "Calcul: grupa de 10 " + M.lei(c.grupa) + (g.peste ? " + " + g.peste + " × " + c.extra + " lei pentru " + (g.peste === 1 ? c.unit + "ul" : M.PL[c.unit]) + " în plus" : "")
+    : "Calcul: " + n + " × " + c.mic + " lei";
   set("o-temei", c.temei);
   set("o-transport", /^ia[sș]i$/i.test(loc.trim()) ? "Deplasarea în Iași este inclusă în preț."
     : "Pentru cursul din " + loc + ", costul deplasării se stabilește la confirmare, în funcție de distanță.");

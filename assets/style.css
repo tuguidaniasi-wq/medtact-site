@@ -545,7 +545,7 @@ form.is-sent input, form.is-sent select, form.is-sent textarea { opacity: .6; }
 .calc-step { font: inherit; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--navy); background: var(--white); border: 0; border-radius: 14px; cursor: pointer; }
 .calc-step:active { transform: scale(.96); }
 #calc-n-range { width: 100%; margin: 18px 0 8px; accent-color: var(--yellow); height: 28px; }
-.calc-tiers { position: relative; display: grid; grid-template-columns: 9fr 10fr 11fr; gap: 4px; padding-top: 14px; }
+.calc-tiers { position: relative; display: grid; grid-template-columns: 9fr 21fr; gap: 4px; padding-top: 14px; }
 .calc-marker { position: absolute; top: 0; width: 0; height: 0; border: 8px solid transparent; border-top: 10px solid var(--yellow); transform: translateX(-8px); transition: left .2s ease; }
 .calc-tier { background: rgba(255,255,255,.07); border-radius: 8px; padding: 9px 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; transition: background-color .2s, color .2s; }
 .calc-tier span { font-size: .85rem; color: #a9bbcf; }
@@ -670,3 +670,5 @@ form.is-sent input, form.is-sent select, form.is-sent textarea { opacity: .6; }
 .rec-steps .card { padding-top: 62px; }
 .promo-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; border: 2px dashed var(--navy); border-radius: var(--radius-l); padding: 18px 24px; margin-top: 18px; }
 .promo-strip p { margin: 0; font-weight: 700; color: var(--navy); }
+.calc-tier { flex-direction: column; align-items: flex-start; gap: 2px; }
+.calc-tier b { line-height: 1.25; }
