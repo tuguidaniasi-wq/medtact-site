@@ -247,7 +247,10 @@
         var b = $("b", t); if (b) b.textContent = c.tiers[j][2] + " lei / " + c.unit;
       });
       var next = c.tiers[g.tier + 1];
-      out.hint.textContent = next ? "De la " + next[0] + (next[0] >= 20 ? " de " : " ") + PL[c.unit] + ", prețul scade la " + next[2] + " lei de " + c.unit + "." : "Ați ajuns la cel mai mic preț de " + c.unit + ".";
+      var lipsa = next ? next[0] - k : 0;
+      out.hint.textContent = !next ? "Ați ajuns la cel mai mic preț de " + c.unit + "."
+        : lipsa <= 3 ? "Cu încă " + lipsa + " " + (lipsa === 1 ? c.unit : PL[c.unit]) + " intrați la " + next[2] + " lei de " + c.unit + "."
+        : "De la " + next[0] + (next[0] >= 20 ? " de " : " ") + PL[c.unit] + ", prețul scade la " + next[2] + " lei de " + c.unit + ".";
       var pct = Math.min(k, 30) / 30 * 100;
       if (marker) marker.style.left = pct + "%";
       if (+range.value !== Math.min(k, 30)) range.value = Math.min(k, 30);
