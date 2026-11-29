@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ofertă de preț — MEDTACT</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="assets/style.css?v=7">
+<style>
+  body { background: var(--mist); }
+  .of-tools { position: sticky; top: 0; z-index: 5; background: var(--navy-deep); padding: 12px 0; }
+  .of-tools .wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .of-tools p { color: #c7d4e2; margin: 0; font-size: .95rem; }
+  .of-tools .btn { padding: 11px 20px; }
+  .sheet {
+    background: var(--white); width: 210mm; max-width: calc(100% - 32px); min-height: 297mm; margin: 28px auto;
+    padding: 18mm 17mm 14mm; box-shadow: 0 30px 60px -30px rgba(8,26,46,.45); position: relative; color: var(--ink);
+    font-size: 10.5pt; line-height: 1.5;
+  }
+  .sheet::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: var(--battenburg); }
+  .sheet p { color: var(--gray-dark); max-width: none; margin: 0 0 .6em; }
+  .of-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--navy); }
+  .of-head img { height: 54px; width: auto; }
+  .of-title { text-align: right; }
+  .of-title h1 { font-size: 26pt; margin: 0; font-stretch: 118%; color: var(--navy); }
+  .of-title span { display: block; color: var(--gray); font-size: 9.5pt; }
+  .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+  .party { background: var(--mist); border-radius: 10px; padding: 12px 14px; }
+  .party h2 { font-size: 9.5pt; font-stretch: 100%; color: var(--gray); font-weight: 700; margin: 0 0 4px; }
+  .party strong { display: block; font-size: 12pt; color: var(--navy); }
+  .party p { margin: 0; font-size: 9.5pt; }
+  table.of { width: 100%; border-collapse: collapse; margin: 6px 0 4px; }
+  table.of th { background: var(--navy); color: var(--white); text-align: left; padding: 9px 10px; font-size: 9.5pt; }
+  table.of td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.of td.num, table.of th.num { text-align: right; white-space: nowrap; }
+  table.of small { color: var(--gray); display: block; }
+  .of-total { display: flex; justify-content: flex-end; align-items: baseline; gap: 18px; background: var(--yellow); border-radius: 10px; padding: 12px 16px; margin: 8px 0 4px; }
+  .of-total span { font-weight: 700; color: var(--navy); }
+  .of-total b { font-size: 22pt; font-stretch: 120%; color: var(--navy); line-height: 1; }
+  .of-vat { text-align: right; font-size: 9pt; color: var(--gray); margin: 0 0 16px; }
+  .sheet h3 { font-size: 11.5pt; margin: 16px 0 6px; color: var(--navy); }
+  .sheet .check-list li { padding-bottom: 4px; font-size: 10pt; padding-left: 26px; }
+  .sheet .check-list li::before { width: 16px; height: 16px; top: 3px; }
+  .of-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; counter-reset: s; margin-top: 6px; }
+  .of-steps div { border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 9.5pt; color: var(--gray-dark); }
+  .of-steps div::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; margin-right: 6px; font-size: 9pt; }
+  .of-steps b { color: var(--navy); }
+  .of-foot { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 8.5pt; color: var(--gray); display: flex; justify-content: space-between; gap: 14px; }
+  .of-foot p { font-size: 8.5pt; color: var(--gray); margin: 0; }
+  @media (max-width: 640px) {
+    .sheet { padding: 22px 18px; min-height: 0; font-size: 10pt; }
+    .parties, .of-steps { grid-template-columns: 1fr; }
+    .of-head { flex-direction: column; } .of-title { text-align: left; }
+  }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .of-tools { display: none; }
+    .sheet { margin: 0; box-shadow: none; width: 210mm; max-width: none; min-height: 296mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="of-tools">
+  <div class="wrap">
+    <p>Oferta e gata. Salvați-o ca PDF și trimiteți-o mai departe pentru aprobare.</p>
+    <div class="btn-row" style="margin:0">
+      <button type="button" class="btn btn-primary" id="of-print" data-ev="oferta-pdf">Salvează PDF</button>
+      <a class="btn btn-green" id="of-wa" href="https://wa.me/40790383235" data-ev="oferta-whatsapp">Confirmă pe WhatsApp</a>
+      <a class="btn btn-outline" href="firme.html#calculator">Modifică</a>
+    </div>
+  </div>
+</div>
+
+<main class="sheet">
+  <div class="of-head">
+    <img src="assets/logo-cropped.png" alt="MEDTACT">
+    <div class="of-title">
+      <h1>Ofertă de preț</h1>
+      <span>Nr. <b id="o-nr">OF-</b> din <b id="o-data"></b></span>
+      <span>Valabilă până la <b id="o-valabil"></b></span>
+    </div>
+  </div>
+
+  <div class="parties">
+    <div class="party">
+      <h2>Furnizor</h2>
+      <strong>Țugui Dan PFA (MEDTACT)</strong>
+      <p>CUI 53999242, Iași<br>Neplătitor de TVA<br>0790 383 235 · tuguidaniasi@gmail.com<br>medtact.ro</p>
+    </div>
+    <div class="party">
+      <h2>Beneficiar</h2>
+      <strong id="o-firma">—</strong>
+      <p id="o-contact"></p>
+    </div>
+  </div>
+
+  <table class="of">
+    <thead><tr><th>Curs</th><th class="num">Cursanți</th><th class="num">Preț / cursant</th><th class="num">Valoare</th></tr></thead>
+    <tbody><tr>
+      <td><b id="o-curs"></b><small id="o-durata"></small><small id="o-loc"></small></td>
+      <td class="num" id="o-n"></td><td class="num" id="o-pret"></td><td class="num"><b id="o-val"></b></td>
+    </tr></tbody>
+  </table>
+  <div class="of-total"><span>Total de plată</span><b id="o-total"></b></div>
+  <p class="of-vat">Preț final. Țugui Dan PFA nu este plătitor de TVA.</p>
+
+  <p id="o-temei"></p>
+
+  <h3>Ce include prețul</h3>
+  <ul class="check-list">
+    <li>Curs practic: fiecare cursant lucrează pe manechin adult, copil și sugar</li>
+    <li>Defibrilator automat (AED) de antrenament și toate materialele, aduse la sediul dumneavoastră</li>
+    <li>Certificat individual cu serie unică, verificabil online pe medtact.ro</li>
+    <li>Fișă de prezență pentru dosarul SSM</li>
+    <li>Ghidurile Consiliului European de Resuscitare (ERC) 2025</li>
+  </ul>
+  <p id="o-transport" style="margin-top:8px"></p>
+
+  <h3>Pașii următori</h3>
+  <div class="of-steps">
+    <div><b>Confirmați oferta</b> telefonic sau pe WhatsApp, la 0790 383 235.</div>
+    <div><b>Stabilim data</b> și împărțirea pe grupe, ca activitatea să nu se oprească.</div>
+    <div><b>Venim la sediu</b>, ținem cursul și emitem certificatele.</div>
+  </div>
+
+  <div class="of-foot">
+    <p>Ofertă generată pe medtact.ro. Data cursului se confirmă telefonic. Certificatele emise nu reprezintă calificare profesională acreditată.</p>
+    <p style="white-space:nowrap">Trainer: Dan Țugui</p>
+  </div>
+</main>
+
+<script src="assets/conversie.js?v=1"></script>
+<script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var M = window.MEDTACT, q = new URLSearchParams(location.search);
+  var key = M.CURSURI[q.get("c")] ? q.get("c") : "angajati", c = M.CURSURI[key];
+  var n = Math.max(1, Math.min(500, parseInt(q.get("n"), 10) || 10));
+  var pret = c.tiers.filter(function (t) { return n >= t[0] && n <= t[1]; })[0][2];
+  var azi = new Date(), val = new Date(azi.getTime() + 30 * 864e5);
+  var fmt = function (d) { return d.toLocaleDateString("ro-RO", { day: "2-digit", month: "2-digit", year: "numeric" }); };
+  var set = function (id, v) { document.getElementById(id).textContent = v; };
+  var loc = q.get("l") || "Iași";
+  set("o-nr", q.get("nr") || "OF-" + azi.toISOString().slice(0, 10).replace(/-/g, ""));
+  set("o-data", fmt(azi)); set("o-valabil", fmt(val));
+  set("o-firma", q.get("f") || q.get("p") || "Beneficiar");
+  document.getElementById("o-contact").innerHTML = [q.get("f") && q.get("p") ? "În atenția: " + q.get("p") : "", q.get("t"), q.get("e")]
+    .filter(Boolean).map(function (s) { return s.replace(/[&<>]/g, ""); }).join("<br>");
+  set("o-curs", c.nume); set("o-durata", "Durată: " + c.durata); set("o-loc", "Locul cursului: " + loc);
+  set("o-n", n); set("o-pret", M.lei(pret)); set("o-val", M.lei(n * pret)); set("o-total", M.lei(n * pret));
+  set("o-temei", c.temei);
+  set("o-transport", /^ia[sș]i$/i.test(loc.trim()) ? "Deplasarea în Iași este inclusă în preț."
+    : "Pentru cursul din " + loc + ", costul deplasării se stabilește la confirmare, în funcție de distanță.");
+  document.title = "Ofertă " + (q.get("nr") || "") + " — MEDTACT — " + (q.get("f") || "");
+  document.getElementById("of-wa").href = M.wa("Bună ziua, confirm oferta " + (q.get("nr") || "") + ": " + c.nume + ", " + n + " " + M.PL[c.unit] + ", " + M.lei(n * pret) + ". Aș vrea să stabilim data.");
+  document.getElementById("of-print").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>

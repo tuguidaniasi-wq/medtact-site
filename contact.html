@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Contactați MEDTACT pentru un curs de prim ajutor, individual sau pentru firmă. Telefon, email și formular de cerere ofertă.">
 <meta name="twitter:image" content="https://medtact.ro/assets/og-image.png">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
 
@@ -54,7 +54,8 @@
     <div class="grid grid-2">
       <div>
         <h2>Cerere curs sau ofertă</h2>
-        <form class="contact-form" action="#" method="post">
+        <form class="contact-form" action="https://formsubmit.co/tuguidaniasi@gmail.com" method="post" data-lead="Cerere curs" data-ok="Am primit cererea. Vă sun în cel mai scurt timp, de obicei în aceeași zi.">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-row-2">
             <div>
               <label for="nume">Nume</label>
@@ -67,13 +68,14 @@
           </div>
           <div>
             <label for="email">Email</label>
-            <input type="email" id="email" name="Email" required>
+            <input type="email" id="email" name="Email">
           </div>
           <div>
             <label for="tip">Mă interesează</label>
             <select id="tip" name="Tip solicitare">
               <option>Curs pentru persoană fizică</option>
               <option>Curs pentru firmă / angajați</option>
+              <option>Reînnoire certificat</option>
               <option>Verificare certificat</option>
               <option>Altceva</option>
             </select>
@@ -82,16 +84,20 @@
             <label for="mesaj">Mesaj</label>
             <textarea id="mesaj" name="Mesaj" placeholder="Număr de persoane, oraș, perioadă preferată etc."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Trimite</button>
-          <p class="form-status" style="font-size:0.85rem;color:var(--gray);"></p>
+          <div class="btn-row" style="margin-top:4px">
+            <button type="submit" class="btn btn-primary">Trimite cererea</button>
+            <a class="btn btn-green" href="https://wa.me/40790383235" target="_blank" rel="noopener">Sau scrieți pe WhatsApp</a>
+          </div>
+          <p class="form-status"></p>
+          <p class="form-legal">Datele le folosesc doar ca să vă răspund la cerere. Nu le dau nimănui.</p>
         </form>
       </div>
 
       <div>
         <h2>Date de contact</h2>
         <div class="card" style="margin-bottom:16px;">
-          <h3>Telefon</h3>
-          <p><a href="tel:0790383235">0790 383 235</a></p>
+          <h3>Telefon și WhatsApp</h3>
+          <p><a href="tel:0790383235">0790 383 235</a> · <a href="https://wa.me/40790383235" target="_blank" rel="noopener">mesaj pe WhatsApp</a></p>
         </div>
         <div class="card" style="margin-bottom:16px;">
           <h3>Email</h3>
@@ -155,8 +161,14 @@
 </footer>
 
 
-<a class="call-fab" href="tel:0790383235" aria-label="Sunați la 0790 383 235">Sună acum</a>
+<nav class="action-bar" aria-label="Contact rapid">
+  <a class="ab-call" href="tel:0790383235">Sună</a>
+  <a class="ab-wa" href="https://wa.me/40790383235?text=Bun%C4%83%20ziua%2C%20a%C8%99%20vrea%20informa%C8%9Bii%20despre%20cursurile%20de%20prim%20ajutor." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="ab-offer" href="firme.html#calculator" data-ev="bara-pret">Preț firmă</a>
+</nav>
 <dialog class="lightbox" aria-label="Fotografie mărită"><button class="lightbox-close" aria-label="Închide">×</button><img alt=""><p></p></dialog>
-<script src="assets/main.js?v=4"></script>
+<script src="assets/main.js?v=6"></script>
+<script src="assets/conversie.js?v=1"></script>
+<script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Cursuri de prim ajutor cu simulări reale, nu PowerPoint. Pentru persoane fizice și firme, susținute de Dan Țugui, formator și trainer medical în Iași.">
 <meta name="twitter:image" content="https://medtact.ro/assets/og-image.png">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,7 +41,9 @@
     "addressLocality": "Iași",
     "addressCountry": "RO"
   },
-  "areaServed": "Iași"
+  "areaServed": ["Iași", "Pașcani", "Roman", "Târgu Frumos"],
+  "sameAs": ["https://tuguidaniasi-wq.github.io/medtact-verify/"],
+  "contactPoint": {"@type": "ContactPoint", "telephone": "+40790383235", "contactType": "customer service", "availableLanguage": "Romanian"}
 }
 </script>
 </head>
@@ -79,7 +81,7 @@
         <p class="lead">Majoritatea oamenilor intră în panică și pierd secundele care contează. La MEDTACT exersați pe manechine, nu pe slide-uri, până când reflexul rămâne în corp, nu în notițe.</p>
         <div class="btn-row">
           <a href="cursuri.html" class="btn btn-primary">Vezi cursurile</a>
-          <a href="firme.html" class="btn btn-outline">Curs pentru firma mea</a>
+          <a href="firme.html#calculator" class="btn btn-outline" data-ev="hero-pret-firma">Preț pentru firma mea</a>
         </div>
       </div>
       <aside class="metronome" id="metronom" aria-labelledby="metronom-titlu">
@@ -112,12 +114,25 @@
 
 <section>
   <div class="wrap">
-    <div class="stats">
-      <div class="stat"><div class="num" data-count="6">6</div><div class="label">ore durează cursul de bază BLS-AED</div></div>
-      <div class="stat"><div class="num" data-count="12">12</div><div class="label">luni este valabil certificatul</div></div>
-      <div class="stat"><div class="num">2025</div><div class="label">ediția ghidurilor ERC pe care le predăm</div></div>
+    <div class="stats" data-live-stats>
+      <div class="stat"><div class="num" data-stat="certificate" data-count="302">302</div><div class="label">de oameni au primit certificatul MEDTACT</div></div>
+      <div class="stat"><div class="num" data-stat="zile" data-count="13">13</div><div class="label">zile de curs, fiecare cu manechine pentru toți</div></div>
+      <div class="stat"><div class="num" data-stat="orase" data-count="4">4</div><div class="label">orașe: <span data-stat="lista-orase">Iași, Pașcani, Roman, Târgu Frumos</span></div></div>
       <div class="stat"><div class="num">1:1</div><div class="label">fiecare cursant lucrează pe manechin, nu doar privește</div></div>
     </div>
+    <p class="stats-src">Cifrele vin direct din registrul public de certificate și se actualizează singure după fiecare curs. <a href="https://tuguidaniasi-wq.github.io/medtact-verify/" target="_blank" rel="noopener">Verificați orice certificat</a>.</p>
+  </div>
+</section>
+
+<section class="quick-quote">
+  <div class="wrap">
+    <form class="qq" action="firme.html" method="get" data-qq>
+      <label for="qq-n">Câți angajați trebuie instruiți în firma dumneavoastră?</label>
+      <div class="qq-row">
+        <input id="qq-n" name="n" type="number" min="1" max="500" value="10" inputmode="numeric">
+        <button class="btn btn-primary" type="submit" data-ev="index-pret">Vezi prețul total</button>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -275,9 +290,10 @@
 <section class="cta-banner">
   <div class="wrap">
     <h2>Nu ezitați. Interveniți. Salvați vieți.</h2>
-    <p>Scrieți-mi direct, vă răspund personal.</p>
+    <p>Pentru firmă, prețul îl aflați în 30 de secunde. Pentru dumneavoastră, rezervați un loc în următoarea grupă.</p>
     <div class="btn-row">
-      <a href="contact.html" class="btn btn-outline">Contact</a>
+      <a href="firme.html#calculator" class="btn btn-outline">Preț pentru firmă</a>
+      <a href="cursuri.html#grupe" class="btn btn-outline">Rezervă loc în grupă</a>
       <a href="tel:0790383235" class="btn btn-outline">Sună: 0790 383 235</a>
     </div>
   </div>
@@ -316,8 +332,14 @@
 </footer>
 
 
-<a class="call-fab" href="tel:0790383235" aria-label="Sunați la 0790 383 235">Sună acum</a>
+<nav class="action-bar" aria-label="Contact rapid">
+  <a class="ab-call" href="tel:0790383235">Sună</a>
+  <a class="ab-wa" href="https://wa.me/40790383235?text=Bun%C4%83%20ziua%2C%20a%C8%99%20vrea%20informa%C8%9Bii%20despre%20cursurile%20de%20prim%20ajutor." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="ab-offer" href="firme.html#calculator" data-ev="bara-pret">Preț firmă</a>
+</nav>
 <dialog class="lightbox" aria-label="Fotografie mărită"><button class="lightbox-close" aria-label="Închide">×</button><img alt=""><p></p></dialog>
-<script src="assets/main.js?v=5"></script>
+<script src="assets/main.js?v=6"></script>
+<script src="assets/conversie.js?v=1"></script>
+<script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

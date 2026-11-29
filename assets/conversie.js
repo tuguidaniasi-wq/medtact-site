@@ -1,0 +1,245 @@
+/* MEDTACT — tot ce aduce clienți: formulare, WhatsApp, calculator, calendar, cifre reale.
+   Fără biblioteci externe. Totul funcționează și dacă un serviciu extern nu răspunde. */
+(function () {
+  "use strict";
+
+  var CFG = {
+    tel: "0790383235",
+    wa: "40790383235",
+    email: "tuguidaniasi@gmail.com",
+    // FormSubmit: prima cerere trimite un email de activare la adresa de mai sus.
+    // După activare, adresa se poate înlocui cu codul primit de la FormSubmit.
+    form: "https://formsubmit.co/ajax/tuguidaniasi@gmail.com",
+    certificate: "https://tuguidaniasi-wq.github.io/medtact-verify/certificates.json",
+    calendar: "data/calendar.json"
+  };
+
+  // Tarife pe cursant, aceleași ca pe pagina Cursuri
+  var CURSURI = {
+    angajati: { nume: "Instructaj de prim ajutor pentru angajați", durata: "4-6 ore", unit: "angajat",
+      tiers: [[1, 9, 199], [10, 19, 150], [20, 9999, 100]],
+      temei: "Pregătirea lucrătorilor desemnați pentru prim ajutor, conform art. 10 din Legea 319/2006 și HG 1425/2006." },
+    mobile: { nume: "Prim ajutor pentru echipe mobile și agenți comerciali", durata: "3 ore", unit: "persoană",
+      tiers: [[1, 9, 149], [10, 19, 100], [20, 9999, 80]],
+      temei: "Curs scurt, concentrat pe urgențele din mașină, de pe drum sau de la client." },
+    bls: { nume: "Prim ajutor de bază BLS-AED", durata: "6 ore", unit: "cursant",
+      tiers: [[1, 9, 199], [10, 19, 150], [20, 9999, 100]],
+      temei: "Resuscitare, defibrilator, dezobstrucție, urgențe medicale și traumă, după ghidurile ERC 2025." }
+  };
+
+  var PL = { angajat: "angajați", cursant: "cursanți", "persoană": "persoane" };
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function lei(n) { return n.toLocaleString("ro-RO") + " lei"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* ---------- Statistici de vizite (GoatCounter, fără cookie-uri) ---------- */
+  function ev(name) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "ev-" + name, title: name, event: true }); } catch (e) {}
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a, button");
+    if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (a.dataset.ev) ev(a.dataset.ev);
+    else if (h.indexOf("tel:") === 0) ev("apel");
+    else if (h.indexOf("wa.me") > -1) ev("whatsapp");
+    else if (h.indexOf("mailto:") === 0) ev("email");
+  });
+
+  /* ---------- Trimitere formular, cu email ca plasă de siguranță ---------- */
+  function trimite(subiect, campuri) {
+    var body = { _subject: subiect, _template: "table", _captcha: "false" };
+    Object.keys(campuri).forEach(function (k) { if (campuri[k]) body[k] = campuri[k]; });
+    body["Pagina"] = location.pathname.replace(/^\//, "") || "index.html";
+    return fetch(CFG.form, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (String(j.success) !== "true") throw new Error(j.message || "netrimis");
+      ev("lead-" + subiect.split(" ")[0].toLowerCase());
+      return j;
+    });
+  }
+  function mailtoDin(subiect, campuri) {
+    var linii = Object.keys(campuri).filter(function (k) { return campuri[k]; }).map(function (k) { return k + ": " + campuri[k]; });
+    return "mailto:" + CFG.email + "?subject=" + encodeURIComponent(subiect) + "&body=" + encodeURIComponent(linii.join("\n"));
+  }
+  function waDin(text) { return "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(text); }
+  window.MEDTACT = { trimite: trimite, CURSURI: CURSURI, PL: PL, lei: lei, wa: waDin, ev: ev };
+
+  function campuriDin(form) {
+    var o = {};
+    $$("input, select, textarea", form).forEach(function (el) {
+      if (!el.name || el.name === "_honey") return;
+      if ((el.type === "checkbox" || el.type === "radio") && !el.checked) return;
+      o[el.name] = el.value.trim();
+    });
+    return o;
+  }
+
+  // Orice formular cu data-lead se trimite direct. Mesajul de confirmare stă în .form-status.
+  $$("form[data-lead]").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form._honey && form._honey.value) return;
+      var st = $(".form-status", form), btn = $("button[type=submit]", form);
+      var subiect = form.getAttribute("data-lead");
+      var c = campuriDin(form);
+      if (c.Nume) subiect += " — " + c.Nume;
+      btn.disabled = true; var txt = btn.textContent; btn.textContent = "Se trimite...";
+      st.className = "form-status"; st.textContent = "";
+      trimite(subiect, c).then(function () {
+        form.classList.add("is-sent");
+        st.className = "form-status ok";
+        st.innerHTML = esc(form.getAttribute("data-ok") || "Am primit cererea. Vă sun în cel mai scurt timp, de obicei în aceeași zi.");
+        btn.textContent = "Trimis";
+      }).catch(function () {
+        st.className = "form-status err";
+        st.innerHTML = 'Cererea nu a plecat. Trimiteți-o <a href="' + waDin(Object.keys(c).map(function (k) { return k + ": " + c[k]; }).join("\n")) + '">pe WhatsApp</a>, <a href="' + mailtoDin(subiect, c) + '">pe email</a> sau sunați la <a href="tel:' + CFG.tel + '">0790 383 235</a>.';
+        btn.disabled = false; btn.textContent = txt;
+      });
+    });
+  });
+
+  /* ---------- Contact: completare din link (?tip=reinnoire&serie=...) ---------- */
+  (function () {
+    var f = $("form.contact-form"); if (!f) return;
+    var q = new URLSearchParams(location.search);
+    var tip = q.get("tip"), serie = q.get("serie"), n = q.get("n");
+    var sel = $("#tip", f), msg = $("#mesaj", f);
+    if (tip === "reinnoire" && sel) { sel.value = "Reînnoire certificat"; if (msg && serie) msg.value = "Certificatul cu seria " + serie + " expiră. Vreau să programez reîmprospătarea."; }
+    if (tip === "firma" && sel) { sel.value = "Curs pentru firmă / angajați"; if (msg && n) msg.value = "Avem " + n + " angajați."; }
+    if (tip === "grupa" && sel) { sel.value = "Curs pentru persoană fizică"; }
+  })();
+
+  /* ---------- Cifre reale, din registrul de certificate ---------- */
+  (function () {
+    var box = $("[data-live-stats]"); if (!box) return;
+    fetch(CFG.certificate).then(function (r) { return r.json(); }).then(function (db) {
+      if (!Array.isArray(db) || !db.length) return;
+      var zile = {}, loc = {};
+      db.forEach(function (c) { zile[c.data] = 1; if (c.loc) loc[c.loc] = (loc[c.loc] || 0) + 1; });
+      var orase = Object.keys(loc).sort(function (a, b) { return loc[b] - loc[a]; });
+      var set = function (k, v) { var el = $('[data-stat="' + k + '"]', box); if (el) { el.textContent = v; if (el.hasAttribute("data-count")) el.setAttribute("data-count", v); } };
+      set("certificate", db.length);
+      set("zile", Object.keys(zile).length);
+      set("orase", orase.length);
+      var lista = $('[data-stat="lista-orase"]', box); if (lista) lista.textContent = orase.join(", ");
+    }).catch(function () {});
+  })();
+
+  /* ---------- Calendar de grupe pentru persoane fizice ---------- */
+  (function () {
+    var root = $("[data-calendar]"); if (!root) return;
+    var list = $(".cal-list", root), empty = $(".cal-empty", root), selData = $("#grupa-data");
+    fetch(CFG.calendar + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (cal) {
+      var azi = new Date(); azi.setHours(0, 0, 0, 0);
+      var g = (cal.grupe || []).filter(function (x) { return new Date(x.data) >= azi; })
+        .sort(function (a, b) { return a.data < b.data ? -1 : 1; });
+      if (!g.length) return;
+      var luni = ["ian", "feb", "mar", "apr", "mai", "iun", "iul", "aug", "sep", "oct", "nov", "dec"];
+      var zile = ["duminică", "luni", "marți", "miercuri", "joi", "vineri", "sâmbătă"];
+      list.innerHTML = g.map(function (x) {
+        var d = new Date(x.data + "T12:00:00"), libere = Math.max(0, (x.locuri || 0) - (x.ocupate || 0));
+        var c = CURSURI[x.curs] || CURSURI.bls;
+        var stare = libere === 0 ? '<span class="cal-full">Grupă completă</span>'
+          : '<span class="cal-seats' + (libere <= 3 ? " few" : "") + '">' + libere + (libere === 1 ? " loc liber" : " locuri libere") + "</span>";
+        var meter = x.locuri ? '<i class="cal-meter"><b style="width:' + Math.round((x.ocupate || 0) / x.locuri * 100) + '%"></b></i>' : "";
+        return '<li class="cal-item' + (libere === 0 ? " is-full" : "") + '">' +
+          '<div class="cal-date"><b>' + d.getDate() + "</b><span>" + luni[d.getMonth()] + "</span></div>" +
+          '<div class="cal-info"><h3>' + esc(x.titlu || c.nume) + "</h3><p>" + zile[d.getDay()] + ", ora " + esc(x.ora || "09:00") + " · " + esc(x.loc || "Iași") + " · " + esc(c.durata) + (x.pret ? " · " + lei(x.pret) : "") + "</p>" + meter + "</div>" +
+          '<div class="cal-act">' + stare + (libere ? '<a class="btn btn-primary" href="#rezerva" data-grupa="' + esc(x.data) + '" data-ev="rezerva-loc">Rezervă loc</a>' : "") + "</div></li>";
+      }).join("");
+      list.hidden = false; if (empty) empty.hidden = true;
+      if (selData) {
+        selData.innerHTML = g.filter(function (x) { return (x.locuri || 0) > (x.ocupate || 0); }).map(function (x) {
+          return '<option value="' + esc(x.data + " " + (x.loc || "Iași")) + '">' + esc(new Date(x.data + "T12:00:00").toLocaleDateString("ro-RO", { day: "numeric", month: "long" }) + ", " + (x.loc || "Iași")) + "</option>";
+        }).join("") + '<option value="Orice dată viitoare">Orice dată viitoare</option>';
+        $("#grupa-data-wrap").hidden = false;
+      }
+      list.addEventListener("click", function (e) {
+        var a = e.target.closest("[data-grupa]"); if (!a || !selData) return;
+        var o = $$("option", selData).filter(function (op) { return op.value.indexOf(a.dataset.grupa) === 0; })[0];
+        if (o) selData.value = o.value;
+      });
+    }).catch(function () {});
+  })();
+
+  /* ---------- Bandă rapidă de pe prima pagină ---------- */
+  $$("form[data-qq]").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = Math.max(1, parseInt($("input", f).value, 10) || 10);
+      location.href = "firme.html?n=" + v + "#calculator";
+    });
+  });
+
+  /* ---------- Calculator de preț pentru firme ---------- */
+  (function () {
+    var root = $("[data-calc]"); if (!root) return;
+    var range = $("#calc-n-range", root), num = $("#calc-n", root), out = {
+      total: $("[data-out=total]", root), pp: $("[data-out=pp]", root), tier: $("[data-out=tier]", root),
+      hint: $("[data-out=hint]", root), unit: $("[data-out=unit]", root)
+    };
+    var marker = $(".calc-marker", root), form = $("#calc-form", root);
+    function curs() { var r = $("input[name=curs]:checked", root); return CURSURI[r ? r.value : "angajati"]; }
+    function n() { return Math.max(1, Math.min(500, parseInt(num.value, 10) || 1)); }
+    function tierDe(c, k) { for (var i = 0; i < c.tiers.length; i++) if (k >= c.tiers[i][0] && k <= c.tiers[i][1]) return i; return 0; }
+    function calc() {
+      var c = curs(), k = n(), i = tierDe(c, k), pret = c.tiers[i][2];
+      out.total.textContent = lei(k * pret);
+      out.pp.textContent = pret + " lei";
+      out.unit.textContent = "/ " + c.unit;
+      $$(".calc-tier", root).forEach(function (t, j) {
+        t.classList.toggle("on", j === i);
+        var p = $("b", t); if (p) p.textContent = c.tiers[j][2] + " lei";
+      });
+      var next = c.tiers[i + 1];
+      out.hint.textContent = next ? "De la " + next[0] + " " + PL[c.unit] + ", prețul scade la " + next[2] + " lei pe " + c.unit + "."
+        : "Ați ajuns la cel mai mic preț pe " + c.unit + ".";
+      var pct = Math.min(k, 30) / 30 * 100;
+      if (marker) marker.style.left = pct + "%";
+      if (+range.value !== Math.min(k, 30)) range.value = Math.min(k, 30);
+      root.dataset.total = k * pret;
+    }
+    var qn = parseInt(new URLSearchParams(location.search).get("n"), 10);
+    if (qn > 0) num.value = Math.min(500, qn);
+    range.addEventListener("input", function () { num.value = range.value; calc(); });
+    num.addEventListener("input", calc);
+    $$("input[name=curs]", root).forEach(function (r) { r.addEventListener("change", calc); });
+    $$(".calc-step", root).forEach(function (b) { b.addEventListener("click", function () { num.value = Math.max(1, n() + (+b.dataset.d)); calc(); }); });
+    calc();
+
+    function oferta() {
+      var r = $("input[name=curs]:checked", root), c = curs(), k = n(), pret = c.tiers[tierDe(c, k)][2];
+      return {
+        curs: r ? r.value : "angajati", n: k, pret: pret, total: k * pret,
+        firma: $("#calc-firma", root).value.trim(), pers: $("#calc-pers", root).value.trim(),
+        tel: $("#calc-tel", root).value.trim(), email: $("#calc-email", root).value.trim(),
+        loc: $("#calc-loc", root).value.trim() || "Iași"
+      };
+    }
+    $("#calc-wa", root).addEventListener("click", function () {
+      var o = oferta(), c = CURSURI[o.curs];
+      this.href = waDin("Bună ziua, vreau o ofertă MEDTACT.\nCurs: " + c.nume + "\nNumăr de " + PL[c.unit] + ": " + o.n + "\nLocalitate: " + o.loc + (o.firma ? "\nFirma: " + o.firma : "") + "\nTotal din calculator: " + lei(o.total));
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var o = oferta(), st = $(".form-status", form), c = CURSURI[o.curs];
+      if (!o.tel && !o.email) { st.className = "form-status err"; st.textContent = "Lăsați un telefon sau un email, ca să vă pot confirma data cursului."; $("#calc-tel", root).focus(); return; }
+      var nr = "OF-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + String(Date.now()).slice(-4);
+      var q = new URLSearchParams({ nr: nr, c: o.curs, n: o.n, f: o.firma, p: o.pers, t: o.tel, e: o.email, l: o.loc });
+      // Fereastra se deschide imediat, ca browserul să nu o blocheze
+      var w = window.open("oferta.html?" + q.toString(), "_blank");
+      if (!w) location.href = "oferta.html?" + q.toString();
+      trimite("Ofertă " + nr + " — " + (o.firma || o.pers || "fără nume"), {
+        "Număr ofertă": nr, Firma: o.firma, "Persoană de contact": o.pers, Telefon: o.tel, Email: o.email,
+        Curs: c.nume, "Număr cursanți": String(o.n), Localitate: o.loc, "Preț pe cursant": lei(o.pret), Total: lei(o.total)
+      }).catch(function () {});
+      st.className = "form-status ok";
+      st.textContent = "Oferta " + nr + " s-a deschis într-o filă nouă. Am primit și eu o copie și vă sun pentru dată.";
+    });
+  })();
+})();
