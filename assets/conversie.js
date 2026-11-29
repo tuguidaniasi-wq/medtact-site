@@ -7,9 +7,9 @@
     tel: "0790383235",
     wa: "40790383235",
     email: "tuguidaniasi@gmail.com",
-    // FormSubmit: prima cerere trimite un email de activare la adresa de mai sus.
-    // După activare, adresa se poate înlocui cu codul primit de la FormSubmit.
-    form: "https://formsubmit.co/ajax/tuguidaniasi@gmail.com",
+    // FormSubmit: formular activat pe 29.11.2026. Codul de mai jos trimite cererile la adresa de email de mai sus.
+    // Codul ascunde adresa de email de roboții de spam.
+    form: "https://formsubmit.co/ajax/b96faa41b54805219a99426a45ac236b",
     certificate: "https://tuguidaniasi-wq.github.io/medtact-verify/certificates.json",
     calendar: "data/calendar.json"
   };

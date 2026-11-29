@@ -22,7 +22,7 @@ Deschide `data/calendar.json` pe GitHub, apasă creionul și adaugă grupa în l
 ## Unde ajung cererile
 
 Formularele (contact, rezervare grupă, ofertă din calculator) trimit prin FormSubmit la tuguidaniasi@gmail.com.
-Prima cerere trimisă după publicare declanșează un email de activare de la FormSubmit. Se apasă o singură dată pe linkul de activare.
+Formularul a fost activat pe 29.11.2026. În cod apare codul FormSubmit în locul adresei de email.
 
 ## Prețuri
 
