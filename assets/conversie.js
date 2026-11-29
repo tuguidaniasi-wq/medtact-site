@@ -1,4 +1,4 @@
-/* MEDTACT — tot ce aduce clienți: formulare, WhatsApp, calculator, calendar, cifre reale.
+/* MEDTACT — tot ce aduce clienți: formulare, WhatsApp, calculator, test pentru control, cifre reale.
    Fără biblioteci externe. Totul funcționează și dacă un serviciu extern nu răspunde. */
 (function () {
   "use strict";
@@ -10,8 +10,7 @@
     // FormSubmit: formular activat pe 29.11.2026. Codul de mai jos trimite cererile la adresa de email de mai sus.
     // Codul ascunde adresa de email de roboții de spam.
     form: "https://formsubmit.co/ajax/b96faa41b54805219a99426a45ac236b",
-    certificate: "https://tuguidaniasi-wq.github.io/medtact-verify/certificates.json",
-    calendar: "data/calendar.json"
+    certificate: "https://tuguidaniasi-wq.github.io/medtact-verify/certificates.json"
   };
 
   // Tarife pe cursant, aceleași ca pe pagina Cursuri
@@ -22,9 +21,6 @@
     mobile: { nume: "Prim ajutor pentru echipe mobile și agenți comerciali", durata: "3 ore", unit: "persoană",
       tiers: [[1, 9, 149], [10, 19, 100], [20, 9999, 80]],
       temei: "Curs scurt, concentrat pe urgențele din mașină, de pe drum sau de la client." },
-    parinti: { nume: "Prim ajutor pentru părinți: sugar și copil", durata: "3 ore", unit: "persoană",
-      tiers: [[1, 9999, 149]],
-      temei: "Dezobstrucția și resuscitarea la sugar și copil, febră și convulsii, arsuri, intoxicații, căderi, după ghidurile ERC 2025." },
     bls: { nume: "Prim ajutor de bază BLS-AED", durata: "6 ore", unit: "cursant",
       tiers: [[1, 9, 199], [10, 19, 150], [20, 9999, 100]],
       temei: "Resuscitare, defibrilator, dezobstrucție, urgențe medicale și traumă, după ghidurile ERC 2025." }
@@ -147,7 +143,6 @@
     var sel = $("#tip", f), msg = $("#mesaj", f);
     if (tip === "reinnoire" && sel) { sel.value = "Reînnoire certificat"; if (msg && serie) msg.value = "Certificatul cu seria " + serie + " expiră. Vreau să programez reîmprospătarea."; }
     if (tip === "firma" && sel) { sel.value = "Curs pentru firmă / angajați"; if (msg && n) msg.value = "Avem " + n + " angajați."; }
-    if (tip === "grupa" && sel) { sel.value = "Curs pentru persoană fizică"; }
   })();
 
   // Recomandări: seria vine completată din pagina de verificare
@@ -166,44 +161,6 @@
       set("zile", Object.keys(zile).length);
       set("orase", orase.length);
       var lista = $('[data-stat="lista-orase"]', box); if (lista) lista.textContent = orase.join(", ");
-    }).catch(function () {});
-  })();
-
-  /* ---------- Calendar de grupe pentru persoane fizice ---------- */
-  (function () {
-    var root = $("[data-calendar]"); if (!root) return;
-    var list = $(".cal-list", root), empty = $(".cal-empty", root), selData = $("#grupa-data");
-    fetch(CFG.calendar + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (cal) {
-      var azi = new Date(); azi.setHours(0, 0, 0, 0);
-      var tip = root.getAttribute("data-calendar");
-      var g = (cal.grupe || []).filter(function (x) { return new Date(x.data) >= azi && (!tip || (x.curs || "bls") === tip); })
-        .sort(function (a, b) { return a.data < b.data ? -1 : 1; });
-      if (!g.length) return;
-      var luni = ["ian", "feb", "mar", "apr", "mai", "iun", "iul", "aug", "sep", "oct", "nov", "dec"];
-      var zile = ["duminică", "luni", "marți", "miercuri", "joi", "vineri", "sâmbătă"];
-      list.innerHTML = g.map(function (x) {
-        var d = new Date(x.data + "T12:00:00"), libere = Math.max(0, (x.locuri || 0) - (x.ocupate || 0));
-        var c = CURSURI[x.curs] || CURSURI.bls;
-        var stare = libere === 0 ? '<span class="cal-full">Grupă completă</span>'
-          : '<span class="cal-seats' + (libere <= 3 ? " few" : "") + '">' + libere + (libere === 1 ? " loc liber" : " locuri libere") + "</span>";
-        var meter = x.locuri ? '<i class="cal-meter"><b style="width:' + Math.round((x.ocupate || 0) / x.locuri * 100) + '%"></b></i>' : "";
-        return '<li class="cal-item' + (libere === 0 ? " is-full" : "") + '">' +
-          '<div class="cal-date"><b>' + d.getDate() + "</b><span>" + luni[d.getMonth()] + "</span></div>" +
-          '<div class="cal-info"><h3>' + esc(x.titlu || c.nume) + "</h3><p>" + zile[d.getDay()] + ", ora " + esc(x.ora || "09:00") + " · " + esc(x.loc || "Iași") + " · " + esc(c.durata) + (x.pret ? " · " + lei(x.pret) : "") + "</p>" + meter + "</div>" +
-          '<div class="cal-act">' + stare + (libere ? '<a class="btn btn-primary" href="#rezerva" data-grupa="' + esc(x.data) + '" data-ev="rezerva-loc">Rezervă loc</a>' : "") + "</div></li>";
-      }).join("");
-      list.hidden = false; if (empty) empty.hidden = true;
-      if (selData) {
-        selData.innerHTML = g.filter(function (x) { return (x.locuri || 0) > (x.ocupate || 0); }).map(function (x) {
-          return '<option value="' + esc(x.data + " " + (x.loc || "Iași")) + '">' + esc(new Date(x.data + "T12:00:00").toLocaleDateString("ro-RO", { day: "numeric", month: "long" }) + ", " + (x.loc || "Iași")) + "</option>";
-        }).join("") + '<option value="Orice dată viitoare">Orice dată viitoare</option>';
-        $("#grupa-data-wrap").hidden = false;
-      }
-      list.addEventListener("click", function (e) {
-        var a = e.target.closest("[data-grupa]"); if (!a || !selData) return;
-        var o = $$("option", selData).filter(function (op) { return op.value.indexOf(a.dataset.grupa) === 0; })[0];
-        if (o) selData.value = o.value;
-      });
     }).catch(function () {});
   })();
 

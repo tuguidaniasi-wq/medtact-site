@@ -1,7 +1,7 @@
 # medtact-site
 
-Site-ul medtact.ro al lui Dan Țugui (MEDTACT, Țugui Dan PFA, CUI 53999242): cursuri de prim ajutor pentru
-persoane fizice și firme, Iași. HTML static, fără build. GitHub Pages publică ramura `main` pe medtact.ro (CNAME),
+Site-ul medtact.ro al lui Dan Țugui (MEDTACT, Țugui Dan PFA, CUI 53999242): cursuri de prim ajutor ținute
+DOAR la sediul firmelor, Iași și zona. Nu există cursuri sau grupe deschise pentru persoane fizice: nu le adăuga. HTML static, fără build. GitHub Pages publică ramura `main` pe medtact.ro (CNAME),
 de obicei în 1-2 minute. Dan nu e programator: explică în română, simplu, fără jargon.
 
 ## Reguli de lucru
@@ -20,10 +20,9 @@ de obicei în 1-2 minute. Dan nu e programator: explică în română, simplu, f
 | Fișier | Ce face |
 |---|---|
 | `index.html` | Prima pagină: metronom RCP, cifre reale din registru, bandă spre calculator, galerie |
-| `cursuri.html` | Cele 3 cursuri cu prețuri, calendar de grupe (`data/calendar.json`), rezervare, date structurate Course |
-| `firme.html` | Calculator de preț cu ofertă PDF, reînnoirea certificatelor, material PDF Iașisting |
+| `cursuri.html` | Cele 3 cursuri pentru firme cu prețuri și date structurate Course |
+| `firme.html` | Calculator de preț (instructaj angajați, echipe mobile, BLS-AED complet) cu ofertă PDF, reînnoirea certificatelor, material PDF Iașisting |
 | `parteneri.html` | Program pentru consultanți SSM, comision 5%, formular de înscriere |
-| `parinti.html` | Curs pentru părinți (sugar și copil), 3 ore, 149 lei; calendar `data-calendar="parinti"`, rezervare |
 | `control-itm.html` | Test de 8 întrebări pentru angajatori (Legea 319/2006, art. 10), scor, lipsuri, raport pe email (FormSubmit `_autoresponse`) |
 | `recomanda.html` | Absolvenții recomandă o firmă; recompensa: reîmprospătare gratuită dacă firma face cursul |
 | `contact.html` | Formular de contact; acceptă `?tip=reinnoire&serie=...`, `?tip=firma&n=...` |
@@ -39,9 +38,8 @@ de obicei în 1-2 minute. Dan nu e programator: explică în română, simplu, f
   - trimiterea formularelor prin FormSubmit (activat 29.11.2026; codul din `CFG.form` ascunde adresa de email),
     cu WhatsApp și email ca rezervă la eroare.
   - partenerii: `?ref=COD` se ține minte 90 de zile și apare în cereri și pe ofertă.
-  - statistici GoatCounter (medtact.goatcounter.com) cu evenimente pentru apeluri, WhatsApp, oferte, rezervări.
+  - statistici GoatCounter (medtact.goatcounter.com) cu evenimente pentru apeluri, WhatsApp, oferte, test.
 - `assets/main.js`: meniu, metronom, galerie cu mărire, animații.
-- `data/calendar.json`: grupele deschise (format în README.md). Câmpul `curs` decide pagina: `bls` pe cursuri.html, `parinti` pe parinti.html. Lista goală = formular de așteptare.
 - `data/parteneri.json`: `"COD": {"nume", "firma"}`, ca numele partenerului să apară pe oferte.
 - `README.md`: instrucțiuni pentru Dan (grupe noi, prețuri, statistici).
 
