@@ -70,7 +70,11 @@
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(body)
-    }).then(function (r) { return r.json(); }).then(function (j) {
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        try { return JSON.parse(t); } catch (e) { throw new Error("HTTP " + r.status + ": " + t.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 160)); }
+      });
+    }).then(function (j) {
       if (String(j.success) !== "true") throw new Error(j.message || "netrimis");
       ev("lead-" + subiect.split(" ")[0].toLowerCase());
       return j;
@@ -110,9 +114,10 @@
         st.className = "form-status ok";
         st.innerHTML = esc(form.getAttribute("data-ok") || "Am primit cererea. Vă sun în cel mai scurt timp, de obicei în aceeași zi.");
         btn.textContent = "Trimis";
-      }).catch(function () {
+      }).catch(function (err) {
         st.className = "form-status err";
-        st.innerHTML = 'Cererea nu a plecat. Trimiteți-o <a href="' + waDin(Object.keys(c).map(function (k) { return k + ": " + c[k]; }).join("\n")) + '">pe WhatsApp</a>, <a href="' + mailtoDin(subiect, c) + '">pe email</a> sau sunați la <a href="tel:' + CFG.tel + '">0790 383 235</a>.';
+        st.innerHTML = 'Cererea nu a plecat. Trimiteți-o <a href="' + waDin(Object.keys(c).map(function (k) { return k + ": " + c[k]; }).join("\n")) + '">pe WhatsApp</a>, <a href="' + mailtoDin(subiect, c) + '">pe email</a> sau sunați la <a href="tel:' + CFG.tel + '">0790 383 235</a>.' +
+          '<small style="display:block;margin-top:8px;opacity:.75">Detaliu tehnic: ' + esc(err && err.message ? err.message : String(err)) + '</small>';
         btn.disabled = false; btn.textContent = txt;
       });
     });
