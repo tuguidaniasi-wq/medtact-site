@@ -83,6 +83,40 @@
       </article>
     </div>
   </section>
+  <section id="test-pregatire" aria-labelledby="titlu-test">
+    <div class="wrap">
+      <article class="course-card">
+        <h2 id="titlu-test">Test scurt de pregătire a echipei</h2>
+        <p>Alegeți câte un răspuns și verificați ce mai aveți de stabilit la locul de muncă.</p>
+        <form id="test-pregatire-form">
+          <fieldset>
+            <legend>1. Clădirea are mai multe intrări. Ce pregătiți pentru apelul simulat?</legend>
+            <p><label><input type="radio" name="intrare" required> Doar numele companiei.</label></p>
+            <p><label><input type="radio" name="intrare" required data-correct> Adresa completă, intrarea și locul unde întâmpinați echipajul.</label></p>
+            <p hidden data-feedback>Pregătiți adresa completă, intrarea și punctul de întâmpinare.</p>
+          </fieldset>
+          <fieldset>
+            <legend>2. Echipamentul este într-un spațiu încuiat. Ce verificați în exercițiu?</legend>
+            <p><label><input type="radio" name="acces" required data-correct> Cine poate deschide spațiul în fiecare tură.</label></p>
+            <p><label><input type="radio" name="acces" required> Doar dacă spațiul apare marcat pe plan.</label></p>
+            <p hidden data-feedback>Verificați accesul efectiv în fiecare tură. Anunțați responsabilul dacă există un blocaj.</p>
+          </fieldset>
+          <fieldset>
+            <legend>3. Când împărțiți rolurile în echipă?</legend>
+            <p><label><input type="radio" name="roluri" required> După ce ajunge echipajul.</label></p>
+            <p><label><input type="radio" name="roluri" required data-correct> La exercițiu, ca fiecare coleg să știe ce are de făcut.</label></p>
+            <p hidden data-feedback>Discutați rolurile la exercițiu și verificați cine este disponibil în fiecare tură.</p>
+          </fieldset>
+          <p>
+            <button type="submit" class="btn btn-primary" disabled>Verifică răspunsurile</button>
+            <button type="reset" class="btn btn-outline-dark">Reia testul</button>
+          </p>
+          <p data-result role="status" aria-live="polite"></p>
+        </form>
+        <p>Răspunsurile se verifică în browser și nu se trimit către MEDTACT.</p>
+      </article>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -122,5 +156,21 @@
   </div>
 </footer>
 <script src="assets/main.js?v=7"></script>
+<script>
+  const teamQuiz = document.getElementById("test-pregatire-form");
+  const quizResult = teamQuiz.querySelector("[data-result]");
+  const quizFeedback = teamQuiz.querySelectorAll("[data-feedback]");
+  teamQuiz.querySelector('button[type="submit"]').disabled = false;
+  teamQuiz.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const correct = teamQuiz.querySelectorAll("[data-correct]:checked").length;
+    quizFeedback.forEach(function (item) { item.hidden = false; });
+    quizResult.textContent = "Răspunsuri corecte: " + correct + " din " + quizFeedback.length + ".";
+  });
+  teamQuiz.addEventListener("reset", function () {
+    quizFeedback.forEach(function (item) { item.hidden = true; });
+    quizResult.textContent = "";
+  });
+</script>
 </body>
 </html>

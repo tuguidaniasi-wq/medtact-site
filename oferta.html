@@ -133,10 +133,10 @@
   </div>
 </main>
 
-<script src="assets/conversie.js?v=11"></script>
+<script src="assets/conversie.js?v=12"></script>
 <script>
 (function () {
-  var M = window.MEDTACT, q = new URLSearchParams(location.search);
+  var M = window.MEDTACT, q = new URLSearchParams(location.hash.startsWith("#oferta=") ? location.hash.slice("#oferta=".length) : location.search);
   var key = M.CURSURI[q.get("c")] ? q.get("c") : "angajati", c = M.CURSURI[key];
   var n = Math.max(1, Math.min(500, parseInt(q.get("n"), 10) || 10));
   var g = M.pretGrupa(c, n), total = g.total;

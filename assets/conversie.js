@@ -43,7 +43,11 @@
 
   /* ---------- Partener care a recomandat vizitatorul (?ref=COD) ---------- */
   var REF = (function () {
-    var cod = (new URLSearchParams(location.search).get("ref") || "").replace(/[^A-Za-z0-9_-]/g, "").toUpperCase().slice(0, 24);
+    var params = new URLSearchParams(location.search);
+    if (location.pathname.endsWith("/oferta.html") && location.hash.startsWith("#oferta=")) {
+      params = new URLSearchParams(location.hash.slice("#oferta=".length));
+    }
+    var cod = (params.get("ref") || "").replace(/[^A-Za-z0-9_-]/g, "").toUpperCase().slice(0, 24);
     try {
       if (cod) localStorage.setItem("medtact_ref", JSON.stringify({ cod: cod, t: Date.now() }));
       else {
@@ -288,12 +292,12 @@
       var q = new URLSearchParams({ nr: nr, c: o.curs, n: o.n, f: o.firma, p: o.pers, t: o.tel, e: o.email, l: o.loc });
       if (REF) q.set("ref", REF);
       // Fereastra se deschide imediat, ca browserul să nu o blocheze
-      var w = window.open("oferta.html?" + q.toString(), "_blank");
-      if (!w) location.href = "oferta.html?" + q.toString();
+      var w = window.open("oferta.html#oferta=" + q.toString(), "_blank");
+      if (!w) location.href = "oferta.html#oferta=" + q.toString();
       trimite("Ofertă " + nr + " — " + (o.firma || o.pers || "fără nume"), {
         "Număr ofertă": nr, Firma: o.firma, "Persoană de contact": o.pers, Telefon: o.tel, Email: o.email,
         Curs: c.nume, "Număr cursanți": String(o.n), Localitate: o.loc, "Preț pe cursant": leiZec(o.pret), Total: lei(o.total),
-        "Link ofertă": location.origin + "/oferta.html?" + q.toString()
+        "Link ofertă": location.origin + "/oferta.html#oferta=" + q.toString()
       }).catch(function () {});
       st.className = "form-status ok";
       st.textContent = "Oferta " + nr + " s-a deschis într-o filă nouă. Am primit și eu o copie și vă sun pentru dată.";
