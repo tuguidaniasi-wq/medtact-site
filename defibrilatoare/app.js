@@ -24,12 +24,13 @@ const popup = $('popup');
 const tileLayer = $('tiles');
 const markerLayer = $('markers');
 const controls = [...document.querySelectorAll('[data-filter]')];
+const romania = {lat:45.94,lon:24.97,label:'România'};
 const iasi = {lat:47.1585,lon:27.6014,label:'Iași'};
 const initialZoom = 14;
 let zoom = 12;
-let center = project(iasi);
+let center = project(romania);
 let userPosition = null;
-let origin = iasi;
+let origin = romania;
 let entries = [];
 let visible = [];
 let selected = null;
@@ -64,6 +65,7 @@ function normalize(value) {
 }
 
 function matchesFilter(entry) {
+  if (origin === iasi && !localEntries.has(entry)) return false;
   if (filter === 'private') return entry.privateSite || entry.restricted;
   if (entry.restricted) return false;
   return filter === 'all' || entry.publicAccess;
@@ -104,9 +106,9 @@ function renderList() {
       element('span',entry.always ? 'badge open' : 'badge',entry.restricted ? 'Acces restricționat' : entry.always ? 'Acces 24/7' : entry.conditional ? 'Acces condiționat' : entry.program ? 'Acces în program' : entry.publicAccess ? 'Acces public' : entry.approximate ? 'Reper aproximativ' : entry.unknownAccess ? 'Acces neconfirmat' : 'Verifică programul'));
     if (entry.privateSite) info.append(element('span','badge ownership','Spațiu privat'));
     button.append(symbol,info);
-    if (hasCoordinates(entry)) {
+    if (hasCoordinates(entry) && origin !== romania) {
       const reading = element('span','distance',formatDistance(distanceFromOrigin(entry)));
-      reading.title = userPosition ? 'Distanță în linie dreaptă de la locația ta' : 'Distanță în linie dreaptă de la centrul Iașului';
+      reading.title = userPosition ? 'Distanță în linie dreaptă de la locația ta' : origin === iasi ? 'Distanță în linie dreaptă de la centrul Iașului' : 'Distanță în linie dreaptă de la punctul de referință al hărții';
       button.append(reading);
     }
     button.addEventListener('click',() => select(entry,true));
@@ -279,9 +281,12 @@ function resetMap() {
   center = project(origin);
   const closest = entries.filter(matchesFilter).filter(hasCoordinates)
     .sort((a,b) => distanceFromOrigin(a)-distanceFromOrigin(b));
-  const localAnchor = distance(iasi,origin) <= 30000 ? origin : iasi;
-  const nearby = closest.filter(entry => distance(localAnchor,entry) <= 30000);
-  fitPoints([localAnchor,...nearby.slice(0,8)]);
+  if (origin === romania || (userPosition && (!closest.length || distanceFromOrigin(closest[0]) > 120000))) {
+    fitPoints(closest);
+  } else {
+    const nearby = closest.filter(entry => distance(origin,entry) <= 30000);
+    fitPoints([origin,...(nearby.length ? nearby : closest.slice(0,1)).slice(0,8)]);
+  }
   drawMap();
 }
 
@@ -406,14 +411,19 @@ function showLocalMap(point, position = null) {
   origin = point;
   selected = null;
   popup.hidden = true;
-  $('area').textContent = position ? 'Locația ta · puncte în Iași' : 'Iași';
+  $('area').textContent = position ? 'Locația ta · România' : point.label;
   resetMap();
   renderList();
 }
 
+$('area-select').addEventListener('change',event => {
+  $('geo-status').textContent = '';
+  showLocalMap(event.target.value === 'iasi' ? iasi : romania);
+});
+
 $('locate').addEventListener('click',() => {
   if (!navigator.geolocation || !window.isSecureContext) {
-    $('geo-status').textContent = 'Locația telefonului cere o pagină HTTPS. Poți consulta harta Iași.';
+    $('geo-status').textContent = 'Locația telefonului cere o pagină HTTPS. Poți consulta harta României.';
     return;
   }
   $('locate').disabled = true;
@@ -422,13 +432,14 @@ $('locate').addEventListener('click',() => {
     $('locate').disabled = false;
     const position = {lat:coords.latitude,lon:coords.longitude};
     $('sort-select').value = 'distance';
+    $('area-select').value = 'romania';
     showLocalMap(position,position);
-    $('geo-status').textContent = 'Locație găsită. Rezultatele din Iași sunt ordonate după distanță.';
+    $('geo-status').textContent = 'Locație găsită. Rezultatele din România sunt ordonate după distanță.';
   }, error => {
     $('locate').disabled = false;
     $('geo-status').textContent = error.code === 1 ?
-      'Accesul la locație este blocat. Permite-l în setările browserului sau consultă harta Iași.' :
-      'Poziția nu a putut fi obținută. Încearcă din nou sau consultă harta Iași.';
+      'Accesul la locație este blocat. Permite-l în setările browserului sau consultă harta României.' :
+      'Poziția nu a putut fi obținută. Încearcă din nou sau consultă harta României.';
   }, {timeout:10000,maximumAge:60000});
 });
 
@@ -455,8 +466,9 @@ $('report-form').addEventListener('submit',event => {
   $('report-status').textContent = 'Fișa a fost pregătită pentru descărcare. Trimite-o persoanei care verifică locațiile.';
 });
 
-entries = reportedLocations;
-showLocalMap(iasi);
+const localEntries = new Set(reportedLocations);
+entries = [...reportedLocations,...nationalLocations];
+showLocalMap(romania);
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load',() => {

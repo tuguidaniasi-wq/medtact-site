@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e2a47">
-<title>MedTact — Localizator DEA Iași</title>
-<meta name="description" content="Găsește defibrilatoarele din Iași, verifică accesul și deschide indicațiile de orientare.">
+<title>MedTact — Localizator DEA România</title>
+<meta name="description" content="Găsește defibrilatoarele din România, verifică accesul și deschide indicațiile de orientare.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Scanează-mă pentru defibrilator! · MedTact Iași">
-<meta property="og:description" content="Harta defibrilatoarelor din Iași, cu informații de acces și indicații de orientare.">
+<meta property="og:title" content="Scanează-mă pentru defibrilator! · MedTact România">
+<meta property="og:description" content="Harta defibrilatoarelor din România, cu informații de acces și indicații de orientare.">
 <link rel="canonical" href="https://medtact.ro/defibrilatoare/">
 <meta property="og:url" content="https://medtact.ro/defibrilatoare/">
 <meta property="og:image" content="https://medtact.ro/defibrilatoare/Scaneaza-ma-pentru-defibrilator.png">
-<meta property="og:image:alt" content="Cod QR MedTact pentru harta defibrilatoarelor din Iași.">
-<link rel="stylesheet" href="style.css?v=10">
+<meta property="og:image:alt" content="Cod QR MedTact pentru harta defibrilatoarelor din România.">
+<link rel="stylesheet" href="style.css?v=11">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<script src="app.js?v=10" defer></script>
+<script src="assets/dea-romania.js?v=11" defer></script>
+<script src="app.js?v=11" defer></script>
 </head>
 <body>
 <header class="top">
@@ -28,7 +29,7 @@
 </header>
 <section class="hero">
   <div class="shell hero-body">
-    <div><h1>Localizator DEA Iași</h1><p class="subtitle">Caută un defibrilator și află cum poți ajunge la el.</p></div>
+    <div><h1>Localizator DEA România</h1><p class="subtitle">Caută un defibrilator și află cum poți ajunge la el.</p></div>
     <button class="report-open" id="report-open" type="button">＋ Propune un defibrilator</button>
   </div>
 </section>
@@ -36,9 +37,11 @@
   <section class="toolbar" aria-label="Căutare">
     <label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Caută o locație sau o adresă..." aria-label="Caută în lista defibrilatoarelor"></label>
     <button class="locate" id="locate"><span data-icon="locate"></span> Locația mea</button>
-    <a class="print-link" href="MedTact-DEA-Iasi.pdf" target="_blank" rel="noopener">Listă PDF pentru tipărire</a>
+    <a class="print-link" href="MedTact-DEA-Iasi.pdf" target="_blank" rel="noopener">Listă PDF Iași</a>
   </section>
   <div class="location-options">
+    <label for="area-select">Zonă</label>
+    <select id="area-select"><option value="romania">România</option><option value="iasi">Municipiul Iași</option></select>
     <label for="sort-select">Ordonează după</label>
     <select id="sort-select"><option value="distance">Distanță</option><option value="address">Adresă</option></select>
     <p id="geo-status" role="status"></p>
@@ -53,14 +56,14 @@
       <div id="viewport" class="viewport" tabindex="0" aria-label="Hartă interactivă. Folosește săgețile pentru deplasare și tastele plus sau minus pentru zoom.">
         <div id="tiles" class="tiles"></div><div id="markers" class="markers"></div>
       </div>
-      <div class="map-label"><span data-icon="pin"></span><span id="area">Iași</span></div>
+      <div class="map-label"><span data-icon="pin"></span><span id="area">România</span></div>
       <div class="map-controls"><div class="zoom"><button id="plus" aria-label="Mărește harta" data-icon="plus"></button><button id="minus" aria-label="Micșorează harta" data-icon="minus"></button></div><button id="reset" aria-label="Centrează harta" data-icon="locate"></button></div>
       <div id="popup" class="popup" hidden></div>
       <div class="legend"><span data-icon="bolt"></span> Defibrilator (DEA)</div>
       <div class="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
     </section>
   </section>
-  <div class="statusline"><span data-icon="info"></span><p id="status">Registru pentru municipiul Iași. Verifică disponibilitatea la locație.</p></div>
+  <div class="statusline"><span data-icon="info"></span><p id="status">Acoperire parțială în România. Date din OpenAEDMap / OpenStreetMap și sursele din fișe. Verifică disponibilitatea la locație.</p></div>
   <section id="resurse" class="resources" aria-labelledby="resources-title"><h2 id="resources-title">Prim ajutor</h2><div>
     <a href="https://igsu.ro/" target="_blank" rel="noopener">Resurse IGSU ↗</a>
     <a href="https://medtact.ro/" target="_blank" rel="noopener">Cursuri MedTact ↗</a>
