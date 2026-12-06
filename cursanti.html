@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pentru cursanți | MEDTACT</title>
-  <meta name="description" content="Suportul de recapitulare MEDTACT pentru cursul practic de prim ajutor BLS-AED.">
+  <title>Recapitulare curs prim ajutor BLS-AED | MEDTACT</title>
+  <meta name="description" content="Descarcă suportul MEDTACT pentru cursul practic de prim ajutor BLS-AED și parcurge fișa de recapitulare pentru cursanți.">
   <link rel="canonical" href="https://medtact.ro/cursanti.html">
   <link rel="icon" href="assets/favicon.ico">
   <link rel="stylesheet" href="assets/style.css?v=17">
@@ -15,7 +15,7 @@
     <a href="index.html" class="brand">
       <img src="assets/logo-cropped.png" alt="MEDTACT">
     </a>
-    <nav class="main-nav">
+    <nav class="main-nav" id="main-nav" aria-label="Navigare principală">
       <ul>
         <li><a href="index.html">Acasă</a></li>
         <li><a href="cursuri.html">Cursuri</a></li>
@@ -26,7 +26,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <button class="nav-toggle" aria-label="Meniu">☰</button>
+    <button class="nav-toggle" type="button" aria-label="Meniu" aria-controls="main-nav" aria-expanded="false">☰</button>
   </div>
 </header>
 <main>
@@ -45,6 +45,26 @@
       </article>
     </div>
   </section>
+  <section aria-labelledby="titlu-recapitulare">
+    <div class="wrap">
+      <article class="course-card">
+        <h2 id="titlu-recapitulare">Fișă de recapitulare</h2>
+        <p>Răspunde în gând, apoi deschide fiecare întrebare și revino la secțiunea indicată în suport.</p>
+        <details>
+          <summary>Unde revăd exercițiul cu defibrilatorul?</summary>
+          <p>Consultă secțiunea despre resuscitare și defibrilare. Notează ce ai vrea să mai exersezi pe manechin la următoarea sesiune.</p>
+        </details>
+        <details>
+          <summary>Unde găsesc exercițiul despre căile aeriene?</summary>
+          <p>Revino la secțiunea despre dezobstrucția căilor aeriene și recapitulează situațiile discutate cu instructorul.</p>
+        </details>
+        <details>
+          <summary>Cum verific certificatul de participare?</summary>
+          <p>Folosește seria înscrisă pe certificat în <a href="https://tuguidaniasi-wq.github.io/medtact-verify/">pagina MEDTACT de verificare</a>.</p>
+        </details>
+      </article>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -57,7 +77,7 @@
         <h4>Navigare</h4>
         <ul>
           <li><a href="cursuri.html">Cursuri</a></li>
-        <li><a href="cursanti.html">Pentru cursanți</a></li>
+          <li><a href="cursanti.html">Pentru cursanți</a></li>
           <li><a href="firme.html">Pentru firme</a></li>
           <li><a href="control-itm.html">Test: pregătiți pentru control?</a></li>
           <li><a href="parteneri.html">Pentru consultanți SSM</a></li>
@@ -83,6 +103,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/main.js?v=6"></script>
+<script src="assets/main.js?v=7"></script>
 </body>
 </html>

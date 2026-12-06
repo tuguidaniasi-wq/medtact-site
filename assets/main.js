@@ -1,11 +1,23 @@
 document.addEventListener("DOMContentLoaded", function () {
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector("nav.main-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      nav.classList.toggle("open");
-    });
+  if (!toggle || !nav) return;
+
+  function setMenuOpen(open) {
+    nav.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
   }
+
+  toggle.addEventListener("click", function () {
+    setMenuOpen(!nav.classList.contains("open"));
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMenuOpen(false);
+      if (toggle.getClientRects().length) toggle.focus();
+    }
+  });
 });
 
 /* Metronom RCP: 110 bătăi pe minut, cu sunet scurt la fiecare compresie */
