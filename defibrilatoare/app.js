@@ -66,9 +66,10 @@ function normalize(value) {
 
 function matchesFilter(entry) {
   if (origin === iasi && !localEntries.has(entry)) return false;
-  if (filter === 'private') return entry.privateSite || entry.restricted;
+  const limitedAccess = entry.restricted || entry.conditional || Boolean(entry.program);
+  if (filter === 'private') return entry.privateSite && limitedAccess;
   if (entry.restricted) return false;
-  return filter === 'all' || entry.publicAccess;
+  return filter === 'all' || (entry.publicAccess && !limitedAccess);
 }
 
 function hasCoordinates(entry) {
@@ -103,7 +104,7 @@ function renderList() {
     symbol.innerHTML = icon('bolt');
     const info = element('span','item-info');
     info.append(element('span','item-name',entry.name),element('span','item-address',entry.address),
-      element('span',entry.always ? 'badge open' : 'badge',entry.restricted ? 'Acces restricționat' : entry.always ? 'Acces 24/7' : entry.conditional ? 'Acces condiționat' : entry.program ? 'Acces în program' : entry.publicAccess ? 'Acces public' : entry.approximate ? 'Reper aproximativ' : entry.unknownAccess ? 'Acces neconfirmat' : 'Verifică programul'));
+      element('span',entry.always ? 'badge open' : 'badge',entry.restricted ? 'Acces restricționat' : entry.always ? 'Acces 24/7' : entry.program ? 'Acces în program' : entry.conditional ? 'Acces condiționat' : entry.publicAccess ? 'Acces public' : entry.approximate ? 'Reper aproximativ' : entry.unknownAccess ? 'Acces neconfirmat' : 'Verifică programul'));
     if (entry.privateSite) info.append(element('span','badge ownership','Spațiu privat'));
     button.append(symbol,info);
     if (hasCoordinates(entry) && origin !== romania) {
@@ -127,7 +128,7 @@ function select(entry, fromList) {
   const content = element('div','popup-content');
   content.append(element('strong','',entry.name),element('p','',entry.address));
   popup.replaceChildren(content);
-  content.append(element('p','',entry.restricted ? 'Aparat într-un spațiu cu acces restricționat. Contactează operatorul pentru informații despre acces.' : entry.always ? 'Acces indicat: 24/7' : entry.conditional ? 'Acces condiționat. Verifică disponibilitatea la personal.' : entry.publicAccess ? 'Acces public raportat. Programul aparatului trebuie verificat.' : entry.approximate ? 'Marcajul indică amplasamentul aproximativ. Verifică poziția exactă a aparatului și programul la fața locului.' : entry.unknownAccess ? 'Accesul public nu este confirmat în OpenStreetMap.' : 'Programul de acces trebuie verificat.'));
+  content.append(element('p','',entry.restricted ? 'Aparat într-un spațiu cu acces restricționat. Contactează operatorul pentru informații despre acces.' : entry.always ? 'Acces indicat: 24/7' : entry.program ? 'Acces în funcție de programul locației.' : entry.conditional ? 'Acces condiționat. Verifică disponibilitatea la personal.' : entry.publicAccess ? 'Acces public raportat. Programul aparatului trebuie verificat.' : entry.approximate ? 'Marcajul indică amplasamentul aproximativ. Verifică poziția exactă a aparatului și programul la fața locului.' : entry.unknownAccess ? 'Accesul public nu este confirmat în OpenStreetMap.' : 'Programul de acces trebuie verificat.'));
   if (entry.privateSite) content.append(element('p','','Amplasat într-un spațiu privat.'));
   if (entry.source) {
     const source = element('a','',entry.sourceTitle);
@@ -147,11 +148,13 @@ function select(entry, fromList) {
   }
   if (entry.program) {
     content.append(element('p','',entry.program));
-    const schedule = element('a','','Programul Palas Mall');
-    schedule.href = 'https://www.palasmall.ro/contact';
-    schedule.target = '_blank';
-    schedule.rel = 'noopener';
-    content.append(schedule);
+    if (entry.programSource) {
+      const schedule = element('a','','Programul locației');
+      schedule.href = entry.programSource;
+      schedule.target = '_blank';
+      schedule.rel = 'noopener';
+      content.append(schedule);
+    }
   }
   if (entry.details) content.append(element('p','',entry.details));
   if (entry.approximate) content.append(element('p','','Marcaj aproximativ al amplasamentului.'));
@@ -376,6 +379,7 @@ const iasiAddressReports = [
   id:`iasi-address-${index}`,name,address,lat,lon,details,privateSite,conditional,publicAccess:!conditional,approximate:true,
   program:privateSite && name !== 'Palas – zona foișorului' ?
     'Programul publicat al mallului: zilnic 10:00–22:00. Accesul la aparat depinde de zona interioară și de programul locației.' : undefined,
+  programSource:privateSite && name !== 'Palas – zona foișorului' ? 'https://www.palasmall.ro/contact' : undefined,
   source:helpMeSource,sourceTitle:'HelpMe · fișă furnizată de utilizator',reference
 }));
 

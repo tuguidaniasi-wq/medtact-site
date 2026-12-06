@@ -593,7 +593,8 @@ const nationalLocations = [
     "source": "https://www.radiomures.ro/stiri/sighisoara-va-avea-defribrilatoare-mobile.html",
     "sourceTitle": "Radio România Târgu Mureș",
     "privateSite": true,
-    "publicAccess": false
+    "publicAccess": false,
+    "program": "Aparat raportat în magazin. Verifică programul și accesul la personal."
   },
   {
     "id": "report-7-1",
@@ -606,7 +607,8 @@ const nationalLocations = [
     "source": "https://www.radiomures.ro/stiri/sighisoara-va-avea-defribrilatoare-mobile.html",
     "sourceTitle": "Radio România Târgu Mureș",
     "privateSite": true,
-    "publicAccess": false
+    "publicAccess": false,
+    "program": "Aparat raportat în magazin. Verifică programul și accesul la personal."
   },
   {
     "id": "report-7-2",
@@ -619,7 +621,8 @@ const nationalLocations = [
     "source": "https://www.radiomures.ro/stiri/sighisoara-va-avea-defribrilatoare-mobile.html",
     "sourceTitle": "Radio România Târgu Mureș",
     "privateSite": true,
-    "publicAccess": false
+    "publicAccess": false,
+    "program": "Aparat raportat în magazin. Verifică programul și accesul la personal."
   },
   {
     "id": "report-7-3",
@@ -632,7 +635,8 @@ const nationalLocations = [
     "source": "https://www.radiomures.ro/stiri/sighisoara-va-avea-defribrilatoare-mobile.html",
     "sourceTitle": "Radio România Târgu Mureș",
     "privateSite": true,
-    "publicAccess": false
+    "publicAccess": false,
+    "program": "Aparat raportat în magazin. Verifică programul și accesul la personal."
   },
   {
     "id": "private-medimpact",
@@ -659,7 +663,9 @@ const nationalLocations = [
     "source": "https://decisepoate.ro/2023/10/11/un-defibrilator-va-fi-de-acum-inainte-disponibil-pentru-urgente-medicale-in-sun-plaza/",
     "sourceTitle": "Anunțul donației",
     "details": "Destinat vizitatorilor. Confirmă la personal poziția aparatului și disponibilitatea.",
-    "publicAccess": false
+    "publicAccess": false,
+    "program": "Aparat anunțat pentru vizitatori. Galeria comercială are program publicat zilnic 10:00–22:00. Confirmă disponibilitatea la personal.",
+    "programSource": "https://www.sun-plaza.ro/contact/"
   },
   {
     "id": "rediu-mega-image",
