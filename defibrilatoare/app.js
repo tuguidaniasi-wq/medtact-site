@@ -26,6 +26,13 @@ const markerLayer = $('markers');
 const controls = [...document.querySelectorAll('[data-filter]')];
 const romania = {lat:45.94,lon:24.97,label:'România'};
 const iasi = {lat:47.1585,lon:27.6014,label:'Iași'};
+const countyAreas = new Map(countyDefinitions.map(([code,label,south,west,north,east]) => [
+  code,{
+    countyCode:code,label:code === 'B' ? label : `Județul ${label}`,
+    lat:(south+north)/2,lon:(west+east)/2,
+    corners:[{lat:south,lon:west},{lat:north,lon:east}]
+  }
+]));
 const initialZoom = 14;
 let zoom = 12;
 let center = project(romania);
@@ -66,6 +73,7 @@ function normalize(value) {
 
 function matchesFilter(entry) {
   if (origin === iasi && !localEntries.has(entry)) return false;
+  if (origin.countyCode && countyByEntryId[entry.id] !== origin.countyCode) return false;
   const limitedAccess = entry.restricted || entry.conditional || Boolean(entry.program);
   if (filter === 'private') return entry.privateSite && limitedAccess;
   if (entry.restricted) return false;
@@ -96,7 +104,13 @@ function renderList() {
   }
   $('count').textContent = visible.length;
   list.replaceChildren();
-  if (!visible.length) list.append(element('p','empty',entries.length ? 'Nicio locație nu corespunde căutării.' : 'Nu există defibrilatoare publice cu acces documentat în rezultatele acestei zone.'));
+  if (!visible.length) {
+    const noCountyEntries = origin.countyCode &&
+      !entries.some(entry => countyByEntryId[entry.id] === origin.countyCode);
+    list.append(element('p','empty',noCountyEntries ?
+      'Registrul MedTact nu are încă puncte documentate în această zonă.' :
+      'Nicio locație nu corespunde căutării sau filtrului.'));
+  }
   for (const entry of visible) {
     const button = element('button','item');
     button.setAttribute('aria-current',String(entry === selected));
@@ -284,7 +298,9 @@ function resetMap() {
   center = project(origin);
   const closest = entries.filter(matchesFilter).filter(hasCoordinates)
     .sort((a,b) => distanceFromOrigin(a)-distanceFromOrigin(b));
-  if (origin === romania || (userPosition && (!closest.length || distanceFromOrigin(closest[0]) > 120000))) {
+  if (origin.countyCode) {
+    fitPoints(origin.corners);
+  } else if (origin === romania || (userPosition && (!closest.length || distanceFromOrigin(closest[0]) > 120000))) {
     fitPoints(closest);
   } else {
     const nearby = closest.filter(entry => distance(origin,entry) <= 30000);
@@ -420,9 +436,16 @@ function showLocalMap(point, position = null) {
   renderList();
 }
 
+for (const [code,area] of countyAreas) {
+  const option = element('option','',area.label);
+  option.value = code;
+  $('county-options').append(option);
+}
+
 $('area-select').addEventListener('change',event => {
   $('geo-status').textContent = '';
-  showLocalMap(event.target.value === 'iasi' ? iasi : romania);
+  const value = event.target.value;
+  showLocalMap(value === 'iasi' ? iasi : countyAreas.get(value) ?? romania);
 });
 
 $('locate').addEventListener('click',() => {
