@@ -1,6 +1,6 @@
-const cacheName = 'medtact-iasi-v15';
+const cacheName = 'medtact-iasi-v16';
 const files = [
-  './', './index.html', './style.css?v=13', './app.js?v=13',
+  './', './index.html', './style.css?v=16', './app.js?v=16',
   './assets/dea-romania.js?v=13', './assets/judete.js?v=13', './manifest.webmanifest', './assets/medtact-logo.png',
   './assets/icon-192.png', './assets/icon-512.png', './MedTact-DEA-Iasi.pdf'
 ];

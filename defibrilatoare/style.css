@@ -123,6 +123,35 @@ footer{border-top:1px solid var(--line);background:#fff;color:#597169}
 .resources div{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .resources a{display:block;background:white;border:1px solid var(--line);border-radius:9px;padding:12px;font-weight:800}
 .resources a:hover{border-color:#00803f}
+
+.resources .courses-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 24px;
+  background: #ffda44;
+  color: #17283b;
+  border: 2px solid #8a5700;
+  box-shadow: 0 4px 0 #8a5700;
+  font-size: 1.125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.resources .courses-link:hover {
+  background: #ffe579;
+  border-color: #8a5700;
+}
+.resources .courses-link:focus-visible {
+  outline: 3px solid #17283b;
+  outline-offset: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .courses-link.is-visible { animation: courses-pulse 1.4s ease-out 3; }
+  @keyframes courses-pulse {
+    from { box-shadow: 0 4px 0 #8a5700, 0 0 0 0 #b16a0070; }
+    to { box-shadow: 0 4px 0 #8a5700, 0 0 0 9px #b16a0000; }
+  }
+}
 #report{max-height:calc(100% - 24px);width:min(460px,calc(100% - 24px));border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 12px 45px #081a2e45;color:var(--text);background:white}
 #report::backdrop{background:#081a2eaa}
 #report form{display:grid;gap:10px}

@@ -497,6 +497,16 @@ const localEntries = new Set(reportedLocations);
 entries = [...reportedLocations,...nationalLocations];
 showLocalMap(romania);
 
+const coursesLink = document.querySelector('.courses-link');
+if (coursesLink && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    coursesLink.classList.add('is-visible');
+    observer.disconnect();
+  }, {threshold: 0.5});
+  observer.observe(coursesLink);
+}
+
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load',() => {
     if (!window.Capacitor?.isNativePlatform()) navigator.serviceWorker.register('./sw.js').catch(() => {});
