@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ofertă de preț — MEDTACT</title>
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.ico">
 <link rel="stylesheet" href="assets/style.css?v=16">
 <style>
@@ -133,7 +134,6 @@
 </main>
 
 <script src="assets/conversie.js?v=11"></script>
-<script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function () {
   var M = window.MEDTACT, q = new URLSearchParams(location.search);
@@ -167,11 +167,8 @@
     if (pr) document.getElementById("o-ref").textContent = "Recomandat de " + pr.nume + (pr.firma ? ", " + pr.firma : "");
   }).catch(function () {});
 
-  // Oferta trimisă de Dan unei firme: contorul arată când a fost deschisă
-  if (q.get("src") === "dan") {
-    var slug = (q.get("f") || "firma").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
-    setTimeout(function () { M.ev("oferta-deschisa-" + slug); }, 1500);
-    if (q.get("p")) document.querySelector(".of-tools p").textContent = "Bună ziua, " + q.get("p") + ". Oferta de mai jos e pregătită pentru " + (q.get("f") || "firma dumneavoastră") + ". O puteți salva ca PDF.";
+  if (q.get("src") === "dan" && q.get("p")) {
+    document.querySelector(".of-tools p").textContent = "Bună ziua, " + q.get("p") + ". Oferta de mai jos e pregătită pentru " + (q.get("f") || "firma dumneavoastră") + ". O puteți salva ca PDF.";
   }
 })();
 </script>
