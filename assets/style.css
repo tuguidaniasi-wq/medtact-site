@@ -684,3 +684,10 @@ form.is-sent input, form.is-sent select, form.is-sent textarea { opacity: .6; }
 .review-box h3 { margin: 0 0 4px; }
 .review-box p { margin: 0; color: var(--navy); }
 @media (max-width: 760px) { .review-box { grid-template-columns: 1fr; text-align: left; } }
+
+.aed-home { background: var(--mist); }
+.aed-home-grid { display: grid; grid-template-columns: minmax(0, 1fr) min(320px, 42%); align-items: center; gap: clamp(24px, 5vw, 72px); }
+.aed-home-grid p { margin: 12px 0 20px; max-width: 46ch; }
+.aed-home-qr { display: block; width: min(100%, 320px); }
+.aed-home-qr img { display: block; width: 100%; height: auto; border-radius: var(--radius-l); }
+@media (max-width: 680px) { .aed-home-grid { grid-template-columns: 1fr; } }
