@@ -73,17 +73,18 @@
   });
 
   /* ---------- Atribuirea cererilor din campania Google Ads ---------- */
+  var numeCampanieOferta = "medtact_firme_iasi";
   var campanieOferta = new URLSearchParams(location.search);
   var dinGoogleAds = campanieOferta.get("utm_source") === "google" &&
     campanieOferta.get("utm_medium") === "cpc" &&
-    campanieOferta.get("utm_campaign") === "medtact_firme_iasi";
+    campanieOferta.get("utm_campaign") === numeCampanieOferta;
 
   if (dinGoogleAds && location.pathname === "/firme.html") {
     $$('a[href^="contact.html"]').forEach(function (link) {
       var destinatie = new URL(link.href);
       destinatie.searchParams.set("utm_source", "google");
       destinatie.searchParams.set("utm_medium", "cpc");
-      destinatie.searchParams.set("utm_campaign", "medtact_firme_iasi");
+      destinatie.searchParams.set("utm_campaign", numeCampanieOferta);
       link.href = destinatie.href;
     });
   }
@@ -94,7 +95,7 @@
     Object.keys(campuri).forEach(function (k) { if (campuri[k]) body[k] = campuri[k]; });
     body["Pagina"] = location.pathname.replace(/^\//, "") || "index.html";
     if (REF) body["Recomandat de partener"] = REF;
-    if (formspreeEndpoint && dinGoogleAds) body["Sursa campaniei"] = "Google Ads / medtact_firme_iasi";
+    if (formspreeEndpoint && dinGoogleAds) body["Sursa campaniei"] = "Google Ads / " + numeCampanieOferta;
     var headers = { "Accept": "application/json" };
     var payload;
     if (formspreeEndpoint) {
