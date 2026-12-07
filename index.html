@@ -24,26 +24,66 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "name": "MEDTACT",
-  "url": "https://medtact.ro/",
-  "logo": "https://medtact.ro/assets/logo-cropped.png",
-  "image": "https://medtact.ro/assets/og-image.png",
-  "description": "Instructaj de prim ajutor la sediul firmei, cu simulări pe manechine și defibrilator de antrenament, susținut de Dan Țugui, formator și trainer medical în Iași.",
-  "telephone": "+40790383235",
-  "email": "tuguidaniasi@gmail.com",
-  "founder": {
-    "@type": "Person",
-    "name": "Dan Țugui"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Iași",
-    "addressCountry": "RO"
-  },
-  "areaServed": ["Iași", "Pașcani", "Roman", "Târgu Frumos"],
-  "sameAs": ["https://tuguidaniasi-wq.github.io/medtact-verify/"],
-  "contactPoint": {"@type": "ContactPoint", "telephone": "+40790383235", "contactType": "customer service", "availableLanguage": "Romanian"}
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "name": "MEDTACT",
+      "url": "https://medtact.ro/",
+      "logo": "https://medtact.ro/assets/logo-cropped.png",
+      "image": "https://medtact.ro/assets/og-image.png",
+      "description": "Instructaj de prim ajutor la sediul firmei, cu simulări pe manechine și defibrilator de antrenament, susținut de Dan Țugui, formator și trainer medical în Iași.",
+      "telephone": "+40790383235",
+      "email": "tuguidaniasi@gmail.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Dan Țugui"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Iași",
+        "addressCountry": "RO"
+      },
+      "areaServed": [
+        "Iași",
+        "Pașcani",
+        "Roman",
+        "Târgu Frumos"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+40790383235",
+        "contactType": "customer service",
+        "availableLanguage": "Romanian"
+      },
+      "@id": "https://medtact.ro/#organization"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://medtact.ro/#website",
+      "url": "https://medtact.ro/",
+      "name": "MEDTACT",
+      "inLanguage": "ro-RO",
+      "publisher": {
+        "@id": "https://medtact.ro/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://medtact.ro/#first-aid-training",
+      "name": "Cursuri practice de prim ajutor pentru firme",
+      "serviceType": "Instruire de prim ajutor la sediul firmei",
+      "provider": {
+        "@id": "https://medtact.ro/#organization"
+      },
+      "areaServed": [
+        "Iași",
+        "Pașcani",
+        "Roman",
+        "Târgu Frumos"
+      ],
+      "url": "https://medtact.ro/firme.html"
+    }
+  ]
 }
 </script>
 </head>
