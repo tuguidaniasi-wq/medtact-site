@@ -79,7 +79,7 @@
     campanieOferta.get("utm_campaign") === "medtact_firme_iasi";
 
   if (dinGoogleAds && location.pathname === "/firme.html") {
-    $('a[href^="contact.html"]').forEach(function (link) {
+    $$('a[href^="contact.html"]').forEach(function (link) {
       var destinatie = new URL(link.href);
       destinatie.searchParams.set("utm_source", "google");
       destinatie.searchParams.set("utm_medium", "cpc");
