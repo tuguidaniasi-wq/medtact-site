@@ -73,21 +73,34 @@
   });
 
   /* ---------- Trimitere formular, cu email ca plasă de siguranță ---------- */
-  function trimite(subiect, campuri) {
+  function trimite(subiect, campuri, formspreeEndpoint) {
     var body = { _subject: subiect, _template: "table", _captcha: "false" };
     Object.keys(campuri).forEach(function (k) { if (campuri[k]) body[k] = campuri[k]; });
     body["Pagina"] = location.pathname.replace(/^\//, "") || "index.html";
     if (REF) body["Recomandat de partener"] = REF;
-    return fetch(CFG.form, {
+    var headers = { "Accept": "application/json" };
+    var payload;
+    if (formspreeEndpoint) {
+      payload = new FormData();
+      Object.keys(body).forEach(function (key) {
+        if (key !== "_template" && key !== "_captcha") payload.append(key, body[key]);
+      });
+    } else {
+      headers["Content-Type"] = "application/json";
+      payload = JSON.stringify(body);
+    }
+    return fetch(formspreeEndpoint || CFG.form, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(body)
+      headers: headers,
+      body: payload
     }).then(function (r) {
       return r.text().then(function (t) {
         try { return JSON.parse(t); } catch (e) { throw new Error("HTTP " + r.status + ": " + t.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 160)); }
       });
     }).then(function (j) {
-      if (String(j.success) !== "true") throw new Error(j.message || "netrimis");
+      if (formspreeEndpoint ? j.ok !== true : String(j.success) !== "true") {
+        throw new Error(j.message || "netrimis");
+      }
       ev("lead-" + subiect.split(" ")[0].toLowerCase());
       return j;
     });
@@ -121,7 +134,8 @@
       if (c.Nume) subiect += " — " + c.Nume;
       btn.disabled = true; var txt = btn.textContent; btn.textContent = "Se trimite...";
       st.className = "form-status"; st.textContent = "";
-      trimite(subiect, c).then(function () {
+      var endpoint = form.hasAttribute("data-formspree") ? form.action : undefined;
+      trimite(subiect, c, endpoint).then(function () {
         form.classList.add("is-sent");
         st.className = "form-status ok";
         st.innerHTML = esc(form.getAttribute("data-ok") || "Am primit cererea. Vă sun în cel mai scurt timp, de obicei în aceeași zi.");
