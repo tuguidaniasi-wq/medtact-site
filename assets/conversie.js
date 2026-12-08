@@ -316,23 +316,68 @@
       var o = oferta(), c = CURSURI[o.curs];
       this.href = waDin("Bună ziua, vreau o ofertă MEDTACT.\nCurs: " + c.nume + "\nNumăr de " + PL[c.unit] + ": " + o.n + "\nLocalitate: " + o.loc + (o.firma ? "\nFirma: " + o.firma : "") + "\nTotal din calculator: " + lei(o.total));
     });
+    var submit = $('button[type="submit"]', form);
+    var st = $(".form-status", form);
+    var sending = false;
+    function control(tag, label, href) {
+      var el = document.createElement(tag);
+      el.textContent = label;
+      if (tag === "a") el.href = href;
+      else el.type = "button";
+      st.appendChild(document.createTextNode(" "));
+      st.appendChild(el);
+      return el;
+    }
+    function status(kind, message, url) {
+      st.className = "form-status" + (kind ? " " + kind : "");
+      st.textContent = message;
+      if (url) {
+        var link = control("a", "Deschideți oferta PDF", url);
+        link.target = "_blank";
+        link.rel = "noopener";
+      }
+    }
+    function sendOffer(request) {
+      if (sending) return;
+      sending = true;
+      submit.disabled = true;
+      status("", "Cererea se trimite…", request.url);
+      trimite(request.subject, request.fields).then(function () {
+        status("ok", "Cererea pentru oferta " + request.number + " a fost acceptată pentru trimitere.", request.url);
+      }, function () {
+        status("err", "Trimiterea cererii nu a fost confirmată. Oferta PDF rămâne disponibilă.", request.url);
+        var retry = control("button", "Reîncercați trimiterea");
+        retry.className = "btn btn-ghost";
+        retry.addEventListener("click", function () { sendOffer(request); });
+        control("a", "Scrieți pe WhatsApp", waDin("Bună ziua, doresc să discut despre oferta MEDTACT " + request.number + "."));
+      }).finally(function () {
+        sending = false;
+        submit.disabled = false;
+      });
+    }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var o = oferta(), st = $(".form-status", form), c = CURSURI[o.curs];
-      if (!o.tel && !o.email) { st.className = "form-status err"; st.textContent = "Lăsați un telefon sau un email, ca să vă pot confirma data cursului."; $("#calc-tel", root).focus(); return; }
+      if (sending) return;
+      var o = oferta(), c = CURSURI[o.curs];
+      if (!o.tel && !o.email) {
+        status("err", "Lăsați un telefon sau un email, ca să vă pot confirma data cursului.");
+        $("#calc-tel", root).focus();
+        return;
+      }
       var nr = "OF-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + String(Date.now()).slice(-4);
       var q = new URLSearchParams({ nr: nr, c: o.curs, n: o.n, f: o.firma, p: o.pers, t: o.tel, e: o.email, l: o.loc });
       if (REF) q.set("ref", REF);
-      // Fereastra se deschide imediat, ca browserul să nu o blocheze
-      var w = window.open("oferta.html#oferta=" + q.toString(), "_blank");
-      if (!w) location.href = "oferta.html#oferta=" + q.toString();
-      trimite("Ofertă " + nr + " — " + (o.firma || o.pers || "fără nume"), {
-        "Număr ofertă": nr, Firma: o.firma, "Persoană de contact": o.pers, Telefon: o.tel, Email: o.email,
-        Curs: c.nume, "Număr cursanți": String(o.n), Localitate: o.loc, "Preț pe cursant": leiZec(o.pret), Total: lei(o.total),
-        "Link ofertă": location.origin + "/oferta.html#oferta=" + q.toString()
-      }).catch(function () {});
-      st.className = "form-status ok";
-      st.textContent = "Oferta " + nr + " s-a deschis într-o filă nouă. Am primit și eu o copie și vă sun pentru dată.";
+      var url = "oferta.html#oferta=" + q.toString();
+      // Keep PDF access independent of delivery, including when a new tab is blocked.
+      window.open(url, "_blank", "noopener");
+      sendOffer({
+        number: nr, url: url, subject: "Ofertă " + nr + " — " + (o.firma || o.pers || "fără nume"),
+        fields: {
+          "Număr ofertă": nr, Firma: o.firma, "Persoană de contact": o.pers, Telefon: o.tel, Email: o.email,
+          Curs: c.nume, "Număr cursanți": String(o.n), Localitate: o.loc, "Preț pe cursant": leiZec(o.pret), Total: lei(o.total),
+          "Link ofertă": location.origin + "/" + url
+        }
+      });
     });
   })();
 })();
