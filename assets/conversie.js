@@ -342,7 +342,7 @@
       sending = true;
       submit.disabled = true;
       status("", "Cererea se trimite…", request.url);
-      trimite(request.subject, request.fields).then(function () {
+      trimite(request.subject, request.fields, form.dataset.quoteEndpoint).then(function () {
         status("ok", "Cererea pentru oferta " + request.number + " a fost acceptată pentru trimitere.", request.url);
       }, function () {
         status("err", "Trimiterea cererii nu a fost confirmată. Oferta PDF rămâne disponibilă.", request.url);
