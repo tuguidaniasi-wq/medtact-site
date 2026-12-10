@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cum a fost cursul de prim ajutor? | MedTact</title>
+<meta name="description" content="Spuneți-ne cum a fost cursul de prim ajutor. Lăsați o recenzie pe Google sau trimiteți un mesaj direct către MedTact.">
+<link rel="canonical" href="https://medtact.ro/recenzii.html">
+<link rel="stylesheet" href="assets/style.css?v=17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;600;700&display=swap">
+<style>
+.review-page {max-width:780px;margin:auto;padding:2.5rem 1rem 3rem}
+.review-page h1 {font-size:clamp(2rem,7vw,3rem);line-height:1.15;margin:0 0 .75rem}
+.review-page p {margin:.5rem 0 1rem}
+.review-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.4rem 0}
+.review-choice,.review-form-box {background:#fff;color:#10263d;border:1px solid #d6e0e9;border-radius:12px;padding:1.1rem}
+.review-choice h2,.review-form-box h2 {font-size:1.35rem;margin:0}
+.review-choice {display:flex;flex-direction:column;align-items:flex-start}
+.review-choice .btn {margin-top:auto;text-align:center;min-height:44px}
+.review-form-box:target {scroll-margin-top:6rem}
+.review-form-box label:not(.review-consent),.review-form-box textarea {display:block;width:100%}
+.review-form-box textarea {box-sizing:border-box;font:inherit;color:#10263d;border:1px solid #657585;border-radius:6px;padding:.65rem;min-height:7rem;margin:.5rem 0}
+.review-consent {display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0}
+.review-consent input {width:1.2rem;height:1.2rem;flex-shrink:0;margin-top:.18rem}
+.review-form-box details {margin:1rem 0}
+.review-form-box summary {cursor:pointer;text-decoration:underline}
+.review-page :focus-visible {outline:3px solid #285da7;outline-offset:3px}
+#feedback-status:empty {display:none}
+@media(max-width:600px){.review-choices{grid-template-columns:1fr}.review-page{padding-top:1.75rem}}
+</style>
+<script src="assets/main.js?v=7" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="./" class="brand">
+      <img src="assets/logo-cropped.png" alt="MEDTACT">
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Navigare principală">
+      <ul>
+        <li><a href="./">Acasă</a></li>
+        <li><a href="cursuri.html">Cursuri</a></li>
+        <li><a href="cursanti.html">Pentru cursanți</a></li>
+        <li><a href="sfaturi.html" aria-label="Sfaturi de prim ajutor">Sfaturi</a></li>
+        <li><a href="defibrilatoare/">Harta DEA</a></li>
+        <li><a href="firme.html">Pentru firme</a></li>
+        <li><a href="despre.html">Despre</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Meniu" aria-controls="main-nav" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main class="review-page" id="continut">
+  <h1>Cum a fost cursul de prim ajutor?</h1>
+  <p>Ne puteți spune ce v-a fost util și ce am putea îmbunătăți. Alegeți unde să lăsați mesajul.</p>
+  <div class="review-choices">
+    <div class="review-choice">
+      <h2>Recenzie pe Google</h2>
+      <p>Recenzia este publică pe profilul MedTact. Aveți nevoie de un cont Google.</p>
+      <a class="btn btn-primary" href="https://g.page/r/CRb8FK2TGa2PEBM/review">Scrieți pe Google</a>
+    </div>
+    <div class="review-choice">
+      <h2>Mesaj direct către MedTact</h2>
+      <p>Nu aveți nevoie de cont. Mesajul rămâne privat dacă nu ne dați acordul să îl publicăm.</p>
+      <a class="btn btn-primary" href="#feedback">Scrieți pe MedTact</a>
+    </div>
+  </div>
+  <div class="review-form-box" id="feedback">
+    <h2>Mesajul dvs. despre curs</h2>
+    <form id="feedback-med" action="https://formspree.io/f/xnpvjlor" method="post">
+      <label for="mesaj">Spuneți-ne în câteva cuvinte</label>
+      <textarea id="mesaj" name="message" required maxlength="1500" rows="5" aria-describedby="feedback-help"></textarea>
+      <p id="feedback-help">Nu includeți nume, date de contact sau informații medicale.</p>
+      <label class="review-consent"><input type="checkbox" name="acord_publicare" value="Da, fără nume"><span>Sunt de acord ca MedTact să publice acest mesaj, fără nume, pe medtact.ro. Bifa este opțională.</span></label>
+      <details>
+        <summary>Cum este folosit mesajul</summary>
+        <p>Țugui Dan PFA (CUI 53999242) folosește mesajul pentru a îmbunătăți cursurile. Mesajul este transmis prin Formspree către MedTact. Îl publicăm pe medtact.ro numai dacă bifați acordul. Îl puteți retrage scriind la <a href="mailto:tuguidaniasi@gmail.com">tuguidaniasi@gmail.com</a> și indicând textul trimis.</p>
+      </details>
+      <button class="btn btn-primary" type="submit">Trimiteți mesajul</button>
+      <p role="status" id="feedback-status"></p>
+    </form>
+  </div>
+  <p><a href="./#ce-spun-cursantii">Ce spun cursanții</a> · <a href="./">Înapoi la MedTact</a></p>
+</main>
+<script>
+const feedbackForm=document.getElementById("feedback-med");
+feedbackForm.addEventListener("submit",async function(event){
+  event.preventDefault();
+  const status=document.getElementById("feedback-status");
+  const button=feedbackForm.querySelector("button");
+  const message=document.getElementById("mesaj");
+  if(!message.value.trim()){status.textContent="Scrieți câteva cuvinte despre curs.";message.focus();return;}
+  button.disabled=true;
+  status.textContent="Se trimite mesajul…";
+  try{
+    const response=await fetch(feedbackForm.action,{method:"POST",body:new FormData(feedbackForm),headers:{Accept:"application/json"}});
+    if(!response.ok) throw new Error("Trimitere nereușită");
+    feedbackForm.reset();
+    status.textContent="Vă mulțumim. Mesajul a fost primit.";
+  }catch{
+    status.textContent="Mesajul nu a putut fi trimis. Textul a rămas în formular. Încercați din nou.";
+  }finally{button.disabled=false;}
+});
+</script>
+</body>
+</html>
