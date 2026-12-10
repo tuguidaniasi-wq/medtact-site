@@ -59,7 +59,10 @@ body {
 img { max-width: 100%; display: block; }
 a { color: var(--red); }
 a:hover { color: var(--red-dark); }
-:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; box-shadow: 0 0 0 3px var(--white); }
+html { scroll-padding-top: 94px; }
+.skip-link { position: fixed; top: 10px; left: 12px; z-index: 100; transform: translateY(-160%); padding: 10px 16px; border-radius: 8px; background: var(--navy); color: var(--white); }
+.skip-link:focus { transform: none; color: var(--white); }
 
 h1, h2, h3, h4 {
   font-family: inherit;
@@ -102,10 +105,10 @@ section.dark p { color: #c7d4e2; }
   display: none; background: none; border: 2px solid var(--navy); color: var(--navy);
   border-radius: var(--radius-s); width: 46px; height: 42px; font-size: 1.3rem; cursor: pointer;
 }
-@media (max-width: 860px) {
+@media (max-width: 980px) {
   .nav-toggle { display: block; }
   .main-nav { display: none; position: absolute; top: 82px; left: 0; right: 0; background: var(--white); border-bottom: 4px solid var(--navy); }
-  .main-nav.open { display: block; }
+  .main-nav.open { display: block; max-height: calc(100vh - 82px); max-height: calc(100dvh - 82px); overflow-y: auto; overscroll-behavior: contain; }
   .main-nav ul { flex-direction: column; padding: 12px 16px 18px; }
   .main-nav a { padding: 13px 16px; font-size: 1.05rem; }
 }
@@ -124,8 +127,8 @@ section.dark p { color: #c7d4e2; }
 .btn-outline:hover { background: var(--white); color: var(--navy); }
 .btn-outline-dark { border-color: var(--navy); color: var(--navy); background: transparent; }
 .btn-outline-dark:hover { background: var(--navy); color: var(--white); }
-.btn-green { background: var(--green); color: var(--white); }
-.btn-green:hover { background: var(--green-dark); color: var(--white); }
+.btn-green { background: var(--green-dark); color: var(--white); }
+.btn-green:hover { background: #006a35; color: var(--white); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 /* ---------- Hero pagina principală ---------- */
@@ -504,9 +507,11 @@ form.is-sent input, form.is-sent select, form.is-sent textarea { opacity: .6; }
 .action-bar .ab-wa::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z'/%3E%3C/svg%3E"); }
 .action-bar .ab-offer::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e2a47' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='2' width='16' height='20' rx='2'/%3E%3Cpath d='M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h8'/%3E%3C/svg%3E"); }
 .ab-call, .ab-offer { display: none !important; }
-.ab-wa { background: #1fa855; color: #fff; padding: 15px 22px 15px 18px; border-radius: 999px; box-shadow: 0 14px 30px -10px rgba(0,100,40,.65); }
-.ab-wa:hover { background: #178a45; color: #fff; }
+.ab-wa { background: var(--green-dark); color: #fff; padding: 15px 22px 15px 18px; border-radius: 999px; box-shadow: 0 14px 30px -10px rgba(0,100,40,.65); }
+.ab-wa:hover { background: #006a35; color: #fff; }
 @media (max-width: 760px) {
+  html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .main-nav.open { max-height: calc(100vh - 158px); max-height: calc(100dvh - 158px - env(safe-area-inset-bottom)); }
   .action-bar { left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; background: var(--navy-deep); padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); gap: 8px; box-shadow: 0 -10px 24px -12px rgba(8,26,46,.6); }
   .action-bar a { display: flex !important; padding: 12px 6px; border-radius: 12px; font-size: .95rem; box-shadow: none; }
   .ab-call { background: var(--red); color: #fff; }
