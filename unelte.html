@@ -185,7 +185,7 @@
     var link = SITE + "firme.html?ref=" + c + "#calculator";
     $("pa-link").textContent = link;
     $("pa-msg").value = "Bună ziua, " + nume.split(" ")[0] + ".\n\nAcesta e linkul dumneavoastră de partener MEDTACT:\n" + link +
-      "\n\nTrimiteți-l firmelor care au nevoie de instructajul de prim ajutor. Își calculează prețul și descarcă oferta, iar pe ofertă apare că vine recomandată de dumneavoastră. Linkul ține minte clientul 90 de zile.\n\nPentru fiecare firmă care face cursul primiți 5% din valoarea cursului, după încasare.\n\nDan Țugui\n0790 383 235";
+      "\n\nTrimiteți-l firmelor care au nevoie de instructajul de prim ajutor. Își calculează prețul și descarcă oferta, iar pe ofertă apare că vine recomandată de dumneavoastră. Linkul ține minte clientul 90 de zile.\n\nDetaliile comisionului pentru firmele recomandate le discutăm direct.\n\nDan Țugui\n0790 383 235";
     $("pa-json").textContent = '"' + c + '": { "nume": "' + nume.replace(/"/g, "") + '", "firma": "' + firma.replace(/"/g, "") + '" }';
     $("pa-out").hidden = false;
   });
