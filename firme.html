@@ -123,6 +123,11 @@
 .firm-case-facts { list-style: none; padding: 0; margin: 18px 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .firm-case-facts li { background: #fff; color: #19181b; border: 1px solid #e6dfda; border-radius: 10px; padding: 8px 14px; }
 .firm-case-facts strong { color: #a60c28; font-size: 1.55rem; margin-right: 4px; }
+.firm-case-photos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:23px 0; }
+.firm-case-photos figure { margin:0; border:1px solid #e6dfda; border-radius:12px; overflow:hidden; background:#fff; }
+.firm-case-photos img { display:block; width:100%; height:auto; aspect-ratio:4/3; }
+.firm-case-photos figcaption { padding:9px 12px; color:#4b454d; font-size:.88rem; line-height:1.45; }
+@media (max-width:640px) { .firm-case-photos { grid-template-columns:minmax(0,1fr); } }
 </style>
 </head>
 <body class="firm-page">
@@ -258,6 +263,16 @@
     </ul>
     <p>Prin ACVO, asociația ApaVital, MedTact a organizat cursuri de prim ajutor pentru 242 de cursanți, împărțiți în 9 grupe.</p>
     <p>Pentru o echipă numeroasă, organizarea contează la fel de mult ca alegerea cursului. În locul unei singure sesiuni pentru toți, instruirea s-a desfășurat în 9 grupe. Așa a fost împărțit un program cu peste 240 de participanți în sesiuni pentru grupuri mai mici.</p>
+    <div class="firm-case-photos">
+      <figure>
+        <img src="assets/thumb/curs-firma-rcp.jpg" srcset="assets/thumb/curs-firma-rcp.jpg 1000w, assets/curs-firma-rcp.jpg 1600w" sizes="(max-width: 640px) 94vw, 430px" width="1000" height="750" loading="lazy" decoding="async" alt="Participanții exersează compresiile toracice pe mai multe manechine.">
+        <figcaption>Exerciții de resuscitare pe manechine, în sala de curs.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/thumb/curs-compresii-sediu.jpg" srcset="assets/thumb/curs-compresii-sediu.jpg 1000w, assets/curs-compresii-sediu.jpg 1600w" sizes="(max-width: 640px) 94vw, 430px" width="1000" height="750" loading="lazy" decoding="async" alt="Un participant exersează compresiile toracice pe un manechin, lângă ceilalți cursanți.">
+        <figcaption>Un participant exersează compresiile toracice.</figcaption>
+      </figure>
+    </div>
     <p><strong>Aveți mai multe echipe de instruit?</strong></p>
     <a class="btn btn-primary" href="#calculator" data-ev="studiu-apavital-calculator">Calculați oferta pentru firmă</a>
   </article>
