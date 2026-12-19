@@ -181,15 +181,15 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Calculator de ofertă pentru firme</h2>
-      <p>Alegeți cursul și numărul de angajați. Prețul pe angajat scade cu mărimea grupului: 199 lei până la 10 angajați, 150 lei între 11 și 20, 100 lei de la 21. După ce completați datele firmei, puteți descărca oferta în format PDF pentru aprobare internă.</p>
+      <p>Alegeți cursul și numărul de angajați. Pentru cursul complet BLS-AED și instructajul pentru angajați, tariful pe cursant este de 199 lei pentru 1–10 participanți, 150 lei pentru 11–20 și 100 lei de la 21. Pentru echipe mobile, calculatorul afișează tarifele cursului de 3 ore.</p>
     </div>
     <div class="calc" data-calc>
       <div class="calc-in">
         <fieldset class="calc-course">
           <legend>Cursul</legend>
-          <label><input type="radio" name="curs" value="angajati" checked><span><b>Instructaj pentru angajați</b><small>Lucrători desemnați, Legea 319/2006 · 4-6 ore</small></span></label>
+          <label><input type="radio" name="curs" value="bls" checked><span><b>Curs complet BLS-AED</b><small>Resuscitare, AED, urgențe medicale și traumă · 6 ore</small></span></label>
+          <label><input type="radio" name="curs" value="angajati"><span><b>Instructaj pentru angajați</b><small>Lucrători desemnați, Legea 319/2006 · 4-6 ore</small></span></label>
           <label><input type="radio" name="curs" value="mobile"><span><b>Echipe mobile și agenți</b><small>Urgențe pe drum și la client · 3 ore</small></span></label>
-          <label><input type="radio" name="curs" value="bls"><span><b>Curs complet BLS-AED</b><small>Resuscitare, AED, urgențe medicale și traumă · 6 ore</small></span></label>
         </fieldset>
         <div class="calc-count">
           <label for="calc-n">Câți angajați participă</label>
@@ -224,8 +224,9 @@
             <div><label for="calc-email">Email</label><input id="calc-email" type="email" autocomplete="email"></div>
           </div>
           <div><label for="calc-loc">Localitatea cursului</label><input id="calc-loc" value="Iași" list="calc-loc-list"><datalist id="calc-loc-list"><option>Iași</option><option>Pașcani</option><option>Roman</option><option>Târgu Frumos</option><option>Hârlău</option><option>Botoșani</option><option>Piatra Neamț</option><option>Vaslui</option><option>Bacău</option><option>Suceava</option></datalist></div>
+          <p>Costul se calculează fără date de contact. Pentru oferta PDF, lăsați un telefon sau un e-mail. Butonul de mai jos deschide oferta și trimite cererea către MedTact.</p>
           <div class="btn-row">
-            <button type="submit" class="btn btn-primary" data-ev="oferta-generata">Descarcă oferta PDF</button>
+            <button type="submit" class="btn btn-primary" data-ev="oferta-generata">Deschideți oferta PDF și trimiteți cererea</button>
             <a class="btn btn-green" id="calc-wa" href="https://wa.me/40790383235" target="_blank" rel="noopener" data-ev="oferta-wa">Trimite pe WhatsApp</a>
           </div>
           <p class="form-status" role="status" aria-live="polite"></p>
