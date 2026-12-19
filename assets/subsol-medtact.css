@@ -13,3 +13,5 @@
 .mt-footer-bottom p{margin:5px 0}
 @media(max-width:820px){.mt-footer-grid{grid-template-columns:1fr 1fr;gap:24px}}
 @media(max-width:480px){.mt-footer{padding:24px 20px}.mt-footer-grid{grid-template-columns:1fr;gap:21px}.mt-footer h2{margin-bottom:3px}.mt-footer a{padding:9px 0;min-height:44px}}
+
+.mt-footer p {color:inherit}

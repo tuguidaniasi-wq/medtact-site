@@ -39,6 +39,12 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function lei(n) { return n.toLocaleString("ro-RO") + " lei"; }
+  function explicatieDeplasare(loc) {
+    var nume = String(loc || "").trim();
+    if (!nume) return "Alegeți localitatea. Deplasarea nu este calculată în suma afișată.";
+    if (/^(?:municipiul\s+)?ia[sșş]i$/i.test(nume)) return "Deplasarea în municipiul Iași este inclusă în suma afișată.";
+    return "Deplasarea se confirmă separat și nu este inclusă în suma afișată.";
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* ---------- Partener care a recomandat vizitatorul (?ref=COD) ---------- */
@@ -128,7 +134,7 @@
     return "mailto:" + CFG.email + "?subject=" + encodeURIComponent(subiect) + "&body=" + encodeURIComponent(linii.join("\n"));
   }
   function waDin(text) { return "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(text); }
-  window.MEDTACT = { trimite: trimite, CURSURI: CURSURI, PL: PL, lei: lei, pretGrupa: pretGrupa, leiZec: leiZec, wa: waDin, ev: ev, REF: REF };
+  window.MEDTACT = { trimite: trimite, CURSURI: CURSURI, PL: PL, lei: lei, pretGrupa: pretGrupa, leiZec: leiZec, wa: waDin, ev: ev, REF: REF, explicatieDeplasare: explicatieDeplasare };
   if (REF && new URLSearchParams(location.search).get("ref")) setTimeout(function () { ev("partener-" + REF); }, 1500);
 
   function campuriDin(form) {
@@ -268,9 +274,9 @@
     var root = $("[data-calc]"); if (!root) return;
     var range = $("#calc-n-range", root), num = $("#calc-n", root), out = {
       total: $("[data-out=total]", root), pp: $("[data-out=pp]", root), tier: $("[data-out=tier]", root),
-      hint: $("[data-out=hint]", root), unit: $("[data-out=unit]", root)
+      hint: $("[data-out=hint]", root), unit: $("[data-out=unit]", root), transport: $("[data-out=transport]", root)
     };
-    var marker = $(".calc-marker", root), form = $("#calc-form", root);
+    var marker = $(".calc-marker", root), form = $("#calc-form", root), locInput = $("#calc-loc", root);
     function curs() { var r = $("input[name=curs]:checked", root); return CURSURI[r ? r.value : "angajati"]; }
     function n() { return Math.max(1, Math.min(500, parseInt(num.value, 10) || 1)); }
     function calc() {
@@ -287,6 +293,7 @@
       out.hint.textContent = !next ? "Ați ajuns la cel mai mic preț de " + c.unit + "."
         : lipsa <= 3 ? "Cu încă " + lipsa + " " + (lipsa === 1 ? c.unit : PL[c.unit]) + " intrați la " + next[2] + " lei de " + c.unit + "."
         : "De la " + next[0] + (next[0] >= 20 ? " de " : " ") + PL[c.unit] + ", prețul scade la " + next[2] + " lei de " + c.unit + ".";
+      if (out.transport && locInput) out.transport.textContent = explicatieDeplasare(locInput.value);
       var pct = Math.min(k, 30) / 30 * 100;
       if (marker) marker.style.left = pct + "%";
       if (+range.value !== Math.min(k, 30)) range.value = Math.min(k, 30);
@@ -294,6 +301,8 @@
     }
     var qs = new URLSearchParams(location.search), qn = parseInt(qs.get("n"), 10);
     if (qn > 0) num.value = Math.min(500, qn);
+    if (locInput && qs.get("l")) locInput.value = qs.get("l").trim().slice(0, 100);
+    if (locInput) locInput.addEventListener("input", calc);
     if (qs.get("f")) $("#calc-firma", root).value = qs.get("f");
     if (qs.get("p")) $("#calc-pers", root).value = qs.get("p");
     if (qs.get("c") && $('input[name=curs][value="' + qs.get("c").replace(/[^a-z]/g, "") + '"]', root)) $('input[name=curs][value="' + qs.get("c").replace(/[^a-z]/g, "") + '"]', root).checked = true;
@@ -309,12 +318,12 @@
         curs: r ? r.value : "angajati", n: k, pret: g.pp, total: g.total,
         firma: $("#calc-firma", root).value.trim(), pers: $("#calc-pers", root).value.trim(),
         tel: $("#calc-tel", root).value.trim(), email: $("#calc-email", root).value.trim(),
-        loc: $("#calc-loc", root).value.trim() || "Iași"
+        loc: locInput.value.trim()
       };
     }
     $("#calc-wa", root).addEventListener("click", function () {
       var o = oferta(), c = CURSURI[o.curs];
-      this.href = waDin("Bună ziua, vreau o ofertă MEDTACT.\nCurs: " + c.nume + "\nNumăr de " + PL[c.unit] + ": " + o.n + "\nLocalitate: " + o.loc + (o.firma ? "\nFirma: " + o.firma : "") + "\nTotal din calculator: " + lei(o.total));
+      this.href = waDin("Bună ziua, vreau o ofertă MEDTACT.\nCurs: " + c.nume + "\nNumăr de " + PL[c.unit] + ": " + o.n + "\nLocalitate: " + (o.loc || "de precizat") + (o.firma ? "\nFirma: " + o.firma : "") + "\nCostul instruirii: " + lei(o.total) + ". " + explicatieDeplasare(o.loc));
     });
     var submit = $('button[type="submit"]', form);
     var st = $(".form-status", form);
@@ -359,6 +368,11 @@
       e.preventDefault();
       if (sending) return;
       var o = oferta(), c = CURSURI[o.curs];
+      if (!o.loc) {
+        status("err", "Introduceți localitatea cursului pentru a preciza condițiile de deplasare.");
+        locInput.focus();
+        return;
+      }
       if (!o.tel && !o.email) {
         status("err", "Lăsați un telefon sau un email, ca să vă pot confirma data cursului.");
         $("#calc-tel", root).focus();
@@ -374,7 +388,7 @@
         number: nr, url: url, subject: "Ofertă " + nr + " — " + (o.firma || o.pers || "fără nume"),
         fields: {
           "Număr ofertă": nr, Firma: o.firma, "Persoană de contact": o.pers, Telefon: o.tel, Email: o.email,
-          Curs: c.nume, "Număr cursanți": String(o.n), Localitate: o.loc, "Preț pe cursant": leiZec(o.pret), Total: lei(o.total),
+          Curs: c.nume, "Număr cursanți": String(o.n), Localitate: o.loc, "Preț pe cursant": leiZec(o.pret), "Costul instruirii": lei(o.total), "Deplasare": explicatieDeplasare(o.loc),
           "Link ofertă": location.origin + "/" + url
         }
       });

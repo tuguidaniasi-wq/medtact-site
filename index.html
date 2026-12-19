@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Cursuri de prim ajutor în Iași, pentru firme și persoane fizice. Instruire practică BLS-DEA conform ERC 2025. Vezi programa și solicită o ofertă.">
 <meta name="twitter:image" content="https://medtact.ro/assets/og-image.png">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=18">
+<link rel="stylesheet" href="assets/style.css?v=19">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,7 +90,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/subsol-medtact.css">
+<link rel="stylesheet" href="assets/subsol-medtact.css?v=2">
 <style>
 /* Pagina Acasă: interfață, fără schimbări în paginile de curs. */
 .home-page {
@@ -262,7 +262,7 @@ a.home-proof-item:hover strong { text-decoration: underline; }
       <a class="btn btn-primary" href="defibrilatoare/">Deschide harta defibrilatoarelor</a>
     </div>
     <a class="aed-home-qr" href="defibrilatoare/" aria-label="Deschide harta defibrilatoarelor din România">
-      <img src="defibrilatoare/Scaneaza-ma-pentru-defibrilator.png" alt="Cod QR MedTact pentru harta defibrilatoarelor din România" width="1200" height="1200">
+      <img src="defibrilatoare/Scaneaza-ma-pentru-defibrilator.png" alt="Cod QR MedTact pentru harta defibrilatoarelor din România" width="1200" height="1200" loading="lazy" decoding="async">
     </a>
   </div>
 </section>
@@ -291,7 +291,7 @@ a.home-proof-item:hover strong { text-decoration: underline; }
       <label for="qq-n">Câți angajați trebuie instruiți în firma dumneavoastră?</label>
       <div class="qq-row">
         <input id="qq-n" name="n" type="number" min="1" max="500" value="10" inputmode="numeric">
-        <button class="btn btn-primary" type="submit" data-ev="index-pret">Vezi prețul total</button>
+        <button class="btn btn-primary" type="submit" data-ev="index-pret">Estimează costul</button>
       </div>
     </form>
     <div class="promo-strip"><p>Vreți să verificați cum este organizat primul ajutor la firmă? Începeți cu un test orientativ.</p><a class="btn btn-outline-dark" href="control-itm.html" data-ev="index-test">Faceți testul</a></div>
@@ -325,31 +325,31 @@ a.home-proof-item:hover strong { text-decoration: underline; }
       <p>Ce faceți când un adult se prăbușește și nu răspunde. Apăsați pe fiecare pas: exact această ordine o exersăm la curs, pe manechin.</p>
     </div>
     <div class="fm" data-steps>
-      <ol class="fm-tabs" role="tablist">
-        <li><button role="tab" aria-selected="true" aria-controls="pas-1" id="tab-1"><span>1</span>Siguranță</button></li>
-        <li><button role="tab" aria-selected="false" aria-controls="pas-2" id="tab-2" tabindex="-1"><span>2</span>Răspunde?</button></li>
-        <li><button role="tab" aria-selected="false" aria-controls="pas-3" id="tab-3" tabindex="-1"><span>3</span>Sunați la 112</button></li>
-        <li><button role="tab" aria-selected="false" aria-controls="pas-4" id="tab-4" tabindex="-1"><span>4</span>Compresii</button></li>
-        <li><button role="tab" aria-selected="false" aria-controls="pas-5" id="tab-5" tabindex="-1"><span>5</span>Defibrilator</button></li>
-      </ol>
+      <div class="fm-tabs" role="tablist" aria-label="Primul ajutor: pașii de urmat">
+        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="true" aria-controls="pas-1" id="tab-1"><span>1</span>Siguranță</button></div>
+        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-2" id="tab-2" tabindex="-1"><span>2</span>Răspunde?</button></div>
+        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-3" id="tab-3" tabindex="-1"><span>3</span>Sunați la 112</button></div>
+        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-4" id="tab-4" tabindex="-1"><span>4</span>Compresii</button></div>
+        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-5" id="tab-5" tabindex="-1"><span>5</span>Defibrilator</button></div>
+      </div>
       <div class="fm-progress" aria-hidden="true"><i></i></div>
-      <div class="fm-panel box-yellow" role="tabpanel" id="pas-1" aria-labelledby="tab-1">
+      <div class="fm-panel box-yellow" role="tabpanel" tabindex="0" id="pas-1" aria-labelledby="tab-1">
         <h3>Asigurați-vă că zona e sigură</h3>
         <p>Trafic, curent electric, foc, gaz. Nu deveniți a doua victimă. Abia apoi vă apropiați.</p>
       </div>
-      <div class="fm-panel box-navy" role="tabpanel" id="pas-2" aria-labelledby="tab-2" hidden>
+      <div class="fm-panel box-navy" role="tabpanel" tabindex="0" id="pas-2" aria-labelledby="tab-2" hidden>
         <h3>Verificați dacă răspunde</h3>
         <p>Scuturați ușor de umeri și întrebați tare: Mă auziți? Dacă nu răspunde, strigați după ajutor.</p>
       </div>
-      <div class="fm-panel box-red" role="tabpanel" id="pas-3" aria-labelledby="tab-3" hidden>
+      <div class="fm-panel box-red" role="tabpanel" tabindex="0" id="pas-3" aria-labelledby="tab-3" hidden>
         <h3>Sunați la 112, cu telefonul pe difuzor</h3>
         <p>Sunați cât mai repede. Cât timp așteptați răspunsul, verificați respirația. Dispecerul vă poate ghida dacă nu sunteți sigur.</p>
       </div>
-      <div class="fm-panel box-red" role="tabpanel" id="pas-4" aria-labelledby="tab-4" hidden>
+      <div class="fm-panel box-red" role="tabpanel" tabindex="0" id="pas-4" aria-labelledby="tab-4" hidden>
         <h3>Începeți compresiile toracice</h3>
         <p>În centrul pieptului, 100–120 pe minut, 5–6 cm adâncime, cu întreruperi cât mai scurte. Folosiți metronomul de mai sus ca să prindeți ritmul.</p>
       </div>
-      <div class="fm-panel box-green" role="tabpanel" id="pas-5" aria-labelledby="tab-5" hidden>
+      <div class="fm-panel box-green" role="tabpanel" tabindex="0" id="pas-5" aria-labelledby="tab-5" hidden>
         <h3>Cereți un defibrilator și folosiți-l</h3>
         <p>Oricine poate folosi un defibrilator automat. Porniți aparatul și urmați instrucțiunile vocale. Continuați compresiile până preia echipajul.</p>
       </div>
@@ -482,7 +482,7 @@ a.home-proof-item:hover strong { text-decoration: underline; }
         <a href="firme.html" class="btn btn-primary">Vedeți cursurile pentru firme</a>
       </div>
       <div>
-        <img src="assets/certificat-exemplu.png" alt="Model de certificat MedTact pentru cursul de prim ajutor BLS-AED" style="width:100%;height:auto;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(-2deg);">
+        <img src="assets/certificat-exemplu.png" alt="Model de certificat MedTact pentru cursul de prim ajutor BLS-AED" width="1600" height="1131" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(-2deg);">
       </div>
     </div>
   </div>
@@ -561,7 +561,7 @@ a.home-proof-item:hover strong { text-decoration: underline; }
   <a class="ab-offer" href="firme.html#calculator" data-ev="bara-pret">Preț firmă</a>
 </nav>
 <dialog class="lightbox" aria-label="Fotografie mărită"><button class="lightbox-close" aria-label="Închide">×</button><img alt=""><p></p></dialog>
-<script src="assets/main.js?v=7"></script>
+<script src="assets/main.js?v=8"></script>
 <script src="assets/conversie.js?v=12"></script>
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

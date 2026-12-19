@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { show(i); });
     t.addEventListener("keydown", function (e) {
-      var n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+      var n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
       if (n === null) return;
       n = (n + tabs.length) % tabs.length; show(n); tabs[n].focus(); e.preventDefault();
     });

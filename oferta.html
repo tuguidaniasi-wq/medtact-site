@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=18">
+<link rel="stylesheet" href="assets/style.css?v=19">
 <style>
   body { background: var(--mist); }
   .of-tools { position: sticky; top: 0; z-index: 5; background: var(--navy-deep); padding: 12px 0; }
@@ -39,6 +39,7 @@
   .of-total { display: flex; justify-content: flex-end; align-items: baseline; gap: 18px; background: var(--yellow); border-radius: 10px; padding: 12px 16px; margin: 8px 0 4px; }
   .of-total span { font-weight: 700; color: var(--navy); }
   .of-total b { font-size: 22pt; font-stretch: 120%; color: var(--navy); line-height: 1; }
+  .of-transport { text-align:right; font-size:9.5pt; font-weight:700; }
   .of-vat { text-align: right; font-size: 9pt; color: var(--gray); margin: 0 0 16px; }
   .sheet h3 { font-size: 11.5pt; margin: 16px 0 6px; color: var(--navy); }
   .sheet .check-list li { padding-bottom: 4px; font-size: 10pt; padding-left: 26px; }
@@ -54,6 +55,17 @@
     .parties, .of-steps { grid-template-columns: 1fr; }
     .of-head { flex-direction: column; } .of-title { text-align: left; }
   }
+  @media screen and (max-width: 430px) {
+    .sheet { max-width:calc(100% - 20px); padding:22px 12px; overflow-wrap:anywhere; }
+    table.of { table-layout:fixed; }
+    table.of th:first-child { width:40%; }
+    table.of th:nth-child(2) { width:17%; }
+    table.of th:nth-child(3) { width:21%; }
+    table.of th, table.of td { padding:7px 4px; font-size:.8rem; }
+    table.of td.num, table.of th.num { white-space:normal; }
+    .of-total { flex-wrap:wrap; gap:5px 12px; }
+    .of-foot { flex-direction:column; }
+  }
   @page { size: A4; margin: 0; }
   @media print {
     body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -66,11 +78,11 @@
 
 <div class="of-tools">
   <div class="wrap">
-    <p>Oferta e gata. Salvați-o ca PDF și trimiteți-o mai departe pentru aprobare.</p>
+    <p>Salvați documentul din dialogul de imprimare, alegând «Salvează ca PDF». Pentru aprobare, trimiteți fișierul PDF, nu adresa paginii, care poate conține datele de contact.</p>
     <div class="btn-row" style="margin:0">
-      <button type="button" class="btn btn-primary" id="of-print" data-ev="oferta-pdf">Salvează PDF</button>
+      <button type="button" class="btn btn-primary" id="of-print" data-ev="oferta-pdf">Imprimă / Salvează PDF</button>
       <a class="btn btn-green" id="of-wa" href="https://wa.me/40790383235" data-ev="oferta-whatsapp">Confirmă pe WhatsApp</a>
-      <a class="btn btn-outline" href="firme.html#calculator">Modifică</a>
+      <a class="btn btn-outline" id="of-modifica" href="firme.html#calculator">Modifică</a>
     </div>
   </div>
 </div>
@@ -105,20 +117,19 @@
       <td class="num" id="o-n"></td><td class="num" id="o-pret"></td><td class="num"><b id="o-val"></b></td>
     </tr></tbody>
   </table>
-  <div class="of-total"><span>Total de plată</span><b id="o-total"></b></div>
-  <p class="of-vat">Preț final. Țugui Dan PFA nu este plătitor de TVA.</p>
+  <div class="of-total"><span>Costul instruirii</span><b id="o-total"></b></div>
+  <p id="o-transport" class="of-transport"></p>
+  <p class="of-vat">Țugui Dan PFA nu este plătitor de TVA.</p>
 
   <p id="o-temei"></p>
 
   <h3>Ce include prețul</h3>
   <ul class="check-list">
-    <li>Curs practic: fiecare cursant lucrează pe manechin adult, copil și sugar</li>
-    <li>Defibrilator automat (AED) de antrenament și toate materialele, aduse la sediul dumneavoastră</li>
-    <li>Certificat individual cu serie unică, verificabil online pe medtact.ro</li>
+    <li id="o-continut">Instruire practică la sediul firmei</li>
+    <li>Certificat de participare cu serie unică, verificabil online pe medtact.ro</li>
     <li>Fișă de prezență pentru dosarul SSM</li>
     <li>Ghidurile Consiliului European de Resuscitare (ERC) 2025</li>
   </ul>
-  <p id="o-transport" style="margin-top:8px"></p>
 
   <h3>Pașii următori</h3>
   <div class="of-steps">
@@ -133,7 +144,7 @@
   </div>
 </main>
 
-<script src="assets/conversie.js?v=12"></script>
+<script src="assets/conversie.js?v=18"></script>
 <script>
 (function () {
   var M = window.MEDTACT, q = new URLSearchParams(location.hash.startsWith("#oferta=") ? location.hash.slice("#oferta=".length) : location.search);
@@ -144,20 +155,29 @@
   var azi = dq || new Date(), val = new Date(azi.getTime() + 30 * 864e5);
   var fmt = function (d) { return d.toLocaleDateString("ro-RO", { day: "2-digit", month: "2-digit", year: "numeric" }); };
   var set = function (id, v) { document.getElementById(id).textContent = v; };
-  var loc = q.get("l") || "Iași";
+  var loc = (q.get("l") || "").trim().slice(0, 100);
+  var continut = {
+    bls: "Exerciții de resuscitare la adult, copil și sugar, folosirea defibrilatorului de antrenament, dezobstrucție, urgențe medicale și traumă.",
+    angajati: "Instructaj pentru lucrătorii desemnați pentru prim ajutor, cu manechine și defibrilator de antrenament aduse la sediu.",
+    mobile: "Prim ajutor în caz de accident rutier, resuscitare și folosirea defibrilatorului, sprijin până la sosirea ambulanței."
+  };
+  set("o-continut", continut[key]);
+  var mod = new URLSearchParams({ c: key, n: n });
+  if (loc) mod.set("l", loc);
+  if (M.REF) mod.set("ref", M.REF);
+  document.getElementById("of-modifica").href = "firme.html?" + mod.toString() + "#calculator";
   set("o-nr", q.get("nr") || "OF-" + azi.toISOString().slice(0, 10).replace(/-/g, ""));
   set("o-data", fmt(azi)); set("o-valabil", fmt(val));
   set("o-firma", q.get("f") || q.get("p") || "Beneficiar");
   document.getElementById("o-contact").innerHTML = [q.get("f") && q.get("p") ? "În atenția: " + q.get("p") : "", q.get("t"), q.get("e")]
     .filter(Boolean).map(function (s) { return s.replace(/[&<>]/g, ""); }).join("<br>");
-  set("o-curs", c.nume); set("o-durata", "Durată: " + c.durata); set("o-loc", "Locul cursului: " + loc);
+  set("o-curs", c.nume); set("o-durata", "Durată: " + c.durata); set("o-loc", "Locul cursului: " + (loc || "de precizat"));
   set("o-n", n); set("o-pret", M.leiZec(g.pp)); set("o-val", M.lei(total)); set("o-total", M.lei(total));
   document.getElementById("o-calc").textContent = "Calcul: " + g.calcul;
   set("o-temei", c.temei);
-  set("o-transport", /^ia[sș]i$/i.test(loc.trim()) ? "Deplasarea în Iași este inclusă în preț."
-    : "Pentru cursul din " + loc + ", costul deplasării se stabilește la confirmare, în funcție de distanță.");
+  set("o-transport", M.explicatieDeplasare(loc));
   document.title = "Ofertă " + (q.get("nr") || "") + " — MEDTACT — " + (q.get("f") || "");
-  document.getElementById("of-wa").href = M.wa("Bună ziua, confirm oferta " + (q.get("nr") || "") + ": " + c.nume + ", " + n + " " + M.PL[c.unit] + ", " + M.lei(total) + ". Aș vrea să stabilim data.");
+  document.getElementById("of-wa").href = M.wa("Bună ziua, confirm oferta " + (q.get("nr") || "") + ": " + c.nume + ", " + n + " " + M.PL[c.unit] + ". Costul instruirii: " + M.lei(total) + ". " + M.explicatieDeplasare(loc) + " Aș vrea să stabilim data.");
   document.getElementById("of-print").addEventListener("click", function () { window.print(); });
 
   // Partenerul care a recomandat clientul apare pe ofertă

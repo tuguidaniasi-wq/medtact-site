@@ -10,18 +10,18 @@
 <meta property="og:site_name" content="MEDTACT">
 <meta property="og:locale" content="ro_RO">
 <meta property="og:title" content="Cursuri de prim ajutor pentru firme în Iași | MEDTACT">
-<meta property="og:description" content="Cursuri practice de prim ajutor la sediul firmei în județele Iași, Botoșani, Neamț, Vaslui, Bacău și Suceava. Vezi tarifele și cere ofertă.">
+<meta property="og:description" content="Cursuri practice de prim ajutor la sediul firmei, în Iași și în județele învecinate. Calculează oferta online și descarc-o în format PDF.">
 <meta property="og:url" content="https://medtact.ro/firme.html">
 <meta property="og:image" content="https://medtact.ro/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cursuri de prim ajutor pentru firme în Iași | MEDTACT">
-<meta name="twitter:description" content="Cursuri practice de prim ajutor la sediul firmei în județele Iași, Botoșani, Neamț, Vaslui, Bacău și Suceava. Vezi tarifele și cere ofertă.">
+<meta name="twitter:description" content="Cursuri practice de prim ajutor la sediul firmei, în Iași și în județele învecinate. Calculează oferta online și descarc-o în format PDF.">
 <meta name="twitter:image" content="https://medtact.ro/assets/og-image.png">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=18">
-<link rel="stylesheet" href="assets/subsol-medtact.css">
+<link rel="stylesheet" href="assets/style.css?v=19">
+<link rel="stylesheet" href="assets/subsol-medtact.css?v=2">
 <style>
 /* Pagina Pentru firme: aspect local, fără modificarea calculatorului. */
 .firm-page { --firm-ink:#19181b; --firm-accent:#c4122f; --firm-muted:#4b454d; --firm-paper:#f8f6f3; --firm-line:#e6dfda; }
@@ -115,6 +115,9 @@
 .firm-next h4 { margin:0 0 5px; }
 .firm-next p { margin:0; color:var(--firm-muted); font-size:.88rem; line-height:1.45; }
 .firm-next a { display:inline-flex; align-items:center; min-height:44px; font-size:.89rem; font-weight:700; }
+.firm-location label { display:block; font-size:1.05rem; font-weight:800; margin-bottom:6px; }
+.firm-location input { width:100%; min-width:0; border:1px solid #c8bfc1; border-radius:8px; padding:10px 12px; min-height:46px; font:inherit; }
+.firm-location small { display:block; color:var(--firm-muted); font-size:.84rem; margin-top:5px; }
 </style>
 </head>
 <body class="firm-page">
@@ -171,10 +174,11 @@
     <div class="section-head">
       <p class="firm-kicker">Estimare online</p>
       <h2 id="firm-calc-title">Calculator de ofertă pentru firme</h2>
-      <p>Alegeți cursul și numărul de participanți. Vedeți imediat costul total, fără să introduceți date de contact.</p>
+      <p>Introduceți localitatea și alegeți cursul și numărul de participanți. Vedeți costul instruirii fără date de contact.</p>
     </div>
     <div class="calc" data-calc>
       <div class="calc-in">
+        <div class="firm-location"><label for="calc-loc">Localitatea cursului</label><input id="calc-loc" maxlength="100" placeholder="De exemplu: Iași, Pașcani sau Bacău" autocomplete="address-level2" aria-describedby="calc-loc-help" list="calc-loc-list"><datalist id="calc-loc-list"><option>Iași</option><option>Pașcani</option><option>Roman</option><option>Târgu Frumos</option><option>Hârlău</option><option>Botoșani</option><option>Piatra Neamț</option><option>Vaslui</option><option>Bacău</option><option>Suceava</option></datalist><small id="calc-loc-help">În municipiul Iași, deplasarea este inclusă. În alte localități, costul se confirmă separat.</small></div>
         <fieldset class="calc-course">
           <legend>1. Alegeți cursul</legend>
           <label><input type="radio" name="curs" value="bls" checked><span><b>Curs complet BLS-AED</b><small>Resuscitare, AED, urgențe medicale și traumă · 6 ore</small></span></label>
@@ -199,13 +203,14 @@
       </div>
       <div class="calc-out">
         <div class="calc-receipt" aria-live="polite">
-          <span class="calc-label">Estimarea pentru firmă</span>
+          <span class="calc-label">Costul instruirii</span>
           <output class="calc-total" data-out="total">1.800 lei</output>
-          <p class="calc-pp"><b data-out="pp">150 lei</b> <span data-out="unit">/ angajat</span>, preț final</p>
+          <p class="calc-pp"><b data-out="pp">150 lei</b> <span data-out="unit">/ angajat</span></p>
           <p class="calc-hint" data-out="hint"></p>
+          <p class="calc-hint" data-out="transport">Introduceți localitatea pentru detalii despre deplasare.</p>
         </div>
         <form id="calc-form" data-quote-endpoint="https://formspree.io/f/xvkrgkpj" novalidate>
-          <div class="firm-form-intro"><h3>Doriți oferta în PDF?</h3><p>Lăsați un telefon sau un e-mail. Butonul deschide oferta și trimite cererea către MedTact.</p></div>
+          <div class="firm-form-intro"><h3>Doriți oferta în PDF?</h3><p>Introduceți localitatea și lăsați un telefon sau un e-mail. Butonul deschide oferta și trimite cererea către MedTact.</p></div>
           <div class="form-row-2">
             <div><label for="calc-firma">Firma</label><input id="calc-firma" autocomplete="organization" placeholder="SC Exemplu SRL"></div>
             <div><label for="calc-pers">Persoană de contact</label><input id="calc-pers" autocomplete="name"></div>
@@ -214,7 +219,6 @@
             <div><label for="calc-tel">Telefon</label><input id="calc-tel" type="tel" autocomplete="tel"></div>
             <div><label for="calc-email">Email</label><input id="calc-email" type="email" autocomplete="email"></div>
           </div>
-          <div><label for="calc-loc">Localitatea cursului</label><input id="calc-loc" value="Iași" list="calc-loc-list"><datalist id="calc-loc-list"><option>Iași</option><option>Pașcani</option><option>Roman</option><option>Târgu Frumos</option><option>Hârlău</option><option>Botoșani</option><option>Piatra Neamț</option><option>Vaslui</option><option>Bacău</option><option>Suceava</option></datalist></div>
           <div class="btn-row">
             <button type="submit" class="btn btn-primary" data-ev="oferta-generata">Deschideți oferta PDF și trimiteți cererea</button>
             <a class="btn btn-green" id="calc-wa" href="https://wa.me/40790383235" target="_blank" rel="noopener" data-ev="oferta-wa">Trimite pe WhatsApp</a>
@@ -344,7 +348,7 @@
     <div class="section-head">
       <p><time datetime="2026-12-08">8 decembrie 2026</time></p>
       <h2 id="oferta-curs-titlu">Cum estimați bugetul pentru un curs de prim ajutor la sediul firmei?</h2>
-      <p>Alegeți cursul și introduceți numărul de angajați. Calculatorul MEDTACT vă arată costul total și vă permite să descărcați oferta în PDF pentru aprobare internă.</p>
+      <p>Introduceți localitatea, alegeți cursul și numărul participanților. Calculatorul MedTact afișează costul instruirii și precizează dacă deplasarea este inclusă. Puteți salva oferta în PDF pentru aprobare internă.</p>
       <p>Venim la sediul firmei cu manechine și defibrilator de antrenament. Fiecare participant exersează, iar firma primește fișa de prezență și certificatele individuale verificabile online.</p>
       <p><a href="#calculator"><img src="assets/flyer-medtact-buget-curs-v2.jpg" alt="Deschide calculatorul MEDTACT și descarcă oferta pentru cursul echipei tale." width="800" height="1000" loading="lazy" decoding="async" style="width:min(100%,520px);height:auto;"></a></p>
       <a class="btn btn-primary" href="#calculator">Calculează oferta pentru echipa ta</a>
@@ -458,7 +462,7 @@
 </nav>
 <dialog class="lightbox" aria-label="Fotografie mărită"><button class="lightbox-close" aria-label="Închide">×</button><img alt=""><p></p></dialog>
 <script src="assets/main.js?v=7"></script>
-<script src="assets/conversie.js?v=17"></script>
+<script src="assets/conversie.js?v=18"></script>
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

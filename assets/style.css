@@ -485,7 +485,7 @@ section.alt .card { border-color: transparent; }
   .call-fab:hover { color: var(--white); background: var(--red-dark); }
   .site-footer { padding-bottom: 96px; }
 }
-.fm-tabs li { display: flex; } .fm-tabs button { height: 100%; }
+.fm-tabs li, .fm-tabs .fm-tab-item { display: flex; min-width:0; } .fm-tabs button { height: 100%; }
 
 /* ================= Conversie: bară de contact, calculator, calendar ================= */
 
@@ -696,3 +696,12 @@ form.is-sent input, form.is-sent select, form.is-sent textarea { opacity: .6; }
 .aed-home-qr { display: block; width: min(100%, 320px); }
 .aed-home-qr img { display: block; width: 100%; height: auto; border-radius: var(--radius-l); }
 @media (max-width: 680px) { .aed-home-grid { grid-template-columns: 1fr; } }
+
+
+/* Text și controale lizibile pe fundalurile colorate. */
+a { color:#b40f31; }
+.box-red { background:#bc1230; }
+.box-green, .stat:nth-child(3) { background:#007b42; }
+.tier-price { color:#a60c28; }
+
+.cta-banner { background-color:#b40f31; }
