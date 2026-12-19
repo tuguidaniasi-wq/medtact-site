@@ -91,8 +91,94 @@
 }
 </script>
 <link rel="stylesheet" href="assets/subsol-medtact.css">
+<style>
+/* Pagina Acasă: interfață, fără schimbări în paginile de curs. */
+.home-page {
+  --home-red: #c4122f;
+  --home-ink: #19181b;
+  --home-muted: #4b454d;
+  --home-paper: #f8f6f3;
+  --home-line: #e6dfda;
+}
+.home-page .site-header { border-bottom: 1px solid var(--home-line); }
+.home-page .site-header::after { display: none; }
+.home-page .site-header .wrap, .home-page .home-wrap {
+  max-width: 1220px; padding-inline: clamp(18px, 3vw, 40px);
+}
+.home-page .site-header .brand img { height: 54px; }
+.home-page .site-header.scrolled .brand img { height: 42px; }
+.home-page .main-nav a {
+  color: var(--home-ink); padding: 9px 11px; border-radius: 8px; font-size: .9rem;
+}
+.home-page .main-nav a.active { background: #faedef; color: #a80d29; }
+.home-page .main-nav li:last-child a { border: 1px solid #d6ced0; }
+.home-page .home-intro { padding: clamp(32px, 4vw, 57px) 0; background: var(--home-paper); }
+.home-intro .home-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: clamp(25px, 4vw, 56px); }
+.home-intro h1 {
+  margin: 14px 0 18px; color: var(--home-ink); font-size: clamp(2.85rem, 5.5vw, 5.1rem);
+  font-weight: 850; font-stretch: 100%; line-height: 1; letter-spacing: -.056em;
+}
+.home-intro h1 span { display: block; color: var(--home-red); }
+.home-kicker {
+  display: flex; align-items: center; gap: 10px; margin: 0;
+  color: #a60c28; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+}
+.home-kicker::before { content: ""; width: 25px; border-top: 2px solid currentColor; }
+.home-intro .home-lead { max-width: 43ch; margin: 0; color: var(--home-muted); font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.55; }
+.home-actions { display: grid; justify-items: start; gap: 10px; margin-top: 22px; }
+.home-page .home-cta {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 48px; max-width: 100%; padding: 11px 15px; border: 1px solid #c8bfc1; border-radius: 8px;
+  background: #fff; color: var(--home-ink); font-size: .95rem; line-height: 1.3; font-weight: 800; text-decoration: none;
+}
+.home-page .home-cta:hover { background: #f1e9e9; }
+.home-page .home-cta-primary { background: var(--home-red); border-color: var(--home-red); color: #fff; }
+.home-page .home-cta-primary:hover { background: #9e0f27; color: #fff; }
+.home-cta span { flex-shrink: 0; font-size: 1.2em; }
+.home-photo { position: relative; margin: 0; aspect-ratio: 1.32; border-radius: 17px; overflow: hidden; background: #e4dfd9; }
+.home-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 57%; }
+.home-photo figcaption { position: absolute; bottom: 12px; left: 12px; padding: 6px 10px; border-radius: 5px; background: #201b20; color: #fff; font-size: .75rem; font-weight: 700; }
+.home-page .home-proof { border-block: 1px solid var(--home-line); }
+.home-proof .home-wrap { display: grid; grid-template-columns: 1.13fr 1fr .93fr; gap: 17px; padding-block: 20px; }
+.home-proof-item { display: flex; align-items: center; gap: 12px; color: var(--home-ink); line-height: 1.35; font-size: .92rem; }
+.home-proof-item + .home-proof-item { padding-left: 18px; border-left: 1px solid var(--home-line); }
+.home-proof-item:last-child { min-height: 44px; text-decoration: none; }
+a.home-proof-item:hover strong { text-decoration: underline; }
+.home-proof-item small { display: block; margin-top: 2px; color: var(--home-muted); font-size: .78rem; }
+.home-proof-icon { flex: 0 0 36px; width: 36px; height: 36px; padding: 8px; border-radius: 8px; background: #faedef; color: #a60c28; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.home-page .home-practice { padding: 24px 0 0; }
+.home-practice-card { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 22px; border: 1px solid var(--home-line); border-radius: 13px; background: var(--home-paper); color: var(--home-ink); }
+.home-practice-card h2 { margin: 0 0 5px; font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-stretch: 100%; letter-spacing: -.035em; }
+.home-practice-card p { margin: 0; color: var(--home-muted); font-size: .9rem; }
+.home-practice-title { display: flex; align-items: center; gap: 16px; }
+.home-ekg { width: 76px; height: 32px; flex-shrink: 0; color: var(--home-red); fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.home-page .home-metro { padding: clamp(32px, 5vw, 64px) 0; }
+.home-metro .metronome { max-width: 640px; margin-inline: auto; }
+@media (max-width: 980px) {
+  .home-page .site-header .wrap { height: 62px; }
+  .home-page .site-header .brand img { height: 46px; }
+  .home-page .nav-toggle { display: inline-flex; align-items: center; gap: 7px; width: auto; min-height: 44px; padding: 5px 11px; border: 1px solid #d6ced0; color: var(--home-ink); font-size: .92rem; font-weight: 700; }
+  .home-page .site-header .main-nav { top: 62px; border-bottom-color: var(--home-line); }
+  .home-page .main-nav a { padding: 12px 14px; min-height: 44px; font-size: 1rem; }
+}
+@media (max-width: 760px) {
+  .home-page .home-intro { padding: 24px 0; }
+  .home-intro .home-wrap { grid-template-columns: minmax(0, 1fr); gap: 21px; }
+  .home-intro h1 { font-size: clamp(2.6rem, 11vw, 3.9rem); margin: 11px 0 13px; }
+  .home-actions { justify-items: stretch; margin-top: 17px; gap: 8px; }
+  .home-photo { border-radius: 12px; aspect-ratio: 1.5; }
+  .home-proof .home-wrap { grid-template-columns: 1fr; gap: 12px; padding-block: 15px; }
+  .home-proof-item + .home-proof-item { padding-left: 0; border-left: 0; }
+  .home-practice-card { flex-direction: column; align-items: flex-start; gap: 13px; padding: 16px; }
+  .home-ekg { display: none; }
+}
+@media (min-width: 761px) and (max-width: 950px) {
+  .home-page .fm-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+  .home-page .fm-tabs button { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 4px; font-size: .85rem; text-align: center; }
+}
+</style>
 </head>
-<body>
+<body class="home-page">
 <a class="skip-link" href="#continut">Sari la conținut</a>
 
 <header class="site-header">
@@ -112,48 +198,54 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <button class="nav-toggle" type="button" aria-label="Meniu" aria-controls="main-nav" aria-expanded="false">☰</button>
+    <button class="nav-toggle" type="button" aria-label="Meniu" aria-controls="main-nav" aria-expanded="false"><span aria-hidden="true">☰</span> Meniu</button>
   </div>
 </header>
 <main id="continut" tabindex="-1">
 
-<section class="hero hero-photo">
-  <div class="hero-slides" aria-hidden="true">
-    <span style="background-image:url('assets/curs-firma-rcp.jpg');"></span>
-    <span style="background-image:url('assets/curs-prezentare.jpg');"></span>
-    <span style="background-image:url('assets/curs-simulator-nastere.jpg');"></span>
-  </div>
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">Instruire practică de prim ajutor</p>
-        <h1>Cursuri de prim ajutor în Iași – MedTact</h1>
-        <p class="lead">Exersați resuscitarea pe manechine și folosirea unui defibrilator de antrenament. Pentru firme și instituții, organizăm cursuri la sediu în județele Iași, Botoșani, Neamț, Vaslui, Bacău și Suceava.</p>
-        <div class="btn-row">
-          <a href="firme.html#calculator" class="btn btn-primary" data-ev="hero-calculator-acasa">Calculați oferta pentru firmă</a>
-          <a href="cursuri.html#cursuri-individuale" class="btn btn-outline" data-ev="hero-individual-form">Întrebați despre cursurile individuale</a>
-        </div>
+<section class="home-intro" aria-labelledby="home-title">
+  <div class="wrap home-wrap">
+    <div>
+      <p class="home-kicker">Instruire practică</p>
+      <h1 id="home-title">Cursuri de <br>prim ajutor <span>în Iași</span></h1>
+      <p class="home-lead">Exersezi pe manechine și cu un defibrilator de antrenament. Pentru firme, venim la sediu și în județele învecinate.</p>
+      <div class="home-actions">
+        <a href="firme.html#calculator" class="home-cta home-cta-primary" data-ev="hero-calculator-acasa">Calculează oferta pentru firmă <span aria-hidden="true">→</span></a>
+        <a href="cursuri.html#cursuri-individuale" class="home-cta" data-ev="hero-individual-form">Cursuri pentru persoane fizice <span aria-hidden="true">→</span></a>
       </div>
-      <aside class="metronome" id="metronom" aria-labelledby="metronom-titlu">
-        <h2 id="metronom-titlu">Ritmul care salvează o viață</h2>
-        <p>Porniți metronomul și bateți ritmul cu palma pe masă. Exact așa exersăm compresiile toracice la curs.</p>
-        <div class="pulse-stage" aria-hidden="true">
-          <span class="pulse-ring"></span>
-          <div class="pulse"><div><b>110</b><small>pe minut</small></div></div>
-        </div>
-        <div class="metro-facts">
-          <div><strong>100–120</strong><span>compresii pe minut</span></div>
-          <div><strong>5–6 cm</strong><span>adâncime la adult</span></div>
-          <div><strong>30:2</strong><span>compresii și ventilații</span></div>
-        </div>
-        <button type="button" class="btn btn-primary" id="metronom-btn" aria-pressed="false">Pornește metronomul</button>
-        <p class="metro-source">Valori pentru adult, conform ghidurilor ERC 2025 de suport vital de bază.</p>
-      </aside>
+    </div>
+    <figure class="home-photo">
+      <img src="assets/curs-firma-rcp.jpg" srcset="assets/thumb/curs-firma-rcp.jpg 1000w, assets/curs-firma-rcp.jpg 1600w" sizes="(max-width: 760px) 94vw, (max-width: 1220px) 50vw, 565px" width="1600" height="1200" fetchpriority="high" alt="Participanți care exersează compresiile pe manechine">
+      <figcaption>Exercițiu la un curs MedTact</figcaption>
+    </figure>
+  </div>
+</section>
+<div class="home-proof">
+  <div class="wrap home-wrap">
+    <div class="home-proof-item">
+      <svg class="home-proof-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-12a7 7 0 1 1 14 0c0 5.7-7 12-7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg>
+      <div><strong>Cursuri la sediul firmei</strong><small>Iași, Botoșani, Neamț, Vaslui, Bacău și Suceava</small></div>
+    </div>
+    <div class="home-proof-item">
+      <svg class="home-proof-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l4 4v14H5V3h3Zm7 0v5h4M8 14l2 2 5-5"/></svg>
+      <div><strong>Certificat de participare</strong><small>Verificabil online prin cod QR</small></div>
+    </div>
+    <a class="home-proof-item" href="#ce-spun-cursantii">
+      <svg class="home-proof-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.4 1-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.5 6.4-1z"/></svg>
+      <div><strong>Recenziile cursanților <span aria-hidden="true">→</span></strong><small>Citește părerile despre curs</small></div>
+    </a>
+  </div>
+</div>
+<section class="home-practice" aria-labelledby="home-practice-title">
+  <div class="wrap home-wrap">
+    <div class="home-practice-card">
+      <div class="home-practice-title">
+        <svg class="home-ekg" viewBox="0 0 88 34" aria-hidden="true"><path d="M1 20h22l5-6 7 6h7l6-17 7 29 6-12h26"/></svg>
+        <div><h2 id="home-practice-title">Exersează ritmul compresiilor</h2><p>Metronomul MedTact, în secțiunea de practică.</p></div>
+      </div>
+      <a class="home-cta" href="#metronom">Deschide metronomul <span aria-hidden="true">→</span></a>
     </div>
   </div>
-  <svg class="ecg" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 55 H180 l14 -8 l12 8 H260 l10 18 l16 -66 l16 72 l12 -24 H430 l18 -12 l20 12 H640 l14 -8 l12 8 H700 l10 18 l16 -66 l16 72 l12 -24 H880 l18 -12 l20 12 H1200"/>
-  </svg>
 </section>
 
 <section class="aed-home" aria-labelledby="aed-home-title">
@@ -198,6 +290,26 @@
       </div>
     </form>
     <div class="promo-strip"><p>Vreți să verificați cum este organizat primul ajutor la firmă? Începeți cu un test orientativ.</p><a class="btn btn-outline-dark" href="control-itm.html" data-ev="index-test">Faceți testul</a></div>
+  </div>
+</section>
+
+<section class="home-metro">
+  <div class="wrap home-wrap">
+    <div class="metronome" id="metronom" tabindex="-1" role="region" aria-labelledby="metronom-titlu">
+      <h2 id="metronom-titlu">Ritmul care salvează o viață</h2>
+      <p>Porniți metronomul și bateți ritmul cu palma pe masă. Exact așa exersăm compresiile toracice la curs.</p>
+      <div class="pulse-stage" aria-hidden="true">
+        <span class="pulse-ring"></span>
+        <div class="pulse"><div><b>110</b><small>pe minut</small></div></div>
+      </div>
+      <div class="metro-facts">
+        <div><strong>100–120</strong><span>compresii pe minut</span></div>
+        <div><strong>5–6 cm</strong><span>adâncime la adult</span></div>
+        <div><strong>30:2</strong><span>compresii și ventilații</span></div>
+      </div>
+      <button type="button" class="btn btn-primary" id="metronom-btn" aria-pressed="false">Pornește metronomul</button>
+      <p class="metro-source">Valori pentru adult, conform ghidurilor ERC 2025 de suport vital de bază.</p>
+    </div>
   </div>
 </section>
 
@@ -449,3 +561,4 @@
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
+
