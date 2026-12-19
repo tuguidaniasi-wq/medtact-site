@@ -22,8 +22,9 @@
 <link rel="icon" href="assets/favicon.ico">
 <link rel="stylesheet" href="assets/style.css?v=18">
 <link rel="stylesheet" href="assets/subsol-medtact.css">
+<link rel="stylesheet" href="assets/parcurs.css?v=1">
 </head>
-<body>
+<body class="route-page">
 <a class="skip-link" href="#continut">Sari la conținut</a>
 
 <header class="site-header">
@@ -43,43 +44,52 @@
         <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
       </ul>
     </nav>
-    <button class="nav-toggle" type="button" aria-label="Meniu" aria-controls="main-nav" aria-expanded="false">☰</button>
+    <button class="nav-toggle" type="button" aria-label="Meniu" aria-controls="main-nav" aria-expanded="false"><span aria-hidden="true">☰</span> Meniu</button>
   </div>
 </header>
 <main id="continut" tabindex="-1">
 
-<section class="page-hero">
+<section class="route-intro" aria-labelledby="route-contact-title">
   <div class="wrap">
-    <h1>Contact MedTact</h1>
-    <p>Pentru o ofertă de curs la sediu, trimiteți localitatea și numărul participanților. Dacă doriți să participați individual, trimiteți localitatea în care căutați un curs.</p>
+    <p class="route-kicker">Cursuri și oferte</p>
+    <h1 id="route-contact-title">Contact <span>MedTact</span></h1>
+    <p class="route-lead">Pentru o ofertă la sediul firmei, spuneți-ne localitatea și numărul participanților. Dacă doriți să veniți pe cont propriu, spuneți-ne localitatea în care căutați un curs.</p>
+    <div class="route-contact-actions">
+      <a class="btn btn-primary" href="#formular-contact">Deschideți formularul <span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline-dark" href="https://wa.me/40790383235?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20detalii%20despre%20un%20curs%20de%20prim%20ajutor." target="_blank" rel="noopener">Scrieți pe WhatsApp</a>
+      <a class="route-small-link" href="tel:0790383235">Sunați la 0790 383 235</a>
+    </div>
   </div>
 </section>
-
 <section>
-  <div class="wrap">
-    <div class="grid grid-2">
-      <div>
-        <h2>Întrebări despre cursuri și cereri de ofertă</h2>
-        <div class="btn-row">
-          <a class="btn btn-green" href="https://wa.me/40790383235?text=Bun%C4%83%20ziua%2C%20a%C8%99%20dori%20o%20ofert%C4%83%20pentru%20un%20curs%20de%20prim%20ajutor." target="_blank" rel="noopener">Cere ofertă pe WhatsApp</a>
-          <a class="btn btn-outline" href="mailto:tuguidaniasi@gmail.com?subject=Cerere%20ofert%C4%83%20MEDTACT">Cere ofertă pe e-mail</a>
-          <a class="btn btn-outline" href="tel:0790383235">Sună la 0790 383 235</a>
-        </div>
-        <form class="contact-form" action="https://formspree.io/f/xvkrgkpj" data-formspree method="post" data-lead="Cerere curs" data-ok="Cererea a fost înregistrată. Dacă aveți nevoie de un răspuns rapid, scrieți-ne pe WhatsApp.">
+  <div class="wrap route-detail">
+    <div>
+      <h2>Date de contact</h2>
+      <address class="contact-links">
+        <a href="tel:0790383235"><strong>Telefon</strong><span>0790 383 235</span></a>
+        <a href="mailto:tuguidaniasi@gmail.com"><strong>E-mail</strong><span>tuguidaniasi@gmail.com</span></a>
+      </address>
+      <p>Organizăm cursuri la sediul firmelor în județele Iași, Botoșani, Neamț, Vaslui, Bacău și Suceava.</p>
+      <a class="route-small-link" href="firme.html#calculator">Calculați costul pentru o firmă</a><br>
+      <a class="route-small-link" href="cursuri.html#cursuri-individuale">Întrebați despre cursurile pentru persoane fizice</a>
+    </div>
+    <form class="contact-form route-form" id="formular-contact" action="https://formspree.io/f/xvkrgkpj" data-formspree method="post" data-lead="Cerere curs" data-ok="Cererea a fost înregistrată. Dacă aveți nevoie de un răspuns rapid, scrieți-ne pe WhatsApp.">
+          <h2>Trimiteți o cerere</h2>
+          <p>Numele și telefonul sunt obligatorii. E-mailul este opțional.</p>
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-row-2">
             <div>
               <label for="nume">Nume</label>
-              <input type="text" id="nume" name="Nume" required>
+              <input type="text" id="nume" name="Nume" autocomplete="name" required>
             </div>
             <div>
               <label for="telefon">Telefon</label>
-              <input type="tel" id="telefon" name="Telefon" required>
+              <input type="tel" id="telefon" name="Telefon" autocomplete="tel" required>
             </div>
           </div>
           <div>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email">
           </div>
           <div>
             <label for="tip">Mă interesează</label>
@@ -97,35 +107,12 @@
             <textarea id="mesaj" name="Mesaj" placeholder="Număr de persoane, oraș, perioadă preferată etc."></textarea>
           </div>
           <div class="btn-row" style="margin-top:4px">
-            <button type="submit" class="btn btn-primary">Trimite cererea</button>
-            <a class="btn btn-green" href="https://wa.me/40790383235" target="_blank" rel="noopener">Sau scrieți pe WhatsApp</a>
+            <button type="submit" class="btn btn-primary">Trimiteți cererea</button>
           </div>
           <p class="form-status" role="status"></p>
           <p class="form-legal">Țugui Dan PFA (MEDTACT) folosește datele din formular pentru a răspunde solicitării și, dacă este cazul, pentru a pregăti o ofertă. Formularul este transmis prin Formspree către căsuța Gmail MEDTACT. Dacă solicitarea nu duce la un contract, păstrăm corespondența în Gmail timp de 6 luni de la ultima interacțiune.</p>
           <p class="form-legal">Pentru întrebări privind datele dumneavoastră sau pentru a vă exercita drepturile, ne puteți scrie la <a href="mailto:tuguidaniasi@gmail.com">tuguidaniasi@gmail.com</a>.</p>
         </form>
-      </div>
-
-      <div>
-        <h2>Date de contact</h2>
-        <div class="card" style="margin-bottom:16px;">
-          <h3>Telefon și WhatsApp</h3>
-          <p><a href="tel:0790383235">0790 383 235</a> · <a href="https://wa.me/40790383235" target="_blank" rel="noopener">mesaj pe WhatsApp</a></p>
-        </div>
-        <div class="card" style="margin-bottom:16px;">
-          <h3>Email</h3>
-          <p><a href="mailto:tuguidaniasi@gmail.com">tuguidaniasi@gmail.com</a></p>
-        </div>
-        <div class="card" style="margin-bottom:16px;">
-          <h3>Website</h3>
-          <p><a href="https://medtact.ro">medtact.ro</a></p>
-        </div>
-        <div class="card">
-          <h3>Zonă de activitate</h3>
-          <p>Avem baza în Iași și ne deplasăm la sediul firmei în județele Iași, Botoșani, Neamț, Vaslui, Bacău și Suceava.</p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -195,3 +182,4 @@
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
+

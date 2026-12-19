@@ -176,6 +176,11 @@ a.home-proof-item:hover strong { text-decoration: underline; }
   .home-page .fm-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
   .home-page .fm-tabs button { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 4px; font-size: .85rem; text-align: center; }
 }
+.home-page .cta-banner h2 { overflow-wrap:anywhere; }
+@media (max-width: 360px) {
+  .home-page .fm-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .home-page .fm-tabs button { font-size:.78rem; min-height:44px; }
+}
 </style>
 </head>
 <body class="home-page">
@@ -561,4 +566,5 @@ a.home-proof-item:hover strong { text-decoration: underline; }
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
+
 
