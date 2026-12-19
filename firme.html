@@ -22,8 +22,98 @@
 <link rel="icon" href="assets/favicon.ico">
 <link rel="stylesheet" href="assets/style.css?v=18">
 <link rel="stylesheet" href="assets/subsol-medtact.css">
+<style>
+/* Pagina Pentru firme: aspect local, fără modificarea calculatorului. */
+.firm-page { --firm-ink:#19181b; --firm-accent:#c4122f; --firm-muted:#4b454d; --firm-paper:#f8f6f3; --firm-line:#e6dfda; }
+.firm-page .site-header { border-bottom:1px solid var(--firm-line); }
+.firm-page .site-header::after, .firm-page .calc-section::before, .firm-page .calc-receipt::after { display:none; }
+.firm-page .site-header .wrap, .firm-page main > section > .wrap, .firm-facts .wrap { max-width:1220px; padding-inline:clamp(18px,3vw,40px); }
+.firm-page .site-header .brand img { height:54px; }
+.firm-page .site-header.scrolled .brand img { height:42px; }
+.firm-page .main-nav a { color:var(--firm-ink); padding:9px 11px; border-radius:8px; font-size:.9rem; }
+.firm-page .main-nav a.active { background:#faedef; color:#a80d29; }
+.firm-page .main-nav li:last-child a { border:1px solid #d6ced0; }
+.firm-page main > section:not(.cta-banner) { padding-block:clamp(38px,5vw,68px); }
+.firm-page .firm-intro { background:var(--firm-paper); color:var(--firm-ink); }
+.firm-grid { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,54px); }
+.firm-kicker { display:flex; align-items:center; gap:10px; margin:0; color:#a60c28; font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.firm-kicker::before { content:""; width:25px; border-top:2px solid currentColor; }
+.firm-intro h1 { margin:13px 0 17px; font-size:clamp(2.5rem,4.6vw,4.3rem); font-stretch:100%; letter-spacing:-.05em; line-height:1.04; }
+.firm-intro h1 span { display:block; color:var(--firm-accent); }
+.firm-lead { max-width:48ch; margin:0 0 17px; color:var(--firm-muted); line-height:1.55; }
+.firm-price { margin:0 0 18px; padding:2px 0 2px 12px; border-left:3px solid var(--firm-accent); color:var(--firm-ink); line-height:1.4; }
+.firm-price strong { display:block; font-size:1.23rem; }
+.firm-price small { display:block; color:var(--firm-muted); font-size:.86rem; }
+.firm-actions { display:flex; flex-wrap:wrap; gap:9px; }
+.firm-actions .btn { display:inline-flex; align-items:center; justify-content:space-between; gap:15px; min-height:46px; border-radius:8px; padding:10px 15px; font-size:.92rem; }
+.firm-actions .btn-primary, .firm-page #calc-form .btn-primary { background:var(--firm-accent); border-color:var(--firm-accent); color:#fff; }
+.firm-actions .btn-primary:hover, .firm-page #calc-form .btn-primary:hover { background:#9e0f27; border-color:#9e0f27; color:#fff; }
+.firm-actions .btn-outline-dark { background:#fff; border:1px solid #c8bfc1; color:var(--firm-ink); }
+.firm-actions .btn-outline-dark:hover { background:#f1e9e9; color:var(--firm-ink); }
+.firm-photo { position:relative; margin:0; aspect-ratio:1.38; border-radius:17px; overflow:hidden; background:#e4dfd9; }
+.firm-photo img { width:100%; height:100%; object-fit:cover; object-position:center 55%; }
+.firm-photo figcaption { position:absolute; bottom:12px; left:12px; padding:5px 10px; border-radius:5px; background:#201b20; color:#fff; font-size:.75rem; font-weight:700; }
+.firm-facts { border-block:1px solid var(--firm-line); }
+.firm-facts .wrap { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding-block:19px; line-height:1.35; }
+.firm-facts .wrap > div { padding-left:12px; border-left:2px solid #ebc1c8; color:var(--firm-ink); font-size:.95rem; }
+.firm-facts small { display:block; margin-top:3px; color:var(--firm-muted); font-size:.83rem; }
+.firm-page .calc-section { background:#fff; color:var(--firm-ink); }
+.firm-page .calc-section .section-head { margin:0 0 20px; }
+.firm-page .calc-section .section-head p, .firm-page .calc-extra p { color:var(--firm-muted); }
+.firm-page .calc { gap:16px; }
+.firm-page .calc-in, .firm-page .calc-out { min-width:0; background:#fff; color:var(--firm-ink); border:1px solid var(--firm-line); border-radius:14px; }
+.firm-page .calc-in { align-content:start; padding:clamp(14px,2.4vw,24px); background:var(--firm-paper); }
+.firm-page .calc-course { min-inline-size:0; }
+.firm-page .calc-course legend, .firm-page .calc-count > label { color:var(--firm-ink); }
+.firm-page .calc-course label span { background:#fff; border-color:#d3c9cc; }
+.firm-page .calc-course label span::before { border-color:#786b71; }
+.firm-page .calc-course small { color:var(--firm-muted); }
+.firm-page .calc-course input:checked + span { background:#faedef; border-color:#aa112c; }
+.firm-page .calc-course input:checked + span::before { background:#aa112c; border-color:#aa112c; box-shadow:inset 0 0 0 4px #fff; }
+.firm-page .calc-course input:focus-visible + span { outline-color:#a60c28; }
+.firm-page .calc-n-row { grid-template-columns:48px minmax(0,1fr) 48px; }
+.firm-page .calc-step, .firm-page #calc-n { color:var(--firm-ink); border:1px solid #c8bfc1; background:#fff; min-width:0; min-height:48px; }
+.firm-page .calc-step:hover { background:#faedef; color:var(--firm-ink); }
+.firm-page #calc-n-range { accent-color:var(--firm-accent); }
+.firm-page .calc-tiers { border:1px solid #d3c9cc; background:#fff; }
+.firm-page .calc-tier span, .firm-page .calc-tier b { color:var(--firm-ink); }
+.firm-page .calc-marker { background:#f5dce1; }
+.firm-page .calc-receipt { background:#faedef; color:var(--firm-ink); }
+.firm-page .calc-total { color:#a60c28; }
+.firm-page .calc-label, .firm-page .calc-pp, .firm-page .calc-hint { color:var(--firm-muted); }
+.firm-page #calc-form { padding-top:20px; }
+.firm-page .firm-form-intro { margin:0; }
+.firm-page .firm-form-intro h3 { margin:0 0 5px; }
+.firm-page .firm-form-intro p { margin:0; color:var(--firm-muted); font-size:.91rem; line-height:1.45; }
+.firm-page #calc-form .btn { white-space:normal; line-height:1.35; min-height:46px; }
+.firm-page .calc-extra { background:var(--firm-paper); border:1px solid var(--firm-line); }
+.firm-page .calc-extra .btn { color:var(--firm-ink); border-color:#c8bfc1; background:#fff; }
+.firm-page .calc-extra .btn:hover { background:#faedef; }
+@media (max-width:980px) {
+  .firm-page .site-header .wrap { height:62px; }
+  .firm-page .site-header .brand img { height:46px; }
+  .firm-page .nav-toggle { display:inline-flex; align-items:center; gap:7px; width:auto; min-height:44px; padding:5px 11px; border:1px solid #d6ced0; color:var(--firm-ink); font-size:.92rem; font-weight:700; }
+  .firm-page .site-header .main-nav { top:62px; border-bottom-color:var(--firm-line); }
+  .firm-page .main-nav a { padding:12px 14px; min-height:44px; font-size:1rem; }
+}
+@media (max-width:760px) {
+  .firm-page main > .firm-intro { padding-block:24px; }
+  .firm-grid { grid-template-columns:minmax(0,1fr); gap:19px; }
+  .firm-intro h1 { font-size:clamp(2.45rem,9.8vw,3.8rem); margin-block:10px 13px; }
+  .firm-actions { display:grid; }
+  .firm-photo { aspect-ratio:1.55; border-radius:12px; }
+  .firm-facts .wrap { grid-template-columns:1fr; gap:13px; padding-block:16px; }
+  .firm-page #calc-form .btn-row > * { width:100%; }
+}
+.firm-page .calc-tiers { grid-template-columns:repeat(3,minmax(0,1fr)); padding:12px 3px 3px; border-radius:9px; }
+.firm-page .calc-tier { flex-direction:column; gap:1px; min-width:0; padding:6px; background:#fff; }
+.firm-page .calc-tier.on { background:#faedef; }
+.firm-page .calc-tier b { font-size:.84rem; }
+.firm-page .calc-marker { background:transparent; border-top-color:#a60c28; }
+.firm-page #calc-n:focus { outline:2px solid #a60c28; outline-offset:2px; }
+</style>
 </head>
-<body>
+<body class="firm-page">
 <a class="skip-link" href="#continut">Sari la conținut</a>
 
 <header class="site-header">
@@ -43,20 +133,99 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <button class="nav-toggle" type="button" aria-label="Meniu" aria-controls="main-nav" aria-expanded="false">☰</button>
+    <button class="nav-toggle" type="button" aria-label="Meniu" aria-controls="main-nav" aria-expanded="false"><span aria-hidden="true">☰</span> Meniu</button>
   </div>
 </header>
 <main id="continut" tabindex="-1">
 
-<section class="page-hero page-hero-photo" style="background-image:url('assets/grup-absolventi-firma.jpg');">
+<section class="firm-intro" aria-labelledby="firm-title">
+  <div class="wrap firm-grid">
+    <div>
+      <p class="firm-kicker">Instruire la sediul firmei</p>
+      <h1 id="firm-title">Cursuri de prim ajutor <span>pentru firme în Iași</span></h1>
+      <p class="firm-lead">Venim la sediul dumneavoastră cu manechine și un defibrilator de antrenament. Organizăm cursuri în județele Iași, Botoșani, Neamț, Vaslui, Bacău și Suceava.</p>
+      <p class="firm-price"><strong>De la 100 lei/cursant</strong><small>Pentru cursul BLS-AED de 6 ore, la grupe de minimum 21 de participanți.</small></p>
+      <div class="firm-actions">
+        <a href="#calculator" class="btn btn-primary" data-ev="hero-calculator">Calculați oferta <span aria-hidden="true">→</span></a>
+        <a href="https://wa.me/40790383235?text=Bun%C4%83%20ziua!%20Doresc%20o%20ofert%C4%83%20pentru%20un%20curs%20de%20prim%20ajutor%20la%20sediul%20firmei.%20Localitatea%3A%20%E2%80%A6%20Num%C4%83rul%20de%20participan%C8%9Bi%3A%20%E2%80%A6" class="btn btn-outline-dark" target="_blank" rel="noopener" data-ev="hero-whatsapp-firme">Discutați pe WhatsApp</a>
+      </div>
+    </div>
+    <figure class="firm-photo">
+      <img src="assets/curs-firma-iasi-2026-12-18.webp" alt="Doi participanți exersează în pereche poziția laterală de siguranță." width="960" height="720" fetchpriority="high">
+      <figcaption>Exercițiu la un curs MedTact, în Iași</figcaption>
+    </figure>
+  </div>
+</section>
+<div class="firm-facts">
+  <div class="wrap"><div><strong>Instruire practică</strong><small>La sediul firmei, cu echipamentul adus de MedTact</small></div>
+  <div><strong>Certificat de participare</strong><small>Serie unică, verificabilă online prin cod QR</small></div>
+  <div><strong>Documente pentru firmă</strong><small>Certificate în format electronic și copie a fișei de prezență</small></div></div>
+</div>
+
+<section class="calc-section" id="calculator" aria-labelledby="firm-calc-title">
   <div class="wrap">
-    <h1>Cursuri de prim ajutor pentru firme în Iași</h1>
-    <p>Organizăm cursuri la sediul firmei în județele Iași, Botoșani, Neamț, Vaslui, Bacău și Suceava.</p>
-    <p>La cursul BLS-AED de 6 ore, angajații exersează pe manechine și folosesc un defibrilator de antrenament. Fiecare participant primește un certificat de participare cu serie unică, verificabil online. Firma primește certificatele în format electronic, precum și o copie a fișei de prezență.</p>
-    <p><strong>Curs practic de prim ajutor BLS-AED la sediul firmei, 6 ore. De la 100 lei/cursant pentru grupe de minimum 21 de participanți.</strong></p>
-    <div class="btn-row">
-      <a href="https://wa.me/40790383235?text=Bun%C4%83%20ziua!%20Doresc%20o%20ofert%C4%83%20pentru%20un%20curs%20de%20prim%20ajutor%20la%20sediul%20firmei.%20Localitatea%3A%20%E2%80%A6%20Num%C4%83rul%20de%20participan%C8%9Bi%3A%20%E2%80%A6" class="btn btn-primary" target="_blank" rel="noopener" data-ev="hero-whatsapp-firme">Solicitați o ofertă pe WhatsApp</a>
-      <a href="#calculator" class="btn btn-outline" data-ev="hero-calculator">Estimați costul</a>
+    <div class="section-head">
+      <p class="firm-kicker">Estimare online</p>
+      <h2 id="firm-calc-title">Calculator de ofertă pentru firme</h2>
+      <p>Alegeți cursul și numărul de participanți. Vedeți imediat costul total, fără să introduceți date de contact.</p>
+    </div>
+    <div class="calc" data-calc>
+      <div class="calc-in">
+        <fieldset class="calc-course">
+          <legend>1. Alegeți cursul</legend>
+          <label><input type="radio" name="curs" value="bls" checked><span><b>Curs complet BLS-AED</b><small>Resuscitare, AED, urgențe medicale și traumă · 6 ore</small></span></label>
+          <label><input type="radio" name="curs" value="angajati"><span><b>Instructaj pentru angajați</b><small>Lucrători desemnați, Legea 319/2006 · 4-6 ore</small></span></label>
+          <label><input type="radio" name="curs" value="mobile"><span><b>Echipe mobile și agenți</b><small>Urgențe pe drum și la client · 3 ore</small></span></label>
+        </fieldset>
+        <div class="calc-count">
+          <label for="calc-n">2. Introduceți numărul de participanți</label>
+          <div class="calc-n-row">
+            <button type="button" class="calc-step" data-d="-1" aria-label="Mai puțini">−</button>
+            <input type="number" id="calc-n" min="1" max="500" value="12" inputmode="numeric">
+            <button type="button" class="calc-step" data-d="1" aria-label="Mai mulți">+</button>
+          </div>
+          <input type="range" id="calc-n-range" min="1" max="30" value="12" aria-label="Număr de angajați">
+          <div class="calc-tiers" aria-hidden="true">
+            <span class="calc-marker"></span>
+            <div class="calc-tier"><span>1-10</span><b>199 lei / angajat</b></div>
+            <div class="calc-tier"><span>11-20</span><b>150 lei / angajat</b></div>
+            <div class="calc-tier"><span>21 sau mai mulți</span><b>100 lei / angajat</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="calc-out">
+        <div class="calc-receipt" aria-live="polite">
+          <span class="calc-label">Estimarea pentru firmă</span>
+          <output class="calc-total" data-out="total">1.800 lei</output>
+          <p class="calc-pp"><b data-out="pp">150 lei</b> <span data-out="unit">/ angajat</span>, preț final</p>
+          <p class="calc-hint" data-out="hint"></p>
+        </div>
+        <form id="calc-form" data-quote-endpoint="https://formspree.io/f/xvkrgkpj" novalidate>
+          <div class="firm-form-intro"><h3>Doriți oferta în PDF?</h3><p>Lăsați un telefon sau un e-mail. Butonul deschide oferta și trimite cererea către MedTact.</p></div>
+          <div class="form-row-2">
+            <div><label for="calc-firma">Firma</label><input id="calc-firma" autocomplete="organization" placeholder="SC Exemplu SRL"></div>
+            <div><label for="calc-pers">Persoană de contact</label><input id="calc-pers" autocomplete="name"></div>
+          </div>
+          <div class="form-row-2">
+            <div><label for="calc-tel">Telefon</label><input id="calc-tel" type="tel" autocomplete="tel"></div>
+            <div><label for="calc-email">Email</label><input id="calc-email" type="email" autocomplete="email"></div>
+          </div>
+          <div><label for="calc-loc">Localitatea cursului</label><input id="calc-loc" value="Iași" list="calc-loc-list"><datalist id="calc-loc-list"><option>Iași</option><option>Pașcani</option><option>Roman</option><option>Târgu Frumos</option><option>Hârlău</option><option>Botoșani</option><option>Piatra Neamț</option><option>Vaslui</option><option>Bacău</option><option>Suceava</option></datalist></div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" data-ev="oferta-generata">Deschideți oferta PDF și trimiteți cererea</button>
+            <a class="btn btn-green" id="calc-wa" href="https://wa.me/40790383235" target="_blank" rel="noopener" data-ev="oferta-wa">Trimite pe WhatsApp</a>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-legal">Țugui Dan PFA (MEDTACT) folosește datele cererii pentru a pregăti oferta și a răspunde. Formularul este transmis prin Formspree către căsuța Gmail MEDTACT. Dacă solicitarea nu duce la un contract, păstrăm corespondența timp de 6 luni de la ultima interacțiune. Pentru întrebări legate de datele personale, scrieți la <a href="mailto:tuguidaniasi@gmail.com">tuguidaniasi@gmail.com</a>.</p>
+        </form>
+      </div>
+    </div>
+    <div class="calc-extra">
+      <div>
+        <h3>Echipe operative și autospeciale</h3>
+        <p>Curs de utilizare a echipamentelor medicale de intervenție, adaptat la flota firmei. Prețul se stabilește după echipamente și număr de echipaje.</p>
+      </div>
+      <a class="btn btn-outline" href="contact.html?tip=firma">Cere ofertă personalizată</a>
     </div>
   </div>
 </section>
@@ -108,9 +277,6 @@
       <h2 id="curs-iasi-18-decembrie-titlu">Curs practic de prim ajutor la sediul unei firme din Iași</h2>
       <p>Pe 18 decembrie, 22 de participanți au urmat un curs MedTact la sediul unei firme din Iași. În fotografie, doi participanți exersează în pereche poziția laterală de siguranță.</p>
     </div>
-    <figure style="max-width:640px;margin:0 auto 1.5rem;">
-      <img src="assets/curs-firma-iasi-2026-12-18.webp" alt="Doi participanți exersează poziția laterală de siguranță: unul stă întins pe o parte, iar celălalt îl sprijină." width="960" height="720" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;">
-    </figure>
     <p style="text-align:center"><a class="btn btn-primary" href="contact.html?tip=firma">Solicită un curs la sediu</a></p>
   </div>
 </section>
@@ -122,7 +288,7 @@
     </div>
     <div class="grid grid-3">
       <div class="box box-navy">
-       <h3>Vine la voi</h3>
+       <h3>Instruire la sediu</h3>
         <p>Nu trimiteți echipa în altă parte. Aducem manechinele, defibrilatorul de antrenament și materialele direct la sediu.</p>
       </div>
       <div class="box box-yellow">
@@ -157,7 +323,7 @@
         <p>Venim cu tot echipamentul necesar. Cursul se ține pe grupe, ca activitatea să nu se oprească.</p>
       </div>
       <div class="card">
-        <h3>Certificare</h3>
+        <h3>Certificat de participare</h3>
         <p>Fiecare angajat primește certificat individual, cu serie unică, verificabil online.</p>
       </div>
     </div>
@@ -177,78 +343,11 @@
   </article>
 </section>
 
-<section class="calc-section" id="calculator">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Calculator de ofertă pentru firme</h2>
-      <p>Alegeți cursul și numărul de angajați. Pentru cursul complet BLS-AED și instructajul pentru angajați, tariful pe cursant este de 199 lei pentru 1–10 participanți, 150 lei pentru 11–20 și 100 lei de la 21. Pentru echipe mobile, calculatorul afișează tarifele cursului de 3 ore.</p>
-    </div>
-    <div class="calc" data-calc>
-      <div class="calc-in">
-        <fieldset class="calc-course">
-          <legend>Cursul</legend>
-          <label><input type="radio" name="curs" value="bls" checked><span><b>Curs complet BLS-AED</b><small>Resuscitare, AED, urgențe medicale și traumă · 6 ore</small></span></label>
-          <label><input type="radio" name="curs" value="angajati"><span><b>Instructaj pentru angajați</b><small>Lucrători desemnați, Legea 319/2006 · 4-6 ore</small></span></label>
-          <label><input type="radio" name="curs" value="mobile"><span><b>Echipe mobile și agenți</b><small>Urgențe pe drum și la client · 3 ore</small></span></label>
-        </fieldset>
-        <div class="calc-count">
-          <label for="calc-n">Câți angajați participă</label>
-          <div class="calc-n-row">
-            <button type="button" class="calc-step" data-d="-1" aria-label="Mai puțini">−</button>
-            <input type="number" id="calc-n" min="1" max="500" value="12" inputmode="numeric">
-            <button type="button" class="calc-step" data-d="1" aria-label="Mai mulți">+</button>
-          </div>
-          <input type="range" id="calc-n-range" min="1" max="30" value="12" aria-label="Număr de angajați">
-          <div class="calc-tiers" aria-hidden="true">
-            <span class="calc-marker"></span>
-            <div class="calc-tier"><span>1-10</span><b>199 lei / angajat</b></div>
-            <div class="calc-tier"><span>11-20</span><b>150 lei / angajat</b></div>
-            <div class="calc-tier"><span>21 sau mai mulți</span><b>100 lei / angajat</b></div>
-          </div>
-        </div>
-      </div>
-      <div class="calc-out">
-        <div class="calc-receipt" aria-live="polite">
-          <span class="calc-label">Total pentru firmă</span>
-          <output class="calc-total" data-out="total">1.800 lei</output>
-          <p class="calc-pp"><b data-out="pp">150 lei</b> <span data-out="unit">/ angajat</span>, preț final</p>
-          <p class="calc-hint" data-out="hint"></p>
-        </div>
-        <form id="calc-form" data-quote-endpoint="https://formspree.io/f/xvkrgkpj" novalidate>
-          <div class="form-row-2">
-            <div><label for="calc-firma">Firma</label><input id="calc-firma" autocomplete="organization" placeholder="SC Exemplu SRL"></div>
-            <div><label for="calc-pers">Persoană de contact</label><input id="calc-pers" autocomplete="name"></div>
-          </div>
-          <div class="form-row-2">
-            <div><label for="calc-tel">Telefon</label><input id="calc-tel" type="tel" autocomplete="tel"></div>
-            <div><label for="calc-email">Email</label><input id="calc-email" type="email" autocomplete="email"></div>
-          </div>
-          <div><label for="calc-loc">Localitatea cursului</label><input id="calc-loc" value="Iași" list="calc-loc-list"><datalist id="calc-loc-list"><option>Iași</option><option>Pașcani</option><option>Roman</option><option>Târgu Frumos</option><option>Hârlău</option><option>Botoșani</option><option>Piatra Neamț</option><option>Vaslui</option><option>Bacău</option><option>Suceava</option></datalist></div>
-          <p>Costul se calculează fără date de contact. Pentru oferta PDF, lăsați un telefon sau un e-mail. Butonul de mai jos deschide oferta și trimite cererea către MedTact.</p>
-          <div class="btn-row">
-            <button type="submit" class="btn btn-primary" data-ev="oferta-generata">Deschideți oferta PDF și trimiteți cererea</button>
-            <a class="btn btn-green" id="calc-wa" href="https://wa.me/40790383235" target="_blank" rel="noopener" data-ev="oferta-wa">Trimite pe WhatsApp</a>
-          </div>
-          <p class="form-status" role="status" aria-live="polite"></p>
-          <p class="form-legal">Țugui Dan PFA (MEDTACT) folosește datele cererii pentru a pregăti oferta și a răspunde. Formularul este transmis prin Formspree către căsuța Gmail MEDTACT. Dacă solicitarea nu duce la un contract, păstrăm corespondența timp de 6 luni de la ultima interacțiune. Pentru întrebări legate de datele personale, scrieți la <a href="mailto:tuguidaniasi@gmail.com">tuguidaniasi@gmail.com</a>.</p>
-        </form>
-      </div>
-    </div>
-    <div class="calc-extra">
-      <div>
-        <h3>Echipe operative și autospeciale</h3>
-        <p>Curs de utilizare a echipamentelor medicale de intervenție, adaptat la flota firmei. Prețul se stabilește după echipamente și număr de echipaje.</p>
-      </div>
-      <a class="btn btn-outline" href="contact.html?tip=firma">Cere ofertă personalizată</a>
-    </div>
-  </div>
-</section>
-
 <section>
   <div class="wrap">
     <div class="section-head">
       <h2>Materiale de recapitulare după curs</h2>
-      <p>Participanții la cursurile MEDTACT găsesc suportul BLS-AED în format PDF și un test de recapitulare în rubrica <a href="cursanti.html">Pentru cursanți</a>.</p>
+      <p>Participanții la cursurile MEDTACT găsesc suportul BLS-AED în format PDF și un test de recapitulare în rubrica <a href="cursanti.html">Materiale de curs</a>.</p>
     </div>
   </div>
 </section>
@@ -354,3 +453,4 @@
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
+
