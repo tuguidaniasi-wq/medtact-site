@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://medtact.ro/sfaturi.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -78,5 +78,10 @@
   <url>
     <loc>https://medtact.ro/avc-semne-fast.html</loc>
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://medtact.ro/glicemie-scazuta-prim-ajutor.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>
