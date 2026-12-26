@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://medtact.ro/sfaturi.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -87,6 +87,11 @@
   <url>
     <loc>https://medtact.ro/protectie-frig-prim-ajutor.html</loc>
     <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://medtact.ro/pozitia-laterala-de-siguranta.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
