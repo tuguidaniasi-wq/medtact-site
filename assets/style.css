@@ -238,10 +238,7 @@ section.alt .card { border-color: transparent; }
 /* ---------- Cifre ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-radius: var(--radius-l); overflow: hidden; }
 .stat { padding: 30px 26px; color: var(--white); }
-.stat:nth-child(1) { background: var(--red); }
-.stat:nth-child(2) { background: var(--navy); }
-.stat:nth-child(3) { background: var(--green); }
-.stat:nth-child(4) { background: var(--yellow); color: var(--navy); }
+.stats { background: var(--navy); }
 .stat .num { font-size: clamp(2.4rem, 4.5vw, 3.4rem); font-weight: 800; font-stretch: 120%; line-height: 1; }
 .stat .label { margin-top: 10px; font-weight: 500; font-size: 0.98rem; }
 @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } }
@@ -701,7 +698,7 @@ form.is-sent input, form.is-sent select, form.is-sent textarea { opacity: .6; }
 /* Text și controale lizibile pe fundalurile colorate. */
 a { color:#b40f31; }
 .box-red { background:#bc1230; }
-.box-green, .stat:nth-child(3) { background:#007b42; }
+.box-green { background:#007b42; }
 .tier-price { color:#a60c28; }
 
 .cta-banner { background-color:#b40f31; }
