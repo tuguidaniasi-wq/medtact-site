@@ -328,6 +328,45 @@
     var submit = $('button[type="submit"]', form);
     var st = $(".form-status", form);
     var sending = false;
+    var telInput = $("#calc-tel", root), emailInput = $("#calc-email", root);
+    var contactChecked = false;
+    function telefonValid(value) {
+      // Preserve the supplied formatting in the offer, but validate its digits.
+      if (!/^(?:\+)?[0-9(][0-9 .()\-]*$/.test(value) || !/\d$/.test(value)) return false;
+      var withoutGroups = value.replace(/\(\d+\)/g, "");
+      if (/[()]/.test(withoutGroups)) return false;
+      var compact = value.replace(/[ .()\-]/g, "");
+      if (/^(?:\+40|0040)/.test(compact)) return /^(?:\+40|0040)[1-9]\d{8}$/.test(compact);
+      return /^0[1-9]\d{8}$/.test(compact) || /^(?:\+|00)[1-9]\d{6,14}$/.test(compact);
+    }
+    function emailValid(value) {
+      return !emailInput.validity.typeMismatch && /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(value);
+    }
+    function eroareCamp(input, message) {
+      var feedback = $("#" + input.id + "-error", form);
+      input.setAttribute("aria-invalid", message ? "true" : "false");
+      feedback.textContent = message;
+      feedback.hidden = !message;
+    }
+    function verificaContact(tel, email) {
+      var telError = tel && !telefonValid(tel) ? "Introduceți un număr de telefon valid, de exemplu 07xx xxx xxx sau +40 7xx xxx xxx." : "";
+      var emailError = email && !emailValid(email) ? "Introduceți o adresă de e-mail validă, de exemplu nume@domeniu.ro." : "";
+      if (!tel && !email) telError = "Completați telefonul sau introduceți o adresă de e-mail.";
+      eroareCamp(telInput, telError);
+      eroareCamp(emailInput, emailError);
+      return telError ? telInput : emailError ? emailInput : null;
+    }
+    [telInput, emailInput].forEach(function (input) {
+      input.addEventListener("input", function () {
+        if (contactChecked) {
+          var invalid = verificaContact(telInput.value.trim(), emailInput.value.trim());
+          if (!invalid && st.dataset.contactError === "1") {
+            status("", "");
+            delete st.dataset.contactError;
+          }
+        }
+      });
+    });
     function control(tag, label, href) {
       var el = document.createElement(tag);
       el.textContent = label;
@@ -369,15 +408,20 @@
       if (sending) return;
       var o = oferta(), c = CURSURI[o.curs];
       if (!o.loc) {
+        delete st.dataset.contactError;
         status("err", "Introduceți localitatea cursului pentru a preciza condițiile de deplasare.");
         locInput.focus();
         return;
       }
-      if (!o.tel && !o.email) {
-        status("err", "Lăsați un telefon sau un email, ca să vă pot confirma data cursului.");
-        $("#calc-tel", root).focus();
+      contactChecked = true;
+      var invalidContact = verificaContact(o.tel, o.email);
+      if (invalidContact) {
+        status("err", "Verificați datele de contact înainte de a trimite cererea.");
+        st.dataset.contactError = "1";
+        invalidContact.focus();
         return;
       }
+      delete st.dataset.contactError;
       var nr = "OF-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + String(Date.now()).slice(-4);
       var q = new URLSearchParams({ nr: nr, c: o.curs, n: o.n, f: o.firma, p: o.pers, t: o.tel, e: o.email, l: o.loc });
       if (REF) q.set("ref", REF);

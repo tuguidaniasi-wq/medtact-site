@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var on = !box.classList.contains("is-on");
     box.classList.toggle("is-on", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
-    btn.textContent = on ? "Oprește metronomul" : "Pornește metronomul";
+    btn.textContent = on ? "Opriți metronomul" : "Porniți metronomul";
     if (on) {
       try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch (e) { ctx = null; }
       tick(); timer = setInterval(tick, 60000 / BPM);

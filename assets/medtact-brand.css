@@ -1,0 +1,81 @@
+/* Identitate MedTact comună: antet, legături rapide și paginile de încredere. */
+.site-header { border-bottom: 1px solid #e6dfda; }
+.site-header::after { display: none; }
+.site-header .wrap {
+  max-width: 1220px;
+  padding-inline: clamp(18px, 3vw, 40px);
+  gap: 18px;
+}
+.site-header .brand { flex: 0 0 auto; }
+.site-header .brand img { height: 54px; }
+.site-header.scrolled .brand img { height: 42px; }
+.site-header .main-nav ul { gap: 3px; align-items: center; }
+.site-header .main-nav a {
+  color: #19181b;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.site-header .main-nav a:hover { background: #f8f6f3; color: #991329; }
+.site-header .main-nav a.active { background: #faedef; color: #a80d29; }
+.site-header .main-nav a.nav-offer {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 42px; background: #c4122f; color: white; border: 1px solid #c4122f;
+  font-weight: 800; white-space: nowrap; padding-inline: 12px;
+}
+.site-header .main-nav a.nav-offer:hover { background: #9e0f27; color: white; border-color: #9e0f27; }
+@media (min-width: 981px) {
+  .site-header .main-nav a { white-space: nowrap; }
+}
+@media (min-width: 981px) and (max-width: 1180px) {
+  .site-header .wrap { gap: 8px; padding-inline: 18px; }
+  .site-header .main-nav ul { gap: 1px; }
+  .site-header .main-nav a { font-size: .82rem; padding: 8px 7px; }
+  .site-header .main-nav a.nav-offer { padding-inline: 9px; }
+}
+@media (max-width: 980px) {
+  .site-header .wrap { height: 62px; }
+  .site-header .brand img { height: 46px; }
+  .site-header .nav-toggle {
+    display: inline-flex; align-items: center; gap: 7px; width: auto;
+    min-height: 44px; padding: 5px 11px; border: 1px solid #d6ced0;
+    color: #19181b; font-size: .92rem; font-weight: 700;
+  }
+  .site-header .main-nav, .site-header.scrolled .main-nav {
+    top: 62px; border-bottom: 1px solid #e6dfda; box-shadow: 0 12px 18px -18px #19181b;
+  }
+  .site-header .main-nav.open {
+    max-height: calc(100vh - 138px);
+    max-height: calc(100dvh - 138px - env(safe-area-inset-bottom));
+  }
+  .site-header .main-nav ul { align-items: stretch; }
+  .site-header .main-nav a { min-height: 44px; padding: 12px 14px; font-size: 1rem; }
+  .site-header .main-nav a.nav-offer { display: flex; padding: 12px 14px; }
+}
+/* Pagina de firme: dovezi de încredere și erori la câmpurile de contact. */
+.firm-page .firm-reviews { background: #fff; padding-block: clamp(32px, 5vw, 64px); }
+.firm-reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 16px; margin: 0 0 20px; }
+.firm-reviews .btn { max-width: 100%; }
+#calc-form .calc-field-error:not([hidden]) { display: block; color: #9c1c24; font-size: .88rem; line-height: 1.4; margin-top: 5px; }
+#calc-form [aria-invalid="true"] { border-color: #9c1c24; }
+#calc-form .calc-field-error[hidden] { display: none; }
+#calc-form .form-row-2 > div, #formular-contact .form-row-2 > div { min-width: 0; }
+#formular-contact input, #formular-contact select { max-width: 100%; min-width: 0; }
+/* Paginile secundare folosesc același antet și aceeași paletă ca Acasă. */
+.medtact-review { background: #f8f6f3; color: #19181b; }
+.medtact-review .review-choice, .medtact-review .review-form-box { border-color: #e6dfda; color: #19181b; }
+.medtact-review .review-choice h2, .medtact-review .review-form-box h2 { color: #19181b; }
+.medtact-review .review-choice .btn, .medtact-review .review-form-box .btn {
+  border-radius: 8px; padding: 10px 14px; white-space: normal; min-height: 44px; line-height: 1.4;
+}
+.medtact-review .review-page :focus-visible { outline-color: #a80d29; }
+.medtact-quiz .page-hero { background: #f8f6f3 !important; color: #19181b; padding-block: clamp(34px, 5vw, 68px); }
+.medtact-quiz .page-hero::before, .medtact-quiz .page-hero::after { display: none; }
+.medtact-quiz .page-hero p { color: #4b454d; }
+.medtact-quiz .page-hero h1 { max-width: 24ch; letter-spacing: -.04em; font-stretch: 100%; font-size: clamp(2.35rem, 5vw, 4.5rem); }
+.medtact-quiz .page-hero .btn { border-radius: 8px; }
+.medtact-quiz .quiz-wrap { color: #19181b; }
+.home-page .home-audience, .home-page #ce-spun-cursantii { padding-block: clamp(32px, 5vw, 64px); }
+.firm-page .calc-course-help { margin: 0 0 16px; font-size: .92rem; color: #4b454d; }
+.firm-page .calc-course-help a { font-weight: 700; }

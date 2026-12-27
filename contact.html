@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="assets/style.css?v=19">
 <link rel="stylesheet" href="assets/subsol-medtact.css?v=2">
 <link rel="stylesheet" href="assets/parcurs.css?v=1">
+<link rel="stylesheet" href="assets/medtact-brand.css?v=1">
 </head>
 <body class="route-page">
 <a class="skip-link" href="#continut">Sari la conținut</a>
@@ -42,6 +43,7 @@
         <li><a href="defibrilatoare/">Harta DEA</a></li>
         <li><a href="despre.html">Despre</a></li>
         <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        <li><a class="nav-offer" href="firme.html#calculator" data-ev="meniu-pret-firme">Preț pentru firme</a></li>
       </ul>
     </nav>
     <button class="nav-toggle" type="button" aria-label="Meniu" aria-controls="main-nav" aria-expanded="false"><span aria-hidden="true">☰</span> Meniu</button>
@@ -100,6 +102,20 @@
             <input type="email" id="email" name="email" autocomplete="email">
           </div>
           <div>
+            <label for="firma">Firma (opțional)</label>
+            <input type="text" id="firma" name="Firma" autocomplete="organization" maxlength="150">
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label for="localitate">Localitatea (opțional)</label>
+              <input type="text" id="localitate" name="Localitate" autocomplete="address-level2" maxlength="100">
+            </div>
+            <div>
+              <label for="participanti">Număr participanți (opțional)</label>
+              <input type="number" id="participanti" name="Număr participanți" min="1" step="1" inputmode="numeric">
+            </div>
+          </div>
+          <div>
             <label for="tip">Mă interesează</label>
             <select id="tip" name="Tip solicitare">
               <option>Curs pentru firmă / angajați</option>
@@ -112,7 +128,7 @@
           </div>
           <div>
             <label for="mesaj">Mesaj</label>
-            <textarea id="mesaj" name="Mesaj" placeholder="Număr de persoane, oraș, perioadă preferată etc."></textarea>
+            <textarea id="mesaj" name="Mesaj" placeholder="Perioada preferată, detalii despre curs etc."></textarea>
           </div>
           <div class="btn-row" style="margin-top:4px">
             <button type="submit" class="btn btn-primary">Trimiteți cererea</button>
@@ -131,7 +147,7 @@
         <h3>Aveți deja un certificat MEDTACT?</h3>
       <p>Îl puteți verifica online, introducând seria de pe document.</p>
       </div>
-      <a href="https://tuguidaniasi-wq.github.io/medtact-verify/" class="btn btn-outline-dark" target="_blank" rel="noopener">Verifică certificatul</a>
+      <a href="https://tuguidaniasi-wq.github.io/medtact-verify/" class="btn btn-outline-dark" target="_blank" rel="noopener">Verificați certificatul</a>
     </div>
   </div>
 </section>
@@ -185,8 +201,8 @@
   <a class="ab-offer" href="firme.html#calculator" data-ev="bara-pret">Preț firmă</a>
 </nav>
 <dialog class="lightbox" aria-label="Fotografie mărită"><button class="lightbox-close" aria-label="Închide">×</button><img alt=""><p></p></dialog>
-<script src="assets/main.js?v=7"></script>
-<script src="assets/conversie.js?v=15"></script>
+<script src="assets/main.js?v=20"></script>
+<script src="assets/conversie.js?v=20"></script>
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
