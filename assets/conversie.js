@@ -189,7 +189,7 @@
   /* ---------- Cifre reale, din registrul de certificate ---------- */
   (function () {
     var box = $("[data-live-stats]"); if (!box) return;
-    fetch(CFG.certificate).then(function (r) { return r.json(); }).then(function (db) {
+    fetch(CFG.certificate, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("Registrul nu a răspuns"); return r.json(); }).then(function (db) {
       if (!Array.isArray(db) || !db.length) return;
       var zile = {}, loc = {};
       db.forEach(function (c) { zile[c.data] = 1; if (c.loc) loc[c.loc] = (loc[c.loc] || 0) + 1; });

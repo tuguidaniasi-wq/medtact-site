@@ -39,7 +39,7 @@
       "image": "https://medtact.ro/assets/og-image.png",
       "description": "Instructaj de prim ajutor la sediul firmei, cu simulări pe manechine și defibrilator de antrenament, susținut de Dan Țugui, formator și trainer medical în Iași.",
       "telephone": "+40790383235",
-      "email": "tuguidaniasi@gmail.com",
+      "email": "info@medtact.ro",
       "founder": {
         "@type": "Person",
         "name": "Dan Țugui"
@@ -189,10 +189,216 @@ a.home-proof-item:hover strong { text-decoration: underline; }
 }
 </style>
 <link rel="stylesheet" href="assets/medtact-brand.css?v=1">
+<style>
+/* Concept de design - fișier local, nu este publicat. */
+.home-page .home-intro{padding:32px 0;background:linear-gradient(110deg,#faf9f7 0%,#f8f6f3 60%,#f3efeb 100%)}
+.home-intro .home-wrap{grid-template-columns:1fr 1.06fr;gap:48px}
+.home-intro h1{font-size:clamp(2.65rem,4vw,3.85rem);line-height:1.05;letter-spacing:-.045em;max-width:none;margin:12px 0 14px}
+.home-intro .home-lead{font-size:1.08rem;line-height:1.5;max-width:45ch}
+.concept-price{display:flex;flex-direction:column;gap:3px;margin-top:18px;border-left:3px solid #c4122f;padding-left:13px}
+.concept-price strong{font-size:1.36rem;color:#c4122f}.concept-price small{font-size:.82rem;color:#4b454d}
+.home-intro .home-actions{margin-top:16px;gap:8px}
+.concept-photo{aspect-ratio:1.5;background:#e4dfd9;box-shadow:0 12px 35px -22px #19263a}
+.concept-photo img{object-position:center 48%}
+.concept-photo figcaption{bottom:0;left:0;right:0;border-radius:0;background:linear-gradient(90deg,rgba(13,31,49,.97),rgba(17,34,54,.88));padding:15px 20px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 14px;font-weight:400}
+.concept-photo figcaption strong{font-size:1.18rem;line-height:1.1}.concept-photo figcaption span{font-size:.78rem;line-height:1.35}.concept-photo figcaption a{grid-column:2;grid-row:1/span 2;color:white;font-size:.81rem;font-weight:700;text-decoration:none}
+.home-page .home-proof{background:white}
+.home-proof .home-wrap{padding-block:15px;grid-template-columns:1fr 1fr 1fr}
+.home-page #ce-spun-cursantii.concept-reviews{padding:24px 0 15px;background:#fff}
+.concept-review-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:16px}
+.concept-review-heading h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:7px 0 0;letter-spacing:-.04em}
+.concept-review-heading a,.concept-text-link{color:#a60c28;font-weight:700;font-size:.9rem}
+.concept-reviews-grid{display:grid;grid-template-columns:1.12fr repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.concept-reviews-grid #recenzii-google{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center!important;gap:10px!important;margin:0!important;padding:17px!important;border-left-width:3px!important;}
+.concept-reviews-grid #recenzii-google .btn{font-size:.79rem;min-height:36px;padding:8px 10px;line-height:1.3}
+.concept-review-card{margin:0;padding:17px;border-radius:12px;border:1px solid #e6dfda;background:#f8f6f3;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
+.concept-review-card blockquote{font-size:.94rem!important;line-height:1.5!important}.concept-review-card figcaption{font-size:.75rem!important}
+.concept-more-reviews{margin:13px 0 3px;color:#213951;font-size:.91rem}
+.concept-more-reviews summary{cursor:pointer;font-weight:700;padding:8px 0}
+.concept-reviews-extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.concept-review-note{font-size:.78rem;margin:6px 0 10px;color:#59545a}
+.home-page .quick-quote{padding:8px 0 35px}.quick-quote .qq{border-radius:12px;padding:22px 26px}.quick-quote .qq::after{background:#c4122f;width:5px}
+.quick-quote .promo-strip{border:1px solid #dfdae0;border-radius:10px;padding:13px 18px;background:#f8f6f3;font-size:.86rem}
+.quick-quote .promo-strip .btn{padding:8px 12px;min-height:40px}
+.home-page .concept-courses{padding:40px 0 42px;background:#f8f6f3}
+.concept-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:23px}
+.concept-section-head h2,.concept-journey h2{font-size:clamp(1.9rem,3.8vw,3rem);margin:7px 0 8px;letter-spacing:-.045em;line-height:1.12}
+.concept-section-head p:not(.home-kicker){margin:0;color:#4b454d}
+.concept-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.concept-course{border:1px solid #e2dadd;background:white;border-radius:13px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px -24px #19263a}
+.concept-course-image{position:relative;height:155px;background:#ede9e5}
+.concept-course-image img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.concept-course:nth-child(2) .concept-course-image img{object-position:center 53%}
+.concept-illustration{display:grid;place-items:center;background:linear-gradient(135deg,#e9edf3,#f8f6f3)}
+.concept-pill{position:absolute;top:11px;left:12px;border-radius:5px;background:#fff;color:#213951;font-weight:800;font-size:.92rem;padding:5px 11px;box-shadow:0 2px 6px #0001}
+.concept-course-content{padding:19px;display:flex;align-items:flex-start;flex:1;flex-direction:column}
+.concept-course-label{font-size:.7rem;letter-spacing:.11em;font-weight:800;color:#a60c28;margin:0 0 6px}
+.concept-course h3{font-size:1.45rem;color:#19181b;line-height:1.16;letter-spacing:-.02em;margin:0 0 9px}
+.concept-course-content p:not(.concept-course-label){font-size:.95rem;line-height:1.47;color:#4b454d;margin:0 0 14px}
+.concept-course-meta{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 15px}
+.concept-course-meta span{font-size:.75rem;background:#edf0f4;color:#213951;border-radius:5px;padding:4px 7px;font-weight:700}
+.concept-course .home-cta{margin-top:auto;width:100%;min-height:44px}
+.concept-after-cards{font-size:.9rem;margin:17px 0 0;color:#4b454d}
+.concept-journey{background:#fff;padding:42px 0 50px}
+.concept-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding:0;list-style:none;margin:23px 0}
+.concept-steps li{border-top:2px solid #d5dce5;padding:16px 10px 0 0}
+.concept-steps li>span{display:inline-flex;align-items:center;justify-content:center;background:#faedef;color:#a60c28;height:36px;width:36px;border-radius:50%;font-weight:800;margin-bottom:12px}
+.concept-steps h3{font-size:1.15rem;line-height:1.2;color:#19181b;margin:0 0 7px}
+.concept-steps p{font-size:.9rem;line-height:1.45;color:#4b454d;margin:0}
+.concept-journey-actions{display:flex;flex-wrap:wrap;gap:15px;align-items:center}.concept-journey-actions>a:last-child{font-weight:700;font-size:.9rem;color:#a60c28}
+@media(max-width:980px){.concept-reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.concept-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.concept-cards{gap:12px}.concept-course-content{padding:15px}}
+@media(max-width:760px){.home-page .home-intro{padding:24px 0}.home-intro .home-wrap{grid-template-columns:1fr;gap:20px}.home-intro h1{font-size:clamp(2.65rem,11vw,3.7rem)}.home-intro .home-lead{font-size:1rem}.concept-photo{aspect-ratio:1.4}.concept-photo figcaption{padding:12px;gap:3px 8px}.concept-photo figcaption strong{font-size:1rem}.concept-photo figcaption span{font-size:.72rem}.concept-photo figcaption a{font-size:.75rem}.home-proof .home-wrap{grid-template-columns:1fr;gap:11px}.concept-review-heading,.concept-section-head{align-items:flex-start;flex-direction:column}.concept-reviews-grid,.concept-reviews-extra,.concept-cards{grid-template-columns:1fr}.concept-course-image{height:170px}.concept-steps{grid-template-columns:1fr;gap:13px}.concept-steps li{padding-top:10px}.concept-journey-actions{align-items:flex-start;flex-direction:column}.quick-quote .qq{padding:19px}.quick-quote .promo-strip{padding:13px}.concept-review-note{font-size:.78rem}}
+</style>
+<style>
+/* Direcția vizuală rafinată v2. */
+.mt-contact-strip{background:#a60c28;color:#fff;font-size:.84rem;line-height:1.35;padding:9px 0}
+.mt-contact-strip .home-wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mt-contact-links{display:flex;align-items:center;gap:23px}
+.mt-contact-links a{display:inline-flex;align-items:center;gap:7px;color:white;font-weight:600;text-decoration:none;white-space:nowrap;min-height:23px}
+.mt-contact-links a:hover{text-decoration:underline}
+.mt-contact-links svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mt-scope{opacity:.94}
+.home-page .site-header{border-color:#e4e6eb;background:#fff}
+.home-page .site-header .wrap{gap:16px}
+.home-page .main-nav a{border-radius:5px}
+.home-page .main-nav a.nav-offer{border-radius:6px;min-height:42px}
+.home-page .home-intro{background:linear-gradient(112deg,#f8f9fa 0%,#f1f3f6 65%,#e8ebef 100%);padding:clamp(34px,4.2vw,57px) 0}
+.home-intro .home-wrap{grid-template-columns:1fr 1.05fr;gap:clamp(28px,4.2vw,58px)}
+.mt-edition{font-size:.77rem;letter-spacing:.115em;text-transform:uppercase;font-weight:750;color:#566578;margin:0 0 10px}
+.mt-slogan{margin:0 0 16px!important;font-weight:850;font-size:clamp(3.2rem,4.6vw,4.35rem);letter-spacing:-.043em;line-height:1.02;max-width:none;color:#b31031}
+.home-intro h1{font-size:clamp(1.65rem,2.4vw,2.25rem);max-width:23ch;line-height:1.16;font-weight:800;letter-spacing:-.025em;margin:0 0 14px;color:#17283f}
+.home-intro .home-lead{font-size:1.045rem;color:#405066;line-height:1.54}
+.concept-price{margin-top:16px;gap:2px;border-left:0;padding:0}
+.concept-price strong{color:#17283f;font-size:1.23rem;letter-spacing:-.015em}
+.concept-price small{color:#526075}
+.home-intro .home-actions{margin-top:19px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.mt-individual{font-size:.91rem;color:#263951!important;text-decoration:underline;text-underline-offset:3px;font-weight:650;line-height:1.4;padding-block:10px}
+.home-page .home-cta,.home-page .home-cta-primary{border-radius:6px}
+.home-page .home-cta-primary{background:#b31031;border-color:#b31031}
+.home-page .home-cta-primary:hover{background:#93102a;color:#fff}
+.concept-photo{display:flex;flex-direction:column;aspect-ratio:auto;background:#fff;border-radius:12px;box-shadow:0 14px 36px -24px #263951;overflow:hidden;border:1px solid #dfe4eb}
+.concept-photo img{width:100%;height:auto;aspect-ratio:1.60;object-fit:cover;object-position:center 55%;display:block}
+.concept-photo figcaption{position:static;background:#fff;color:#192c43;border-radius:0;padding:15px 19px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px}
+.concept-photo figcaption strong{font-size:1.18rem;line-height:1.15;letter-spacing:-.015em}
+.concept-photo figcaption span{color:#566578;font-size:.79rem}
+.concept-photo figcaption a{color:#a60c28;font-weight:700;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.home-page .home-proof{background:#fff;border-color:#e4e8ec}
+.home-proof .home-wrap{padding-block:18px}
+.home-proof-icon{background:#f4f6f9;color:#a60c28;border-radius:7px}
+.home-page #ce-spun-cursantii.concept-reviews{padding:26px 0 15px}
+.concept-review-heading h2{color:#192c43;font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.1;margin:0}
+.concept-review-heading .mt-edition{margin:0 0 6px}
+.concept-reviews-grid{grid-template-columns:1fr repeat(3,minmax(0,1fr));gap:13px}
+.concept-review-card{background:#fff;border:1px solid #e1e6eb;border-radius:8px;box-shadow:0 2px 8px #1c344b05;position:relative;padding:16px 16px 14px}
+.concept-review-card::before{content:'“';font-size:1.9rem;line-height:.7;color:#b31031;font-weight:700;display:block;margin-bottom:0}
+.concept-review-card blockquote{font-size:.9rem!important;color:#37485b!important;line-height:1.48!important}
+.concept-review-card figcaption{font-size:.72rem!important;color:#59697a!important}
+.concept-reviews-grid #recenzii-google{border-color:#e1e6eb!important;border-left-color:#b31031!important;border-radius:8px!important;background:#f7f8fa!important;color:#17283f!important}
+.concept-reviews-grid #recenzii-google .btn{border-radius:6px;white-space:normal;line-height:1.35}
+.concept-reviews-extra{gap:13px}
+.concept-review-note{color:#59697a}
+.home-page .quick-quote{padding:10px 0 36px}
+.quick-quote .qq{border-radius:9px;background:#1a304a;box-shadow:0 10px 22px -20px #17283f;overflow:hidden}
+.quick-quote .qq::after{display:none}
+.quick-quote .qq input{border-radius:7px}
+.quick-quote .qq .btn{border-radius:6px;background:#b31031}
+.quick-quote .promo-strip{border-color:#e4e8ec;border-radius:7px;background:#f7f8fa}
+.home-page .concept-courses{padding:43px 0 43px;background:#f6f8fa}
+.concept-section-head h2,.concept-journey h2{color:#192c43;font-size:clamp(1.9rem,3.2vw,2.85rem);line-height:1.12}
+.concept-cards{gap:20px}
+.concept-course{border:1px solid #e0e5eb;border-radius:9px;box-shadow:0 5px 15px -15px #213951}
+.concept-course-image.mt-course-icon{height:110px;display:grid;place-items:center;background:linear-gradient(155deg,#f7f8fa,#eef1f5);color:#354e6b;border-bottom:1px solid #e8edf1}
+.mt-course-icon svg{width:130px;height:80px}
+.concept-pill{position:absolute;top:11px;left:auto;right:11px;background:#fff;border:1px solid #e0e5eb;box-shadow:none;border-radius:5px;color:#354e6b;font-size:.82rem;padding:5px 10px}
+.concept-course-content{padding:22px}
+.concept-course-label{letter-spacing:.08em;font-size:.72rem;color:#a60c28;font-weight:750}
+.concept-course h3{color:#17283f;font-size:1.35rem;line-height:1.19}
+.concept-course-content p:not(.concept-course-label){font-size:.95rem;color:#455369;line-height:1.53}
+.concept-course-meta span{color:#344a61;background:#f0f3f6;border-radius:4px;font-size:.72rem}
+.concept-course .home-cta{font-size:.91rem;border-color:#dbe0e6}
+.concept-course .home-cta-primary{border-color:#b31031}
+.concept-journey{background:#fff;padding:44px 0}
+.concept-steps li{border-color:#dbe3eb}
+.concept-steps li>span{border-radius:7px;background:#f0f3f6;color:#a60c28}
+.concept-steps h3{color:#192c43}
+.concept-steps p{color:#526075}
+@media(max-width:980px){.mt-scope{display:none}.mt-contact-strip .home-wrap{justify-content:flex-end}.concept-reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.mt-contact-strip{padding:7px 0}.mt-contact-strip .home-wrap{justify-content:center;gap:0;padding-inline:12px}.mt-contact-links{gap:15px;font-size:.75rem;justify-content:space-between;min-width:0;width:100%}.mt-contact-links a{gap:5px;min-height:29px;font-weight:600}.mt-contact-links svg{width:14px;height:14px}.home-page .home-intro{padding:24px 0}.home-intro .home-wrap{grid-template-columns:1fr;gap:22px}.mt-edition{font-size:.72rem;margin-bottom:9px}.mt-slogan{font-size:clamp(2.6rem,10vw,3.4rem);margin-bottom:13px!important}.home-intro h1{font-size:1.58rem;margin-bottom:12px}.home-intro .home-lead{font-size:1rem}.home-intro .home-actions{flex-direction:column;align-items:stretch;gap:7px}.mt-individual{text-align:center}.concept-photo figcaption{padding:12px;gap:4px 9px}.concept-photo figcaption strong{font-size:1.05rem}.concept-photo figcaption span{font-size:.73rem}.concept-photo figcaption a{font-size:.74rem;white-space:normal}.concept-reviews-grid{grid-template-columns:1fr}.concept-reviews-extra{grid-template-columns:1fr}.home-proof .home-wrap{grid-template-columns:1fr}.concept-cards{grid-template-columns:1fr;gap:14px}.concept-card-content{padding:18px}.concept-steps{grid-template-columns:1fr}}
+@media(max-width:350px){.mt-contact-links{font-size:.69rem;gap:8px}.mt-contact-links svg{display:none}}
+</style>
+<style>
+/* Varianta v3: meniu utilitar, fotografie amplă, încredere vizibilă imediat. */
+.mt-contact-strip{background:#a60c28;padding:9px 0}
+.mt-contact-strip .home-wrap{gap:20px;justify-content:space-between}
+.mt-utility-nav{display:flex;align-items:center;gap:0;min-width:0}
+.mt-utility-nav a{color:white;font-size:.86rem;font-weight:550;text-decoration:none;padding:2px 13px;white-space:nowrap;line-height:1.55;border-right:1px solid #ffffff65}
+.mt-utility-nav a:first-child{padding-left:0}.mt-utility-nav a:last-child{border:0}
+.mt-utility-nav a:hover,.mt-utility-nav a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.mt-contact-links a{font-size:.85rem}
+.home-page .site-header .brand img{height:60px}
+.home-page .site-header .main-nav a{font-size:.94rem;padding:10px 12px}
+.home-page .site-header .main-nav ul{gap:5px}
+.home-page .site-header .main-nav a.nav-offer{padding-inline:15px;min-height:44px;background:#a60c28;border-color:#a60c28}
+.home-page .home-intro{padding:0;overflow:hidden;background:linear-gradient(115deg,#f8f9fa 0%,#f4f6f7 45%,#e0e5e9 100%)}
+.home-intro .home-wrap{grid-template-columns:1fr 1.15fr;align-items:stretch;gap:clamp(16px,2.4vw,36px);min-height:480px}
+.home-intro .home-wrap>div:first-child{display:flex;flex-direction:column;justify-content:center;padding-block:47px 43px;position:relative;z-index:1}
+.mt-slogan{font-size:clamp(3.35rem,4.7vw,4.45rem);margin-bottom:13px!important;line-height:1.02;letter-spacing:-.05em;color:#a60c28}
+.home-intro h1{font-size:clamp(1.6rem,2.1vw,2.05rem);font-weight:760;color:#19283b;margin-bottom:12px}
+.home-intro .home-lead{max-width:42ch;font-size:1.04rem;line-height:1.53}
+.mt-hero-facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;color:#35485d;font-weight:650;margin-top:14px}
+.mt-hero-facts span{display:inline-flex;align-items:center;gap:6px}
+.mt-hero-facts span::before{content:'✓';color:#a60c28;font-weight:800;font-size:1rem}
+.concept-price{margin-top:14px}.concept-price strong{color:#a60c28;font-size:1.36rem}
+.concept-price small{font-size:.79rem}
+.home-intro .home-actions{margin-top:16px;gap:9px 16px}
+.concept-photo{display:block;position:relative;align-self:stretch;background:transparent;border:none;border-radius:0;box-shadow:none;aspect-ratio:auto;margin:0;margin-right:calc(-1 * max(0px,(100vw - 1220px)/2 + 40px));min-height:100%;isolation:isolate}
+.concept-photo img{width:100%;height:100%;min-height:480px;aspect-ratio:auto;object-fit:cover;object-position:49% 52%;mask-image:linear-gradient(90deg,transparent 0%,black 14%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,black 14%)}
+.concept-photo::after{content:'';position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(transparent,rgba(20,33,49,.29));pointer-events:none}
+.concept-photo figcaption{position:absolute;bottom:23px;right:max(22px,calc((100vw - 1220px)/2 + 25px));left:auto;background:rgba(255,255,255,.96);color:#182a42;padding:14px 19px;border-radius:7px;box-shadow:0 6px 22px #122a382d;z-index:1;max-width:calc(100% - 38px);grid-template-columns:minmax(0,1fr) auto;gap:5px 16px}
+.concept-photo figcaption strong{font-size:1.2rem}
+.concept-photo figcaption span{font-size:.8rem;color:#465569}
+.concept-photo figcaption a{font-size:.81rem;color:#a60c28}
+.home-proof{border-top:1px solid #e3e7ec!important}
+.home-proof .home-wrap{padding-block:14px}
+.home-page #ce-spun-cursantii.concept-reviews{padding:22px 0 18px;background:white}
+.concept-review-heading{margin-bottom:12px;align-items:center}
+.concept-review-heading h2{font-size:1.65rem;letter-spacing:-.025em;margin:0}
+.concept-review-heading a{color:#a60c28;font-size:.84rem;text-decoration:underline;text-underline-offset:3px}
+.concept-reviews-grid{grid-template-columns:.94fr 1.05fr 1.05fr 1fr;gap:14px}
+.concept-review-card{background:#f8f9fb;border:1px solid #e6eaef;border-radius:9px;padding:14px 15px;gap:9px}
+.concept-review-card::before{font-size:1.6rem;line-height:.7}
+.concept-review-card blockquote{font-size:.91rem!important;line-height:1.42!important}
+.concept-reviews-grid #recenzii-google{background:#fff!important;padding:14px!important;gap:9px!important;border-left-width:3px!important}
+.concept-reviews-grid #recenzii-google p:first-child{font-size:1.45rem!important}
+.concept-more-reviews{margin:8px 0 2px}
+.concept-review-note{margin:0 0 2px;font-size:.75rem}
+.home-page .quick-quote{padding:17px 0 35px}
+.concept-course{border-radius:8px;border-color:#dbe2ea;box-shadow:0 12px 30px -26px #17283f}
+.concept-course-image.mt-course-icon{height:135px;background:linear-gradient(130deg,#f4f6f9,#e9edf3);border-top:3px solid #a60c28}
+.concept-course:nth-child(2) .concept-course-image{border-top-color:#334f69}
+.concept-course:nth-child(3) .concept-course-image{border-top-color:#537a7b}
+.mt-course-icon svg{width:164px;height:101px}
+.concept-pill{right:12px;top:11px;font-size:.87rem;font-weight:780}
+.concept-course-content{padding:23px}
+.concept-course-label{font-size:.73rem;color:#a60c28;letter-spacing:.085em}
+.concept-course h3{font-size:1.45rem}
+.concept-course-meta span{padding:5px 7px;border-radius:5px}
+.concept-course .home-cta{min-height:45px}
+#galerie,#ce-spun-cursantii{scroll-margin-top:85px}
+@media(min-width:981px) and (max-width:1180px){.home-page .site-header .main-nav a{font-size:.82rem;padding:8px 7px}.home-page .site-header .main-nav ul{gap:2px}.home-page .site-header .brand img{height:52px}.mt-slogan{font-size:3.65rem}.concept-photo{margin-right:0}.concept-photo figcaption{right:13px}}
+@media(max-width:980px){.mt-contact-strip .home-wrap{justify-content:space-between;gap:10px}.mt-utility-nav a{font-size:.78rem;padding-inline:9px}.mt-contact-links{gap:12px}.mt-contact-links a{font-size:.78rem}.home-page .site-header .main-nav ul{gap:2px}.home-page .site-header .main-nav a{font-size:1rem;padding:12px 14px}.concept-photo{margin-right:calc(-1 * clamp(18px,3vw,40px))}.mt-slogan{font-size:clamp(2.6rem,5.6vw,3.8rem)}.concept-reviews-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.mt-contact-strip .home-wrap{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding-inline:14px}.mt-utility-nav{justify-content:center;gap:0;order:2}.mt-utility-nav a{font-size:.78rem;padding:5px 10px;line-height:1.25}.mt-utility-nav a:first-child{padding-left:10px}.mt-contact-links{order:1;justify-content:space-between;width:100%;gap:8px}.mt-contact-links a{font-size:.78rem;gap:4px;line-height:1.35}.mt-contact-strip{padding:5px 0}.home-page .site-header .brand img{height:46px}.home-intro .home-wrap{grid-template-columns:1fr;gap:0;min-height:0;padding-inline:18px}.home-intro .home-wrap>div:first-child{padding:28px 0 20px}.mt-slogan{font-size:clamp(2.65rem,10vw,3.45rem);margin-bottom:10px!important}.home-intro h1{font-size:1.56rem}.mt-hero-facts{font-size:.79rem;gap:6px 12px}.concept-photo{margin-inline:-18px;min-height:0;aspect-ratio:1.5}.concept-photo img{width:100%;height:100%;min-height:0;aspect-ratio:1.5;mask-image:none;-webkit-mask-image:none;object-position:center 55%}.concept-photo::after{height:35%}.concept-photo figcaption{bottom:12px;right:12px;left:12px;padding:10px 12px;max-width:none;gap:3px 8px;grid-template-columns:minmax(0,1fr) auto}.concept-photo figcaption strong{font-size:1rem}.concept-photo figcaption span{font-size:.72rem}.concept-photo figcaption a{font-size:.71rem}.concept-review-heading{gap:6px;align-items:flex-start}.concept-review-heading h2{font-size:1.75rem}.concept-reviews-grid,.concept-reviews-extra{grid-template-columns:1fr}.concept-more-reviews summary{padding-block:9px}.concept-course-image.mt-course-icon{height:121px}.mt-course-icon svg{width:135px;height:90px}}
+@media(max-width:350px){.mt-contact-links a{font-size:.69rem}.mt-utility-nav a{font-size:.73rem;padding-inline:7px}}
+</style>
+<link rel="stylesheet" href="assets/medtact-navigation.css?v=1">
 </head>
 <body class="home-page">
 <a class="skip-link" href="#continut">Sari la conținut</a>
 
+<div class="mt-contact-strip"><div class="wrap home-wrap">
+  <nav class="mt-utility-nav" aria-label="Navigare secundară"><a href="despre.html">Despre instructor</a><a href="#galerie">Galerie</a><a href="#ce-spun-cursantii">Recenzii</a></nav>
+  <div class="mt-contact-links"><a href="tel:0790383235"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2c-3.1-1.6-5.3-3.8-7-7l2-2-2-5Z"/></svg>0790 383 235</a><a href="mailto:info@medtact.ro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@medtact.ro</a></div>
+</div></div>
 <header class="site-header">
   <div class="wrap">
     <a href="./" class="brand">
@@ -205,7 +411,6 @@ a.home-proof-item:hover strong { text-decoration: underline; }
         <li><a href="firme.html">Pentru firme</a></li>
         <li><a href="resurse.html">Resurse de prim ajutor</a></li>
         <li><a href="defibrilatoare/">Harta DEA</a></li>
-        <li><a href="despre.html">Despre</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a class="nav-offer" href="firme.html#calculator" data-ev="meniu-pret-firme">Preț pentru firme</a></li>
       </ul>
@@ -218,18 +423,53 @@ a.home-proof-item:hover strong { text-decoration: underline; }
 <section class="home-intro" aria-labelledby="home-title">
   <div class="wrap home-wrap">
     <div>
-      <p class="home-kicker">Instruire practică</p>
-      <h1 id="home-title">Cursuri de <br>prim ajutor <span>în Iași</span></h1>
-      <p class="home-lead">Exersați pe manechine și cu un defibrilator de antrenament. Pentru firme, venim la sediu și în județele învecinate.</p>
+      <p class="mt-edition">MEDTACT · PRIM AJUTOR PRACTIC</p>
+      <p class="mt-slogan">Primul ajutor<br>se exersează.</p>
+      <h1 id="home-title">Cursuri de prim ajutor în Iași</h1>
+      <p class="home-lead">Cursuri practice pentru firme și persoane fizice. Venim la sediul firmei cu manechine și defibrilator de antrenament.</p>
+      <div class="mt-hero-facts"><span>BLS-AED · 6 ore</span><span>Certificate verificabile online</span></div><div class="concept-price"><strong>De la 100 lei/cursant</strong><small>BLS-AED · grupe de minimum 21 de participanți</small></div>
       <div class="home-actions">
         <a href="firme.html#calculator" class="home-cta home-cta-primary" data-ev="hero-calculator-acasa">Calculați oferta pentru firmă <span aria-hidden="true">→</span></a>
-        <a href="cursuri.html#cursuri-individuale" class="home-cta" data-ev="hero-individual-form">Cursuri pentru persoane fizice <span aria-hidden="true">→</span></a>
+        <a href="cursuri.html#cursuri-individuale" class="mt-individual" data-ev="hero-individual-form">Cursuri pentru persoane fizice</a>
       </div>
     </div>
-    <figure class="home-photo">
-      <img src="assets/curs-firma-rcp.jpg" srcset="assets/thumb/curs-firma-rcp.jpg 1000w, assets/curs-firma-rcp.jpg 1600w" sizes="(max-width: 760px) 94vw, (max-width: 1220px) 50vw, 565px" width="1600" height="1200" fetchpriority="high" alt="Participanți care exersează compresiile pe manechine">
-      <figcaption>Exercițiu la un curs MedTact</figcaption>
+    <figure class="home-photo concept-photo">
+      <img src="assets/curs-balon-ventilatie.jpg" width="1600" height="901" fetchpriority="high" alt="Dan Țugui explicând folosirea balonului de ventilație la un curs">
+      <figcaption><strong>Dan Țugui</strong><span>Formator de prim ajutor · aproape 25 de ani de experiență</span><a href="despre.html">Despre instructor <span aria-hidden="true">→</span></a></figcaption>
     </figure>
+  </div>
+</section>
+<section id="ce-spun-cursantii" class="concept-reviews">
+  <div class="wrap home-wrap">
+    <div class="concept-review-heading"><h2>Ce spun cursanții</h2><a href="recenzii.html">Spuneți-ne cum a fost cursul</a></div>
+    <div class="concept-reviews-grid"><aside id="recenzii-google" aria-label="Evaluarea MedTact pe Google Maps" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin:0 0 24px;padding:clamp(18px,3vw,26px);border:1px solid var(--home-line);border-left:4px solid var(--home-red);border-radius:12px;background:var(--home-paper);color:var(--home-ink);">
+      <div style="min-width:0;">
+        <p style="margin:0 0 4px;font-size:1.55rem;font-weight:800;line-height:1.3;">5,0/5 <span aria-hidden="true" style="color:#9a6510;letter-spacing:.08em;">★★★★★</span></p>
+        <p style="margin:0;font-weight:600;">12 recenzii pe Google Maps</p>
+        <p style="margin:4px 0 0;color:var(--home-muted);font-size:.875rem;">Verificat la 26 decembrie 2026</p>
+      </div>
+      <a href="https://www.google.com/maps/place/MEDTACT/@47.1342193,26.6040213,8z/data=!4m8!3m7!1s0x718f6cd623f0c7d:0x8fad1993ad14fc16!8m2!3d47.1342193!4d26.6040213!9m1!1b1!16s%2Fg%2F11_1wn76fy" class="btn btn-primary" style="max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word;">Citiți toate recenziile pe Google Maps</a>
+    </aside><figure class="concept-review-card">
+        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Un curs cu informații de bază și cu exerciții, bine structurat și de folos. Trainerul a explicat foarte clar, a răspuns la întrebări și a exemplificat fiecare situație.</blockquote>
+        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
+      </figure><figure class="concept-review-card">
+        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Un curs valoros, cu lecții care pot face diferența între viață și moarte. Pentru ca orice viață contează! Recomand cu încredere!</blockquote>
+        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
+      </figure><figure class="concept-review-card">
+        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Un curs foarte complex si cu informații utile. Chiar consider că am învățat multe.</blockquote>
+        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
+      </figure></div>
+    <details class="concept-more-reviews"><summary>Mai multe mesaje primite prin formularul MedTact</summary><div class="concept-reviews-extra"><figure class="concept-review-card">
+        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Un curs foarte interesant.</blockquote>
+        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
+      </figure><figure class="concept-review-card">
+        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Cei mai profesionisti din orice punct de vedere.</blockquote>
+        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
+      </figure><figure class="concept-review-card">
+        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Extraordinar</blockquote>
+        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
+      </figure></div></details>
+    <p class="concept-review-note">Mesajele anonime sunt publicate cu acordul cursanților; evaluarea Google este prezentată separat.</p>
   </div>
 </section>
 <div class="home-proof">
@@ -242,18 +482,19 @@ a.home-proof-item:hover strong { text-decoration: underline; }
       <svg class="home-proof-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l4 4v14H5V3h3Zm7 0v5h4M8 14l2 2 5-5"/></svg>
       <div><strong>Certificat de participare</strong><small>Verificabil online prin cod QR</small></div>
     </div>
-    <a class="home-proof-item" href="https://www.google.com/maps/place/MEDTACT/@47.1342193,26.6040213,8z/data=!4m8!3m7!1s0x718f6cd623f0c7d:0x8fad1993ad14fc16!8m2!3d47.1342193!4d26.6040213!9m1!1b1!16s%2Fg%2F11_1wn76fy">
-      <svg class="home-proof-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.4 1-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.5 6.4-1z"/></svg>
-      <div><strong>5,0/5 · 12 recenzii Google <span aria-hidden="true">→</span></strong><small>Citiți părerile pe Google Maps</small></div>
-    </a>
+    <div class="home-proof-item">
+      <svg class="home-proof-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div><strong>6 ore de instruire practică</strong><small>Curs complet BLS-AED · ERC 2025</small></div>
+    </div>
   </div>
 </div>
 
 
 
+
 <section class="quick-quote">
   <div class="wrap">
-    <form class="qq" action="firme.html" method="get" data-qq>
+    <form class="qq" action="firme.html#calculator" method="get" data-qq>
       <label for="qq-n">Câți angajați trebuie instruiți în firma dumneavoastră?</label>
       <div class="qq-row">
         <input id="qq-n" name="n" type="number" min="1" max="500" value="10" inputmode="numeric">
@@ -264,95 +505,48 @@ a.home-proof-item:hover strong { text-decoration: underline; }
   </div>
 </section>
 
-<section class="alt home-audience" id="cursuri-pentru-firme">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Pentru cine ținem cursurile</h2>
-      <p>Pentru firme și instituții, ținem cursurile la sediul echipei și aducem echipamentul. Venim la birou, în hală, la depozit sau la baza echipajelor.</p>
-      <p>Vreți să participați pe cont propriu? <a href="cursuri.html#cursuri-individuale" data-ev="index-individual-form">Vedeți cum vă puteți înscrie individual</a>.</p>
+<section class="concept-courses home-audience" id="cursuri-pentru-firme">
+  <div class="wrap home-wrap">
+    <div class="concept-section-head"><div><p class="home-kicker">Cursuri pentru firme</p><h2>Alegeți instruirea potrivită echipei</h2><p>Toate cele trei variante se organizează la sediul firmei.</p></div><a class="concept-text-link" href="cursuri.html#cursuri-echipa">Comparați programele <span aria-hidden="true">→</span></a></div>
+    <div class="concept-cards">
+      <article class="concept-course">
+        <div class="concept-course-image mt-course-icon"><svg viewBox="0 0 144 88" aria-hidden="true" fill="none"><rect x="21" y="11" width="74" height="65" rx="9" stroke="currentColor" stroke-width="2.6"/><path d="M33 47h13l6-14 10 29 8-20 5 5h8" stroke="#c4122f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 27v33m-8-24 8-9 8 9m-8 24-8-9m8 9 8-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 21h49" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span class="concept-pill">6 ore</span></div>
+        <div class="concept-course-content"><p class="concept-course-label">CURS COMPLET</p><h3>Prim ajutor BLS-AED</h3><p>Resuscitare, defibrilare, urgențe medicale și traumă. Pentru echipe care doresc pregătire practică extinsă.</p><div class="concept-course-meta"><span>ERC 2025</span><span>Certificat de participare · 12 luni</span></div><a class="home-cta home-cta-primary" href="firme.html?c=bls#calculator">Calculați oferta <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="concept-course">
+        <div class="concept-course-image mt-course-icon"><svg viewBox="0 0 144 88" aria-hidden="true" fill="none"><rect x="36" y="15" width="70" height="62" rx="8" stroke="currentColor" stroke-width="2.6"/><rect x="57" y="8" width="29" height="14" rx="5" fill="#f3f5f8" stroke="currentColor" stroke-width="2.6"/><path d="m48 37 4 4 7-8m-11 20 4 4 7-8" stroke="#c4122f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 36h24M68 52h24M48 66h44" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="concept-pill">4–6 ore</span></div>
+        <div class="concept-course-content"><p class="concept-course-label">PENTRU ANGAJATORI</p><h3>Instructaj pentru angajați</h3><p>Pregătirea lucrătorilor desemnați pentru prim ajutor, cu fișă de prezență și certificat individual.</p><div class="concept-course-meta"><span>Legea 319/2006</span><span>Certificat de participare · 12 luni</span></div><a class="home-cta" href="firme.html?c=angajati#calculator">Calculați oferta <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="concept-course">
+        <div class="concept-course-image mt-course-icon"><svg viewBox="0 0 144 88" aria-hidden="true" fill="none"><path d="M20 24h71v41H20zM91 36h18l15 18v11H91z" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="M97 42h10l10 12H97z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="40" cy="68" r="10" fill="#fff" stroke="currentColor" stroke-width="2.8"/><circle cx="108" cy="68" r="10" fill="#fff" stroke="currentColor" stroke-width="2.8"/><path d="M57 33v24M45 45h24" stroke="#c4122f" stroke-width="4" stroke-linecap="round"/><path d="M13 18h16M8 80h124" stroke="#c1cbd6" stroke-width="2" stroke-linecap="round"/></svg><span class="concept-pill">3 ore</span></div>
+        <div class="concept-course-content"><p class="concept-course-label">ECHIPE PE TEREN</p><h3>Prim ajutor pentru echipe mobile</h3><p>Curieri, șoferi și colegi care lucrează pe teren. Urgențe pe drum și la client.</p><div class="concept-course-meta"><span>Practic</span><span>Certificat de participare · 12 luni</span></div><a class="home-cta" href="firme.html?c=mobile#calculator">Calculați oferta <span aria-hidden="true">→</span></a></div>
+      </article>
     </div>
-    <div class="bento">
-      <div class="box box-navy span-3">
-        <div class="box-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
-        <h3>Firme și instituții</h3>
-        <p>Instructaj de prim ajutor pentru lucrătorii desemnați (art. 10, Legea 319/2006), la sediul firmei, pentru echipe de birou și echipaje operative.</p>
-        <a href="firme.html" class="btn btn-outline">Vedeți oferta pentru firme</a>
-      </div>
-      <div class="box box-red span-3">
-        <div class="box-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-        <h3>Echipe pe teren și agenți comerciali</h3>
-        <p>Curieri, agenți de vânzări, echipe de service și șoferi. Un curs scurt, concentrat pe urgențele din mașină, de pe drum și de la client.</p>
-        <a href="cursuri.html" class="btn btn-outline">Vedeți cursurile</a>
-      </div>
-      <div class="box box-green span-2">
-        <div class="box-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
-        <h3>Defibrilatorul, folosit de mâna dumneavoastră</h3>
-        <p>Oricine poate folosi un defibrilator automat. La curs, fiecare angajat îl aplică pe manechin, cu aparatul de antrenament, până nu mai ezită.</p>
-      </div>
-      <div class="box box-yellow span-2">
-        <div class="box-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
-        <h3>Acte pentru dosarul SSM</h3>
-        <p>Certificat individual cu serie unică și fișă de prezență, pregătite pentru dosarul de securitate și sănătate în muncă.</p>
-      </div>
-      <div class="box box-photo span-2" style="background-image:url('assets/curs-firma-practica.jpg');">
-        <div class="box-caption"><h3>Pe manechine adult, copil și sugar</h3><p>Fiecare cursant exersează, pe rând, fiecare gest.</p></div>
-      </div>
-    </div>
+    <p class="concept-after-cards">Pentru cursuri individuale, <a href="cursuri.html#cursuri-individuale">vedeți cum vă puteți înscrie pe cont propriu</a>.</p>
+  </div>
+</section>
+<section class="concept-journey" aria-labelledby="concept-journey-title">
+  <div class="wrap home-wrap">
+    <p class="home-kicker">Simplu de organizat</p>
+    <h2 id="concept-journey-title">De la ofertă la certificate, în 4 pași</h2>
+    <ol class="concept-steps">
+      <li><span>01</span><h3>Calculați oferta</h3><p>Alegeți cursul și numărul participanților.</p></li>
+      <li><span>02</span><h3>Stabilim data</h3><p>Confirmăm localitatea și programul echipei.</p></li>
+      <li><span>03</span><h3>Exersați la sediu</h3><p>Venim cu echipamentele de instruire.</p></li>
+      <li><span>04</span><h3>Primiți documentele</h3><p>Certificate verificabile online, format electronic pentru firmă și copie a fișei de prezență.</p></li>
+    </ol>
+    <div class="concept-journey-actions"><a class="home-cta home-cta-primary" href="firme.html#calculator">Calculați oferta pentru firmă <span aria-hidden="true">→</span></a><a href="firme.html#studiu-acvo-apavital">Studiu de caz: ApaVital prin ACVO · 242 cursanți</a></div>
   </div>
 </section>
 
-<section id="ce-spun-cursantii">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Ce spun cursanții</h2>
-      <p>Citiți recenziile publice pe Google. Dacă ați participat la curs, ne puteți trimite și un mesaj direct, fără cont Google.</p>
-    </div>
-    <aside id="recenzii-google" aria-label="Evaluarea MedTact pe Google Maps" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin:0 0 24px;padding:clamp(18px,3vw,26px);border:1px solid var(--home-line);border-left:4px solid var(--home-red);border-radius:12px;background:var(--home-paper);color:var(--home-ink);">
-      <div style="min-width:0;">
-        <p style="margin:0 0 4px;font-size:1.55rem;font-weight:800;line-height:1.3;">5,0/5 <span aria-hidden="true" style="color:#9a6510;letter-spacing:.08em;">★★★★★</span></p>
-        <p style="margin:0;font-weight:600;">12 recenzii pe Google Maps</p>
-        <p style="margin:4px 0 0;color:var(--home-muted);font-size:.875rem;">Verificat la 26 decembrie 2026</p>
-      </div>
-      <a href="https://www.google.com/maps/place/MEDTACT/@47.1342193,26.6040213,8z/data=!4m8!3m7!1s0x718f6cd623f0c7d:0x8fad1993ad14fc16!8m2!3d47.1342193!4d26.6040213!9m1!1b1!16s%2Fg%2F11_1wn76fy" class="btn btn-primary" style="max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word;">Citiți toate recenziile pe Google Maps</a>
-    </aside>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:16px;margin:0 auto 24px;">
-      <figure style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;margin:0;padding:clamp(18px,3vw,24px);border:1px solid var(--home-line);border-left:4px solid var(--home-red);border-radius:12px;background:var(--home-paper);color:var(--home-ink);">
-        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Un curs cu informații de bază și cu exerciții, bine structurat și de folos. Trainerul a explicat foarte clar, a răspuns la întrebări și a exemplificat fiecare situație.</blockquote>
-        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
-      </figure>
-      <figure style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;margin:0;padding:clamp(18px,3vw,24px);border:1px solid var(--home-line);border-left:4px solid var(--home-red);border-radius:12px;background:var(--home-paper);color:var(--home-ink);">
-        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Un curs valoros, cu lecții care pot face diferența între viață și moarte. Pentru ca orice viață contează! Recomand cu încredere!</blockquote>
-        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
-      </figure>
-      <figure style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;margin:0;padding:clamp(18px,3vw,24px);border:1px solid var(--home-line);border-left:4px solid var(--home-red);border-radius:12px;background:var(--home-paper);color:var(--home-ink);">
-        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Un curs foarte complex si cu informații utile. Chiar consider că am învățat multe.</blockquote>
-        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
-      </figure>
-      <figure style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;margin:0;padding:clamp(18px,3vw,24px);border:1px solid var(--home-line);border-left:4px solid var(--home-red);border-radius:12px;background:var(--home-paper);color:var(--home-ink);">
-        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Un curs foarte interesant.</blockquote>
-        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
-      </figure>
-      <figure style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;margin:0;padding:clamp(18px,3vw,24px);border:1px solid var(--home-line);border-left:4px solid var(--home-red);border-radius:12px;background:var(--home-paper);color:var(--home-ink);">
-        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Cei mai profesionisti din orice punct de vedere.</blockquote>
-        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
-      </figure>
-      <figure style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;margin:0;padding:clamp(18px,3vw,24px);border:1px solid var(--home-line);border-left:4px solid var(--home-red);border-radius:12px;background:var(--home-paper);color:var(--home-ink);">
-        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Extraordinar</blockquote>
-        <figcaption style="color:var(--home-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
-      </figure>
-    </div>
-    <div class="btn-row">
-      <a href="recenzii.html" class="btn btn-outline-dark">Spuneți-ne cum a fost cursul</a>
-    </div>
-  </div>
-</section>
+
 
 <section>
   <div class="wrap">
     <div class="stats" data-live-stats>
-      <div class="stat"><div class="num" data-stat="certificate" data-count="302">302</div><div class="label">de oameni au primit certificatul MEDTACT</div></div>
-      <div class="stat"><div class="num" data-stat="zile" data-count="13">13</div><div class="label">zile de curs, fiecare cu manechine pentru toți</div></div>
-      <div class="stat"><div class="num" data-stat="orase" data-count="4">4</div><div class="label">orașe cu cursuri deja organizate: <span data-stat="lista-orase">Iași, Pașcani, Roman, Târgu Frumos</span></div></div>
+      <div class="stat"><div class="num" data-stat="certificate">324</div><div class="label">de oameni au primit certificatul MEDTACT</div></div>
+      <div class="stat"><div class="num" data-stat="zile">14</div><div class="label">zile de curs, fiecare cu manechine pentru toți</div></div>
+      <div class="stat"><div class="num" data-stat="orase">4</div><div class="label">orașe cu cursuri deja organizate: <span data-stat="lista-orase">Iași, Pașcani, Roman, Târgu Frumos</span></div></div>
       <div class="stat"><div class="num">1:1</div><div class="label">fiecare cursant lucrează pe manechin, nu doar privește</div></div>
     </div>
     <p class="stats-src">Cifrele vin direct din registrul public de certificate și se actualizează singure după fiecare curs. <a href="https://tuguidaniasi-wq.github.io/medtact-verify/" target="_blank" rel="noopener">Verificați orice certificat</a>. Ați făcut cursul? <a href="recenzii.html">Spuneți-ne cum a fost cursul</a>.</p>
@@ -484,7 +678,7 @@ a.home-proof-item:hover strong { text-decoration: underline; }
   </div>
 </section>
 
-<section class="alt">
+<section class="alt" id="galerie">
   <div class="wrap">
     <div class="section-head">
       <h2>Din sălile de curs</h2>
@@ -610,6 +804,7 @@ a.home-proof-item:hover strong { text-decoration: underline; }
         <h2>Contact</h2>
         <ul>
           <li><a href="tel:0790383235">0790 383 235</a></li>
+          <li><a href="mailto:info@medtact.ro">info@medtact.ro</a></li>
           <li><a href="mailto:tuguidaniasi@gmail.com">tuguidaniasi@gmail.com</a></li>
           <li><a href="contact.html">Formular de contact</a></li>
         </ul>
@@ -630,7 +825,8 @@ a.home-proof-item:hover strong { text-decoration: underline; }
 </nav>
 <dialog class="lightbox" aria-label="Fotografie mărită"><button class="lightbox-close" aria-label="Închide">×</button><img alt=""><p></p></dialog>
 <script src="assets/main.js?v=20"></script>
-<script src="assets/conversie.js?v=12"></script>
+<script src="assets/conversie.js?v=21"></script>
+
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
