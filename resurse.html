@@ -29,6 +29,7 @@
 @media(max-width:680px){.resource-grid{grid-template-columns:1fr}.resource-card{padding:22px}}
 </style>
 <link rel="stylesheet" href="assets/medtact-navigation.css?v=1">
+<style>.res-metro{padding:clamp(32px,5vw,64px) 0}.res-metro .metronome{max-width:640px;margin-inline:auto}@media(max-width:760px){.fm-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}}</style>
 </head>
 <body>
 <a class="skip-link" href="#continut">Sari la conținut</a>
@@ -76,6 +77,77 @@
       </article>
     </div>
   </section>
+<section class="res-metro">
+  <div class="wrap">
+    <div class="metronome" id="metronom" tabindex="-1" role="region" aria-labelledby="metronom-titlu">
+      <h2 id="metronom-titlu">Ritmul care salvează o viață</h2>
+      <p>Porniți metronomul și bateți ritmul cu palma pe masă. Exact așa exersăm compresiile toracice la curs.</p>
+      <div class="pulse-stage" aria-hidden="true">
+        <span class="pulse-ring"></span>
+        <div class="pulse"><div><b>110</b><small>pe minut</small></div></div>
+      </div>
+      <div class="metro-facts">
+        <div><strong>100–120</strong><span>compresii pe minut</span></div>
+        <div><strong>5–6 cm</strong><span>adâncime la adult</span></div>
+        <div><strong>30:2</strong><span>compresii și ventilații</span></div>
+      </div>
+      <button type="button" class="btn btn-primary" id="metronom-btn" aria-pressed="false">Porniți metronomul</button>
+      <p class="metro-source">Valori pentru adult, conform ghidurilor ERC 2025 de suport vital de bază.</p>
+    </div>
+  </div>
+</section>
+<section class="first-minutes" id="primele-minute">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Primele minute, pas cu pas</h2>
+      <p>Ce faceți când un adult se prăbușește și nu răspunde. Apăsați pe fiecare pas: exact această ordine o exersăm la curs, pe manechin.</p>
+    </div>
+    <div class="fm" data-steps>
+      <div class="fm-tabs" role="tablist" aria-label="Primul ajutor: pașii de urmat">
+        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="true" aria-controls="pas-1" id="tab-1"><span>1</span>Siguranță</button></div>
+        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-2" id="tab-2" tabindex="-1"><span>2</span>Răspunde?</button></div>
+        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-3" id="tab-3" tabindex="-1"><span>3</span>Sunați la 112</button></div>
+        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-4" id="tab-4" tabindex="-1"><span>4</span>Compresii</button></div>
+        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-5" id="tab-5" tabindex="-1"><span>5</span>Defibrilator</button></div>
+      </div>
+      <div class="fm-progress" aria-hidden="true"><i></i></div>
+      <div class="fm-panel box-yellow" role="tabpanel" tabindex="0" id="pas-1" aria-labelledby="tab-1">
+        <h3>Asigurați-vă că zona e sigură</h3>
+        <p>Trafic, curent electric, foc, gaz. Nu deveniți a doua victimă. Abia apoi vă apropiați.</p>
+      </div>
+      <div class="fm-panel box-navy" role="tabpanel" tabindex="0" id="pas-2" aria-labelledby="tab-2" hidden>
+        <h3>Verificați dacă răspunde</h3>
+        <p>Scuturați ușor de umeri și întrebați tare: Mă auziți? Dacă nu răspunde, strigați după ajutor.</p>
+      </div>
+      <div class="fm-panel box-red" role="tabpanel" tabindex="0" id="pas-3" aria-labelledby="tab-3" hidden>
+        <h3>Sunați la 112, apoi verificați respirația</h3>
+        <p>Puneți telefonul pe difuzor. Cât timp așteptați răspunsul, verificați dacă respiră normal. Gâfâitul rar sau zgomotos nu este respirație normală. Dispecerul vă poate ghida.</p>
+      </div>
+      <div class="fm-panel box-red" role="tabpanel" tabindex="0" id="pas-4" aria-labelledby="tab-4" hidden>
+        <h3>Dacă nu respiră normal, începeți compresiile</h3>
+        <p>Dacă nu respiră sau respiră anormal, apăsați în centrul pieptului, 100–120 pe minut, 5–6 cm adâncime, cu întreruperi cât mai scurte. Folosiți metronomul de mai sus ca să prindeți ritmul.</p>
+      </div>
+      <div class="fm-panel box-green" role="tabpanel" tabindex="0" id="pas-5" aria-labelledby="tab-5" hidden>
+        <h3>Cereți un defibrilator și folosiți-l</h3>
+        <p>Oricine poate folosi un defibrilator automat. Porniți aparatul și urmați instrucțiunile vocale. Continuați compresiile până preia echipajul.</p>
+      </div>
+      <p class="fm-source">Pentru adult, după ghidurile ERC 2025 de suport vital de bază. Nu înlocuiește cursul practic.</p>
+    </div>
+  </div>
+</section>
+<section class="aed-home" aria-labelledby="aed-home-title">
+  <div class="wrap aed-home-grid">
+    <div>
+      <h2 id="aed-home-title">Harta defibrilatoarelor</h2>
+      <p>Căutați un defibrilator (DEA) după adresă sau județ, ori folosiți locația telefonului pentru a vedea aparatele cartografiate din apropiere. Verificați tipul de acces și programul, dacă este afișat, apoi deschideți indicațiile de orientare.</p>
+      <p>În hartă găsiți și secțiunea „Cursuri de prim ajutor”, cu acces direct la MedTact.ro.</p>
+      <a class="btn btn-primary" href="defibrilatoare/">Deschideți harta defibrilatoarelor</a>
+    </div>
+    <a class="aed-home-qr" href="defibrilatoare/" aria-label="Deschideți harta defibrilatoarelor din România">
+      <img src="defibrilatoare/Scaneaza-ma-pentru-defibrilator.png" alt="Cod QR MedTact pentru harta defibrilatoarelor din România" width="1200" height="1200" loading="lazy" decoding="async">
+    </a>
+  </div>
+</section>
 </main>
 <footer class="mt-footer">
   <div class="mt-footer-wrap">
@@ -107,7 +179,6 @@
         <ul>
           <li><a href="tel:0790383235">0790 383 235</a></li>
           <li><a href="mailto:info@medtact.ro">info@medtact.ro</a></li>
-          <li><a href="mailto:tuguidaniasi@gmail.com">tuguidaniasi@gmail.com</a></li>
           <li><a href="contact.html">Formular de contact</a></li>
         </ul>
       </div>

@@ -391,6 +391,8 @@ a.home-proof-item:hover strong { text-decoration: underline; }
 @media(max-width:350px){.mt-contact-links a{font-size:.69rem}.mt-utility-nav a{font-size:.73rem;padding-inline:7px}}
 </style>
 <link rel="stylesheet" href="assets/medtact-navigation.css?v=1">
+<style>.gallery.gallery-6 figure{grid-column:span 4;grid-row:span 2}@media(max-width:760px){.gallery.gallery-6 figure{grid-column:span 1;grid-row:span 1}}</style>
+<script>if(/^#(metronom|primele-minute)$/.test(location.hash))location.replace("resurse.html"+location.hash)</script>
 </head>
 <body class="home-page">
 <a class="skip-link" href="#continut">Sari la conținut</a>
@@ -430,7 +432,7 @@ a.home-proof-item:hover strong { text-decoration: underline; }
       <div class="mt-hero-facts"><span>BLS-AED · 6 ore</span><span>Certificate verificabile online</span></div><div class="concept-price"><strong>De la 100 lei/cursant</strong><small>BLS-AED · grupe de minimum 21 de participanți</small></div>
       <div class="home-actions">
         <a href="firme.html#calculator" class="home-cta home-cta-primary" data-ev="hero-calculator-acasa">Calculați oferta pentru firmă <span aria-hidden="true">→</span></a>
-        <a href="cursuri.html#cursuri-individuale" class="mt-individual" data-ev="hero-individual-form">Cursuri pentru persoane fizice</a>
+        <a href="cursuri.html#cursuri-individuale" class="mt-individual" data-ev="hero-individual-form">Persoane fizice: 199 lei</a>
       </div>
     </div>
     <figure class="home-photo concept-photo">
@@ -553,35 +555,9 @@ a.home-proof-item:hover strong { text-decoration: underline; }
   </div>
 </section>
 
-<section class="home-practice" aria-labelledby="home-practice-title">
-  <div class="wrap home-wrap">
-    <div class="home-practice-card">
-      <div class="home-practice-title">
-        <svg class="home-ekg" viewBox="0 0 88 34" aria-hidden="true"><path d="M1 20h22l5-6 7 6h7l6-17 7 29 6-12h26"/></svg>
-        <div><h2 id="home-practice-title">Exersați ritmul compresiilor</h2><p>Metronomul MedTact, în secțiunea de practică.</p></div>
-      </div>
-      <a class="home-cta" href="#metronom">Deschideți metronomul <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="aed-home" aria-labelledby="aed-home-title">
-  <div class="wrap aed-home-grid">
-    <div>
-      <h2 id="aed-home-title">Harta defibrilatoarelor</h2>
-      <p>Căutați un defibrilator (DEA) după adresă sau județ, ori folosiți locația telefonului pentru a vedea aparatele cartografiate din apropiere. Verificați tipul de acces și programul, dacă este afișat, apoi deschideți indicațiile de orientare.</p>
-      <p>În hartă găsiți și secțiunea „Cursuri de prim ajutor”, cu acces direct la MedTact.ro.</p>
-      <a class="btn btn-primary" href="defibrilatoare/">Deschideți harta defibrilatoarelor</a>
-    </div>
-    <a class="aed-home-qr" href="defibrilatoare/" aria-label="Deschideți harta defibrilatoarelor din România">
-      <img src="defibrilatoare/Scaneaza-ma-pentru-defibrilator.png" alt="Cod QR MedTact pentru harta defibrilatoarelor din România" width="1200" height="1200" loading="lazy" decoding="async">
-    </a>
-  </div>
-</section>
-
 <div class="ticker" aria-label="Ce acoperă cursurile">
-  <ul class="ticker-track"><li>Ghidurile ERC 2025</li><li>Resuscitare la adult, copil și sugar</li><li>Defibrilator automat (AED)</li><li>Manevra Heimlich</li><li>Poziția laterală de siguranță</li><li>Art. 10, Legea 319/2006</li><li>Certificat cu serie unică, verificabil online</li><li>Curs la sediul firmei</li></ul>
-  <ul class="ticker-track" aria-hidden="true"><li>Ghidurile ERC 2025</li><li>Resuscitare la adult, copil și sugar</li><li>Defibrilator automat (AED)</li><li>Manevra Heimlich</li><li>Poziția laterală de siguranță</li><li>Art. 10, Legea 319/2006</li><li>Certificat cu serie unică, verificabil online</li><li>Curs la sediul firmei</li></ul>
+  <ul class="ticker-track"><li>Ghidurile ERC 2025</li><li>Resuscitare la adult, copil și sugar</li><li>Defibrilator automat (AED)</li><li>Dezobstrucția căilor aeriene</li><li>Poziția laterală de siguranță</li><li>Art. 10, Legea 319/2006</li><li>Certificat cu serie unică, verificabil online</li><li>Curs la sediul firmei</li></ul>
+  <ul class="ticker-track" aria-hidden="true"><li>Ghidurile ERC 2025</li><li>Resuscitare la adult, copil și sugar</li><li>Defibrilator automat (AED)</li><li>Dezobstrucția căilor aeriene</li><li>Poziția laterală de siguranță</li><li>Art. 10, Legea 319/2006</li><li>Certificat cu serie unică, verificabil online</li><li>Curs la sediul firmei</li></ul>
 </div>
 
 
@@ -589,164 +565,24 @@ a.home-proof-item:hover strong { text-decoration: underline; }
 
 
 
-<section class="home-metro">
-  <div class="wrap home-wrap">
-    <div class="metronome" id="metronom" tabindex="-1" role="region" aria-labelledby="metronom-titlu">
-      <h2 id="metronom-titlu">Ritmul care salvează o viață</h2>
-      <p>Porniți metronomul și bateți ritmul cu palma pe masă. Exact așa exersăm compresiile toracice la curs.</p>
-      <div class="pulse-stage" aria-hidden="true">
-        <span class="pulse-ring"></span>
-        <div class="pulse"><div><b>110</b><small>pe minut</small></div></div>
-      </div>
-      <div class="metro-facts">
-        <div><strong>100–120</strong><span>compresii pe minut</span></div>
-        <div><strong>5–6 cm</strong><span>adâncime la adult</span></div>
-        <div><strong>30:2</strong><span>compresii și ventilații</span></div>
-      </div>
-      <button type="button" class="btn btn-primary" id="metronom-btn" aria-pressed="false">Porniți metronomul</button>
-      <p class="metro-source">Valori pentru adult, conform ghidurilor ERC 2025 de suport vital de bază.</p>
-    </div>
-  </div>
-</section>
-
-<section class="first-minutes" id="primele-minute">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Primele minute, pas cu pas</h2>
-      <p>Ce faceți când un adult se prăbușește și nu răspunde. Apăsați pe fiecare pas: exact această ordine o exersăm la curs, pe manechin.</p>
-    </div>
-    <div class="fm" data-steps>
-      <div class="fm-tabs" role="tablist" aria-label="Primul ajutor: pașii de urmat">
-        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="true" aria-controls="pas-1" id="tab-1"><span>1</span>Siguranță</button></div>
-        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-2" id="tab-2" tabindex="-1"><span>2</span>Răspunde?</button></div>
-        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-3" id="tab-3" tabindex="-1"><span>3</span>Sunați la 112</button></div>
-        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-4" id="tab-4" tabindex="-1"><span>4</span>Compresii</button></div>
-        <div class="fm-tab-item" role="presentation"><button role="tab" aria-selected="false" aria-controls="pas-5" id="tab-5" tabindex="-1"><span>5</span>Defibrilator</button></div>
-      </div>
-      <div class="fm-progress" aria-hidden="true"><i></i></div>
-      <div class="fm-panel box-yellow" role="tabpanel" tabindex="0" id="pas-1" aria-labelledby="tab-1">
-        <h3>Asigurați-vă că zona e sigură</h3>
-        <p>Trafic, curent electric, foc, gaz. Nu deveniți a doua victimă. Abia apoi vă apropiați.</p>
-      </div>
-      <div class="fm-panel box-navy" role="tabpanel" tabindex="0" id="pas-2" aria-labelledby="tab-2" hidden>
-        <h3>Verificați dacă răspunde</h3>
-        <p>Scuturați ușor de umeri și întrebați tare: Mă auziți? Dacă nu răspunde, strigați după ajutor.</p>
-      </div>
-      <div class="fm-panel box-red" role="tabpanel" tabindex="0" id="pas-3" aria-labelledby="tab-3" hidden>
-        <h3>Sunați la 112, cu telefonul pe difuzor</h3>
-        <p>Sunați cât mai repede. Cât timp așteptați răspunsul, verificați respirația. Dispecerul vă poate ghida dacă nu sunteți sigur.</p>
-      </div>
-      <div class="fm-panel box-red" role="tabpanel" tabindex="0" id="pas-4" aria-labelledby="tab-4" hidden>
-        <h3>Începeți compresiile toracice</h3>
-        <p>În centrul pieptului, 100–120 pe minut, 5–6 cm adâncime, cu întreruperi cât mai scurte. Folosiți metronomul de mai sus ca să prindeți ritmul.</p>
-      </div>
-      <div class="fm-panel box-green" role="tabpanel" tabindex="0" id="pas-5" aria-labelledby="tab-5" hidden>
-        <h3>Cereți un defibrilator și folosiți-l</h3>
-        <p>Oricine poate folosi un defibrilator automat. Porniți aparatul și urmați instrucțiunile vocale. Continuați compresiile până preia echipajul.</p>
-      </div>
-      <p class="fm-source">Pentru adult, după ghidurile ERC 2025 de suport vital de bază. Nu înlocuiește cursul practic.</p>
-    </div>
-  </div>
-</section>
-
-
-
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Cum se desfășoară cursurile MedTact</h2>
-    </div>
-    <div class="bento">
-      <div class="box box-photo span-4" style="background-image:url('assets/curs-prezentare.jpg');background-position:65% center;">
-        <div class="box-caption"><h3>Trainer de echipamente medicale</h3><p>Dan Țugui este și trainer pentru cel mai mare producător european de ambulanțe și autospeciale de intervenție. Ce se predă la curs vine din experiență cu echipamentul real, nu din manual.</p></div>
-      </div>
-      <div class="box box-red span-2">
-        <h3>Exerciții inspirate din situații reale</h3>
-        <p>Manechine, defibrilator de antrenament, scenarii cronometrate. Cursantul repetă gestul cu mâinile lui, nu doar îl vede pe un ecran.</p>
-      </div>
-      <div class="box box-navy span-3">
-        <img src="assets/seal-medtact.png" alt="Ștampilă MEDTACT — Țugui Dan PFA" width="72" height="72" style="margin-bottom:16px;background:#fff;border-radius:50%;">
-        <h3>Certificat de participare</h3>
-        <p>Fiecare participant primește un certificat de participare MedTact cu serie unică, verificabil online.</p>
-      </div>
-      <div class="box box-green span-3">
-        <h3>Ghidurile ERC 2025</h3>
-        <p>Predăm după ediția 2025 a ghidurilor Consiliului European de Resuscitare: ritm, adâncime, raport compresii-ventilații și folosirea defibrilatorului.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="alt" id="galerie">
   <div class="wrap">
     <div class="section-head">
       <h2>Din sălile de curs</h2>
       <p>Firme, echipaje de intervenție, cursanți fără pregătire medicală. Fotografii de la cursurile ținute de Dan Țugui.</p>
     </div>
-    <div class="gallery">
+    <div class="gallery gallery-6">
       <figure class="g-a"><img src="assets/thumb/curs-firma-rcp.jpg" data-full="assets/curs-firma-rcp.jpg" alt="Cursanți care exersează compresii toracice pe manechine adult și sugar" loading="lazy"><figcaption>Compresii toracice pe manechine, curs pentru angajați</figcaption></figure>
       <figure class="g-b"><img src="assets/thumb/grup-absolventi-firma.jpg" data-full="assets/grup-absolventi-firma.jpg" alt="Grup de absolvenți la finalul cursului de prim ajutor" loading="lazy" style="object-position:center 60%;"><figcaption>Absolvenții, la finalul cursului</figcaption></figure>
       <figure class="g-c"><img src="assets/thumb/curs-simulator-nastere.jpg" data-full="assets/curs-simulator-nastere.jpg" alt="Echipaj de intervenție care exersează pe un simulator de naștere" loading="lazy"><figcaption>Naștere în afara spitalului, pe simulator</figcaption></figure>
       <figure class="g-d"><img src="assets/thumb/curs-predare-diploma.jpg" data-full="assets/curs-predare-diploma.jpg" alt="Dan Țugui îi înmânează unei cursante certificatul de participare" loading="lazy" style="object-position:center 42%;"><figcaption>Predarea certificatelor de participare</figcaption></figure>
       <figure class="g-e"><img src="assets/thumb/curs-balon-ventilatie.jpg" data-full="assets/curs-balon-ventilatie.jpg" alt="Dan Țugui explică folosirea balonului de ventilație" loading="lazy" style="object-position:55% center;"><figcaption>Balonul de ventilație, pe echipament real</figcaption></figure>
-      <figure class="g-f"><img src="assets/thumb/curs-vesta-dezobstructie.jpg" data-full="assets/curs-vesta-dezobstructie.jpg" alt="Cursant care exersează manevra Heimlich pe un coleg care poartă vesta de antrenament pentru dezobstrucție" loading="lazy" style="object-position:center 45%;"><figcaption>Dezobstrucția, pe vesta de antrenament</figcaption></figure>
-      <figure class="g-g"><img src="assets/thumb/curs-compresii-sediu.jpg" data-full="assets/curs-compresii-sediu.jpg" alt="Angajați care exersează compresii toracice pe manechine, la sediul firmei" loading="lazy" style="object-position:center 60%;"><figcaption>Compresii toracice, la sediul firmei</figcaption></figure>
-      <figure class="g-h"><img src="assets/thumb/absolventi-certificate-1.jpg" data-full="assets/absolventi-certificate-1.jpg" alt="Grup de angajați cu certificatele, la finalul cursului de prim ajutor" loading="lazy" style="object-position:center 45%;"><figcaption>Absolvenții, cu certificatele</figcaption></figure>
-      <figure class="g-i"><img src="assets/thumb/absolventi-certificate-2.jpg" data-full="assets/absolventi-certificate-2.jpg" alt="Dan Țugui împreună cu cursanții, la finalul cursului" loading="lazy" style="object-position:center 40%;"><figcaption>Fotografie de grup după curs</figcaption></figure>
-      <figure class="g-j"><img src="assets/thumb/absolventi-certificate-3.jpg" data-full="assets/absolventi-certificate-3.jpg" alt="Dan Țugui împreună cu cursanții, lângă manechin și defibrilatorul de antrenament" loading="lazy" style="object-position:center 40%;"><figcaption>Final de curs, cu certificatele</figcaption></figure>
+      <figure class="g-f"><img src="assets/thumb/curs-vesta-dezobstructie.jpg" data-full="assets/curs-vesta-dezobstructie.jpg" alt="Cursant care exersează dezobstrucția căilor aeriene pe un coleg care poartă vesta de antrenament pentru dezobstrucție" loading="lazy" style="object-position:center 45%;"><figcaption>Dezobstrucția, pe vesta de antrenament</figcaption></figure>
     </div>
   </div>
 </section>
 
 
-
-<section class="alt" id="pe-scurt">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Primul ajutor, pe scurt</h2>
-      <p>Ce învață angajații la cursul MEDTACT și ce cere Legea 319/2006, art. 10, de la angajator.</p>
-    </div>
-    <div class="grid grid-2" style="gap:32px;">
-      <a href="assets/anunt-curs-prim-ajutor.jpg" target="_blank" rel="noopener"><img src="assets/anunt-curs-prim-ajutor.jpg" alt="Curs de prim ajutor MEDTACT după ghidurile ERC 2025: resuscitare, defibrilator, dezobstrucție, poziția laterală de siguranță, certificat valabil 12 luni" width="1080" height="1350" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;"></a>
-      <a href="assets/anunt-obligatii-angajator.jpg" target="_blank" rel="noopener"><img src="assets/anunt-obligatii-angajator.jpg" alt="Obligațiile angajatorului privind primul ajutor după Legea 319/2006, art. 10: măsuri de prim ajutor, legătura cu serviciile de urgență, lucrători desemnați, instruire și echipament" width="1080" height="1350" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;"></a>
-    </div>
-    <div class="btn-row">
-      <a href="firme.html" class="btn btn-primary" data-ev="index-pescurt-oferta">Vedeți cursurile pentru firme</a>
-      <a href="cursuri.html" class="btn btn-outline-dark">Vedeți cursurile</a>
-    </div>
-  </div>
-</section>
-
-<section class="dark" id="documente-dupa-curs">
-  <div class="wrap">
-    <div class="grid grid-2" style="align-items:center;gap:48px;">
-      <div class="section-head" style="margin-bottom:0;">
-        <h2>Documentele pe care le primiți după curs</h2>
-        <p>Fiecare participant primește un certificat de participare cu serie unică, verificabil online. Firma primește certificatele în format electronic și o copie a fișei de prezență.</p>
-        <a href="firme.html" class="btn btn-primary">Vedeți cursurile pentru firme</a>
-      </div>
-      <figure style="margin:0;max-width:380px;justify-self:center;width:100%;">
-        <a href="assets/certificat-model-medtact.webp" target="_blank" rel="noopener" aria-label="Deschideți modelul de certificat la dimensiune mare (filă nouă)">
-          <img src="assets/certificat-model-medtact.webp" alt="Model demonstrativ de certificat de participare MedTact, fără date reale și fără cod QR activ" width="1429" height="2021" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 20px 46px -18px rgba(0,0,0,.6);">
-        </a>
-        <figcaption style="margin-top:12px;text-align:center;">Model demonstrativ. <a href="assets/certificat-model-medtact.webp" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Vedeți modelul mărit</a>.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="verify-box">
-      <div>
-        <h3>Verificați un certificat MEDTACT</h3>
-        <p>Fiecare certificat are o serie unică. Introduceți seria și vedeți imediat dacă documentul este valabil.</p>
-      </div>
-      <a href="https://tuguidaniasi-wq.github.io/medtact-verify/" class="btn btn-outline-dark" target="_blank" rel="noopener">Verificați certificatul</a>
-    </div>
-  </div>
-</section>
 
 <!-- Felicitare de Crăciun 2026 -->
 <section id="craciun-2026" aria-labelledby="craciun-2026-title" style="padding:clamp(24px,4vw,48px) 0;background:#f8f6f3;">
@@ -805,7 +641,6 @@ a.home-proof-item:hover strong { text-decoration: underline; }
         <ul>
           <li><a href="tel:0790383235">0790 383 235</a></li>
           <li><a href="mailto:info@medtact.ro">info@medtact.ro</a></li>
-          <li><a href="mailto:tuguidaniasi@gmail.com">tuguidaniasi@gmail.com</a></li>
           <li><a href="contact.html">Formular de contact</a></li>
         </ul>
       </div>
