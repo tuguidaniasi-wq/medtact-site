@@ -42,7 +42,9 @@
 .firm-intro h1 span { display:block; color:var(--firm-accent); }
 .firm-lead { max-width:48ch; margin:0 0 17px; color:var(--firm-muted); line-height:1.55; }
 .firm-price { margin:0 0 18px; padding:2px 0 2px 12px; border-left:3px solid var(--firm-accent); color:var(--firm-ink); line-height:1.4; }
-.firm-price strong { display:block; font-size:1.23rem; }
+.firm-price ul { list-style:none; margin:4px 0 0; padding:0; display:grid; gap:4px; max-width:23rem; }
+.firm-price li { display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin:0; font-size:1.05rem; }
+.firm-price li strong { font-size:1.15rem; white-space:nowrap; }
 .firm-price small { display:block; color:var(--firm-muted); font-size:.86rem; }
 .firm-actions { display:flex; flex-wrap:wrap; gap:9px; }
 .firm-actions .btn { display:inline-flex; align-items:center; justify-content:space-between; gap:15px; min-height:46px; border-radius:8px; padding:10px 15px; font-size:.92rem; }
@@ -166,7 +168,7 @@
       <p class="firm-kicker">Instruire la sediul firmei</p>
       <h1 id="firm-title">Cursuri de prim ajutor <span>pentru firme în Iași</span></h1>
       <p class="firm-lead">Venim la sediul dumneavoastră cu manechine și un defibrilator de antrenament. Organizăm cursuri în județele Iași, Botoșani, Neamț, Vaslui, Bacău și Suceava.</p>
-      <p class="firm-price"><strong>199 lei/cursant până la 10 persoane</strong><small>Cursul BLS-AED de 6 ore. 150 lei pentru 11–20, 100 lei de la 21.</small></p>
+      <div class="firm-price"><small>Cursul BLS-AED de 6 ore</small><ul><li><span>1–10 persoane</span><strong>199 lei/cursant</strong></li><li><span>11–20 persoane</span><strong>150 lei/cursant</strong></li><li><span>De la 21 de persoane</span><strong>100 lei/cursant</strong></li></ul></div>
       <div class="firm-actions">
         <a href="#calculator" class="btn btn-primary" data-ev="hero-calculator">Calculați oferta <span aria-hidden="true">→</span></a>
         <a href="https://wa.me/40790383235?text=Bun%C4%83%20ziua!%20Doresc%20o%20ofert%C4%83%20pentru%20un%20curs%20de%20prim%20ajutor%20la%20sediul%20firmei.%20Localitatea%3A%20%E2%80%A6%20Num%C4%83rul%20de%20participan%C8%9Bi%3A%20%E2%80%A6" class="btn btn-outline-dark" target="_blank" rel="noopener" data-ev="hero-whatsapp-firme">Discutați pe WhatsApp</a>
