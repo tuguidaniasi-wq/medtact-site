@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e2a47">
 <title>MedTact — Localizator DEA România</title>
-<meta name="description" content="Găsește defibrilatoarele din România, verifică accesul și deschide indicațiile de orientare.">
+<meta name="description" content="Găsiți defibrilatoarele din România, verificați accesul și deschideți indicațiile de orientare.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Scanează-mă pentru defibrilator! · MedTact România">
 <meta property="og:description" content="Harta defibrilatoarelor din România, cu informații de acces și indicații de orientare.">
@@ -30,13 +30,13 @@
 </header>
 <section class="hero">
   <div class="shell hero-body">
-    <div><h1>Localizator DEA România</h1><p class="subtitle">Caută un defibrilator și află cum poți ajunge la el.</p></div>
+    <div><h1>Localizator DEA România</h1><p class="subtitle">Căutați un defibrilator și aflați cum puteți ajunge la el.</p></div>
     <button class="report-open" id="report-open" type="button">＋ Propune un defibrilator</button>
   </div>
 </section>
 <main class="shell" id="harta">
   <section class="toolbar" aria-label="Căutare">
-    <label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Caută o locație sau o adresă..." aria-label="Caută în lista defibrilatoarelor"></label>
+    <label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Căutați o locație sau o adresă..." aria-label="Caută în lista defibrilatoarelor"></label>
     <button class="locate" id="locate"><span data-icon="locate"></span> Locația mea</button>
     <a class="print-link" href="MedTact-DEA-Iasi.pdf" target="_blank" rel="noopener">Listă PDF Iași</a>
   </section>
@@ -54,7 +54,7 @@
       <div id="list" class="list"></div>
     </aside>
     <section class="map" aria-label="Harta defibrilatoarelor">
-      <div id="viewport" class="viewport" tabindex="0" aria-label="Hartă interactivă. Folosește săgețile pentru deplasare și tastele plus sau minus pentru zoom.">
+      <div id="viewport" class="viewport" tabindex="0" aria-label="Hartă interactivă. Folosiți săgețile pentru deplasare și tastele plus sau minus pentru zoom.">
         <div id="tiles" class="tiles"></div><div id="markers" class="markers"></div>
       </div>
       <div class="map-label"><span data-icon="pin"></span><span id="area">România</span></div>
@@ -64,7 +64,7 @@
       <div class="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
     </section>
   </section>
-  <div class="statusline"><span data-icon="info"></span><p id="status">Acoperire parțială în România. Date din OpenAEDMap / OpenStreetMap și sursele din fișe. Verifică disponibilitatea la locație. <a href="https://www.geoboundaries.org/api/current/gbOpen/ROU/ADM1/" target="_blank" rel="noopener">Limite județe: World Bank / geoBoundaries (CC BY 4.0)</a>.</p></div>
+  <div class="statusline"><span data-icon="info"></span><p id="status">Acoperire parțială în România. Date din OpenAEDMap / OpenStreetMap și sursele din fișe. Verificați disponibilitatea la locație. <a href="https://www.geoboundaries.org/api/current/gbOpen/ROU/ADM1/" target="_blank" rel="noopener">Limite județe: World Bank / geoBoundaries (CC BY 4.0)</a>.</p></div>
   <section id="resurse" class="resources" aria-labelledby="resources-title"><h2 id="resources-title">Cursuri de prim ajutor</h2><div>
     <a class="courses-link" href="https://medtact.ro/" target="_blank" rel="noopener">Cursuri MedTact ↗</a>
   </div></section>
@@ -79,12 +79,12 @@
   <form id="report-form">
     <button type="button" class="dialog-close" id="report-close" aria-label="Închide formularul" data-icon="close"></button>
     <h2 id="report-title">Propune un defibrilator</h2>
-    <p>Descarcă fișa completată pentru a o trimite spre verificare.</p>
+    <p>Descărcați fișa completată pentru a o trimite spre verificare.</p>
     <label>Numele locației<input required name="Nume" maxlength="120"></label>
     <label>Adresa<input required name="Adresă" maxlength="200"></label>
     <label>Unde se află și cum se intră?<textarea required name="Indicații de acces" maxlength="500" rows="3"></textarea></label>
     <label>Program de acces<select name="Program"><option>Necunoscut</option><option>Acces 24/7</option><option>În anumite intervale</option></select></label>
-    <button class="locate report-submit" type="submit">Descarcă fișa</button>
+    <button class="locate report-submit" type="submit">Descărcați fișa</button>
     <p id="report-status" role="status"></p>
   </form>
 </dialog>

@@ -166,7 +166,7 @@
         btn.textContent = "Trimis";
       }).catch(function (err) {
         st.className = "form-status err";
-        st.innerHTML = 'Cererea nu a plecat. Trimiteți-o <a href="' + waDin(Object.keys(c).map(function (k) { return k + ": " + c[k]; }).join("\n")) + '">pe WhatsApp</a>, <a href="' + mailtoDin(subiect, c) + '">pe email</a> sau sunați la <a href="tel:' + CFG.tel + '">0790 383 235</a>.' +
+        st.innerHTML = 'Cererea nu a plecat. Trimiteți-o <a href="' + waDin(Object.keys(c).map(function (k) { return k + ": " + c[k]; }).join("\n")) + '">pe WhatsApp</a>, <a href="' + mailtoDin(subiect, c) + '">pe e-mail</a> sau sunați la <a href="tel:' + CFG.tel + '">0790 383 235</a>.' +
           '<small style="display:block;margin-top:8px;opacity:.75">Detaliu tehnic: ' + esc(err && err.message ? err.message : String(err)) + '</small>';
         btn.disabled = false; btn.textContent = txt;
       });
@@ -251,7 +251,7 @@
       e.preventDefault();
       var s = stare(), st = $(".form-status", form), btn = $("button[type=submit]", form);
       var firma = $("#qf-firma").value.trim(), email = $("#qf-email").value.trim(), tel = $("#qf-tel").value.trim();
-      if (!email && !tel) { st.className = "form-status err"; st.textContent = "Lăsați un email sau un telefon."; return; }
+      if (!email && !tel) { st.className = "form-status err"; st.textContent = "Lăsați un e-mail sau un telefon."; return; }
       var raport = "Rezultat: " + s.da + " din " + qs.length + " puncte în regulă.\n\n" + (s.lipsuri.length ? "De rezolvat:\n" + s.lipsuri.map(function (q) {
         return "- " + $(".quiz-t", q).textContent + "\n  " + q.getAttribute("data-fix");
       }).join("\n") : "Toate punctele verificate sunt în regulă.") + "\n\nPrețul instructajului la sediu îl calculați pe medtact.ro/firme.html. Dan Țugui, MEDTACT, 0790 383 235";
@@ -260,7 +260,7 @@
       btn.disabled = true;
       trimite("Test control ITM — " + (firma || email || tel), c).then(function () {
         st.className = "form-status ok";
-        st.textContent = email ? "Am trimis raportul pe email. Vă sun și eu, dacă vreți o ofertă." : "Am primit datele. Vă sun în cel mai scurt timp.";
+        st.textContent = email ? "Am trimis raportul pe e-mail. Vă sun și eu, dacă vreți o ofertă." : "Am primit datele. Vă sun în cel mai scurt timp.";
       }).catch(function () {
         btn.disabled = false;
         st.className = "form-status err";
