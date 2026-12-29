@@ -20,23 +20,23 @@
 <meta name="twitter:description" content="Cursuri practice de prim ajutor la sediul firmei, în Iași și în județele învecinate. Calculați oferta online și descărcați-o în format PDF.">
 <meta name="twitter:image" content="https://medtact.ro/assets/og-image.png?v=2">
 <link rel="icon" href="assets/favicon.ico">
-<link rel="stylesheet" href="assets/style.css?v=20">
-<link rel="stylesheet" href="assets/subsol-medtact.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=22">
+<link rel="stylesheet" href="assets/subsol-medtact.css?v=3">
 <style>
 /* Pagina Pentru firme: aspect local, fără modificarea calculatorului. */
-.firm-page { --firm-ink:#19181b; --firm-accent:#c4122f; --firm-muted:#4b454d; --firm-paper:#f8f6f3; --firm-line:#e6dfda; }
+.firm-page { --firm-ink:#19181b; --firm-accent:#b31031; --firm-muted:#4b454d; --firm-paper:#f8f6f3; --firm-line:#e6dfda; }
 .firm-page .site-header { border-bottom:1px solid var(--firm-line); }
 .firm-page .site-header::after, .firm-page .calc-section::before, .firm-page .calc-receipt::after { display:none; }
 .firm-page .site-header .wrap, .firm-page main > section > .wrap, .firm-facts .wrap { max-width:1220px; padding-inline:clamp(18px,3vw,40px); }
 .firm-page .site-header .brand img { height:54px; }
 .firm-page .site-header.scrolled .brand img { height:42px; }
 .firm-page .main-nav a { color:var(--firm-ink); padding:9px 11px; border-radius:8px; font-size:.9rem; }
-.firm-page .main-nav a.active { background:#faedef; color:#a80d29; }
+.firm-page .main-nav a.active { background:#faedef; color:#b31031; }
 .firm-page .main-nav li:last-child a { border:1px solid #d6ced0; }
 .firm-page main > section:not(.cta-banner) { padding-block:clamp(38px,5vw,68px); }
 .firm-page .firm-intro { background:var(--firm-paper); color:var(--firm-ink); }
 .firm-grid { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,54px); }
-.firm-kicker { display:flex; align-items:center; gap:10px; margin:0; color:#a60c28; font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.firm-kicker { display:flex; align-items:center; gap:10px; margin:0; color:#b31031; font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
 .firm-kicker::before { content:""; width:25px; border-top:2px solid currentColor; }
 .firm-intro h1 { margin:13px 0 17px; font-size:clamp(2.5rem,4.6vw,4.3rem); font-stretch:100%; letter-spacing:-.05em; line-height:1.04; }
 .firm-intro h1 span { display:block; color:var(--firm-accent); }
@@ -49,7 +49,7 @@
 .firm-actions { display:flex; flex-wrap:wrap; gap:9px; }
 .firm-actions .btn { display:inline-flex; align-items:center; justify-content:space-between; gap:15px; min-height:46px; border-radius:8px; padding:10px 15px; font-size:.92rem; }
 .firm-actions .btn-primary, .firm-page #calc-form .btn-primary { background:var(--firm-accent); border-color:var(--firm-accent); color:#fff; }
-.firm-actions .btn-primary:hover, .firm-page #calc-form .btn-primary:hover { background:#9e0f27; border-color:#9e0f27; color:#fff; }
+.firm-actions .btn-primary:hover, .firm-page #calc-form .btn-primary:hover { background:#8a0c26; border-color:#8a0c26; color:#fff; }
 .firm-actions .btn-outline-dark { background:#fff; border:1px solid #c8bfc1; color:var(--firm-ink); }
 .firm-actions .btn-outline-dark:hover { background:#f1e9e9; color:var(--firm-ink); }
 .firm-photo { position:relative; margin:0; aspect-ratio:1.38; border-radius:17px; overflow:hidden; background:#e4dfd9; }
@@ -70,9 +70,9 @@
 .firm-page .calc-course label span { background:#fff; border-color:#d3c9cc; }
 .firm-page .calc-course label span::before { border-color:#786b71; }
 .firm-page .calc-course small { color:var(--firm-muted); }
-.firm-page .calc-course input:checked + span { background:#faedef; border-color:#aa112c; }
-.firm-page .calc-course input:checked + span::before { background:#aa112c; border-color:#aa112c; box-shadow:inset 0 0 0 4px #fff; }
-.firm-page .calc-course input:focus-visible + span { outline-color:#a60c28; }
+.firm-page .calc-course input:checked + span { background:#faedef; border-color:#b31031; }
+.firm-page .calc-course input:checked + span::before { background:#b31031; border-color:#b31031; box-shadow:inset 0 0 0 4px #fff; }
+.firm-page .calc-course input:focus-visible + span { outline-color:#b31031; }
 .firm-page .calc-n-row { grid-template-columns:48px minmax(0,1fr) 48px; }
 .firm-page .calc-step, .firm-page #calc-n { color:var(--firm-ink); border:1px solid #c8bfc1; background:#fff; min-width:0; min-height:48px; }
 .firm-page .calc-step:hover { background:#faedef; color:var(--firm-ink); }
@@ -81,7 +81,7 @@
 .firm-page .calc-tier span, .firm-page .calc-tier b { color:var(--firm-ink); }
 .firm-page .calc-marker { background:#f5dce1; }
 .firm-page .calc-receipt { background:#faedef; color:var(--firm-ink); }
-.firm-page .calc-total { color:#a60c28; }
+.firm-page .calc-total { color:#b31031; }
 .firm-page .calc-label, .firm-page .calc-pp, .firm-page .calc-hint { color:var(--firm-muted); }
 .firm-page #calc-form { padding-top:20px; }
 .firm-page .firm-form-intro { margin:0; }
@@ -111,8 +111,8 @@
 .firm-page .calc-tier { flex-direction:column; gap:1px; min-width:0; padding:6px; background:#fff; }
 .firm-page .calc-tier.on { background:#faedef; }
 .firm-page .calc-tier b { font-size:.84rem; }
-.firm-page .calc-marker { background:transparent; border-top-color:#a60c28; }
-.firm-page #calc-n:focus { outline:2px solid #a60c28; outline-offset:2px; }
+.firm-page .calc-marker { background:transparent; border-top-color:#b31031; }
+.firm-page #calc-n:focus { outline:2px solid #b31031; outline-offset:2px; }
 .firm-next { padding:12px 14px; border-left:3px solid var(--firm-accent); border-radius:0 8px 8px 0; background:var(--firm-paper); }
 .firm-next h4 { margin:0 0 5px; }
 .firm-next p { margin:0; color:var(--firm-muted); font-size:.88rem; line-height:1.45; }
@@ -124,15 +124,15 @@
 .firm-case-apavital h2 { margin-top: 10px; }
 .firm-case-facts { list-style: none; padding: 0; margin: 18px 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .firm-case-facts li { background: #fff; color: #19181b; border: 1px solid #e6dfda; border-radius: 10px; padding: 8px 14px; }
-.firm-case-facts strong { color: #a60c28; font-size: 1.55rem; margin-right: 4px; }
+.firm-case-facts strong { color: #b31031; font-size: 1.55rem; margin-right: 4px; }
 .firm-case-photos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:23px 0; }
 .firm-case-photos figure { margin:0; border:1px solid #e6dfda; border-radius:12px; overflow:hidden; background:#fff; }
 .firm-case-photos img { display:block; width:100%; height:auto; aspect-ratio:4/3; }
 .firm-case-photos figcaption { padding:9px 12px; color:#4b454d; font-size:.88rem; line-height:1.45; }
 @media (max-width:640px) { .firm-case-photos { grid-template-columns:minmax(0,1fr); } }
 </style>
-<link rel="stylesheet" href="assets/medtact-brand.css?v=1">
-<link rel="stylesheet" href="assets/medtact-navigation.css?v=1">
+<link rel="stylesheet" href="assets/medtact-brand.css?v=2">
+<link rel="stylesheet" href="assets/medtact-navigation.css?v=2">
 </head>
 <body class="firm-page">
 <a class="skip-link" href="#continut">Sari la conținut</a>
@@ -339,14 +339,14 @@
       </div>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-labelledby="pregatirea-salii-svg-titlu" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto 1.5rem;">
         <title id="pregatirea-salii-svg-titlu">Vedere de sus a sălii: scaune la margine și spațiu central liber pentru exerciții</title>
-        <rect x="14" y="12" width="612" height="276" rx="22" fill="#f3f5f8" stroke="#142642" stroke-width="4"/>
-        <g fill="#e1e8f4" stroke="#142642" stroke-width="3">
+        <rect x="14" y="12" width="612" height="276" rx="22" fill="#f3f5f8" stroke="#14283f" stroke-width="4"/>
+        <g fill="#e1e8f4" stroke="#14283f" stroke-width="3">
           <rect x="47" y="48" width="49" height="48" rx="9"/><rect x="47" y="126" width="49" height="48" rx="9"/><rect x="47" y="204" width="49" height="48" rx="9"/>
           <rect x="544" y="48" width="49" height="48" rx="9"/><rect x="544" y="126" width="49" height="48" rx="9"/><rect x="544" y="204" width="49" height="48" rx="9"/>
         </g>
-        <path d="M56 59v26m0 52v26m0 52v26m528-182v26m0 52v26m0 52v26" stroke="#142642" stroke-width="4" stroke-linecap="round"/>
-        <rect x="135" y="55" width="370" height="190" rx="20" fill="#fff" stroke="#c4122f" stroke-width="3" stroke-dasharray="9 7"/>
-        <text x="320" y="158" fill="#142642" text-anchor="middle" font-family="Inter, sans-serif" font-size="29" font-weight="700">Spațiu liber</text>
+        <path d="M56 59v26m0 52v26m0 52v26m528-182v26m0 52v26m0 52v26" stroke="#14283f" stroke-width="4" stroke-linecap="round"/>
+        <rect x="135" y="55" width="370" height="190" rx="20" fill="#fff" stroke="#b31031" stroke-width="3" stroke-dasharray="9 7"/>
+        <text x="320" y="158" fill="#14283f" text-anchor="middle" font-family="Inter, sans-serif" font-size="29" font-weight="700">Spațiu liber</text>
       </svg>
       <p>Nu aveți nevoie de o sală specială. O sală de ședințe poate fi suficientă dacă scaunele se pot muta și rămâne loc liber pe podea pentru exerciții. Lăsați căile de acces libere și alegeți, pe cât posibil, o sală în care echipa poate lucra fără întreruperi.</p>
       <p>Spuneți-mi câte persoane vor participa și dacă lucrează în ture. Stabilim împreună dimensiunea grupelor și programul. MedTact aduce manechinele și defibrilatorul de antrenament.</p>

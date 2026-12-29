@@ -1,16 +1,16 @@
 /* Pagini de alegere a cursului și contact: aceeași familie vizuală ca Acasă. */
-.route-page { --route-ink:#19181b; --route-red:#c4122f; --route-muted:#4b454d; --route-paper:#f8f6f3; --route-line:#e6dfda; }
+.route-page { --route-ink:#19181b; --route-red:#b31031; --route-muted:#4b454d; --route-paper:#f8f6f3; --route-line:#e6dfda; }
 .route-page .site-header { border-bottom:1px solid var(--route-line); }
 .route-page .site-header::after { display:none; }
 .route-page .site-header .wrap, .route-page main > section > .wrap { max-width:1220px; padding-inline:clamp(18px,3vw,40px); }
 .route-page .site-header .brand img { height:54px; }
 .route-page .site-header.scrolled .brand img { height:42px; }
 .route-page .main-nav a { color:var(--route-ink); padding:9px 11px; border-radius:8px; font-size:.9rem; }
-.route-page .main-nav a.active { background:#faedef; color:#a80d29; }
+.route-page .main-nav a.active { background:#faedef; color:#b31031; }
 .route-page .main-nav li:last-child a { border:1px solid #d6ced0; }
 .route-page main > section:not(.cta-banner) { padding-block:clamp(30px,5vw,65px); }
 .route-page .route-intro { background:var(--route-paper); color:var(--route-ink); }
-.route-kicker { display:flex; align-items:center; gap:10px; margin:0; color:#a60c28; font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.route-kicker { display:flex; align-items:center; gap:10px; margin:0; color:#b31031; font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
 .route-kicker::before { content:""; width:25px; border-top:2px solid currentColor; }
 .route-intro h1 { margin:13px 0 15px; font-size:clamp(2.4rem,5.1vw,4.7rem); font-stretch:100%; letter-spacing:-.05em; line-height:1.04; }
 .route-intro h1 span { color:var(--route-red); }
@@ -23,7 +23,7 @@
 .route-options .route-actions { margin-top:auto; }
 .route-options .btn, .route-contact-actions .btn, .route-page .route-form .btn { border-radius:8px; min-height:46px; padding:10px 14px; font-size:.93rem; display:inline-flex; align-items:center; justify-content:space-between; gap:11px; line-height:1.35; white-space:normal; }
 .route-page .route-options .btn-primary, .route-page .route-form .btn-primary, .route-page .route-contact-actions .btn-primary { background:var(--route-red); border-color:var(--route-red); color:#fff; }
-.route-page .route-options .btn-primary:hover, .route-page .route-form .btn-primary:hover, .route-page .route-contact-actions .btn-primary:hover { background:#9e0f27; border-color:#9e0f27; color:#fff; }
+.route-page .route-options .btn-primary:hover, .route-page .route-form .btn-primary:hover, .route-page .route-contact-actions .btn-primary:hover { background:#8a0c26; border-color:#8a0c26; color:#fff; }
 .route-options .btn-outline-dark, .route-form .btn-outline-dark, .route-contact-actions .btn-outline-dark { border:1px solid #c8bfc1; color:var(--route-ink); background:#fff; }
 .route-options .btn-outline-dark:hover, .route-form .btn-outline-dark:hover, .route-contact-actions .btn-outline-dark:hover { background:#faedef; color:var(--route-ink); }
 .route-actions,.route-contact-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }

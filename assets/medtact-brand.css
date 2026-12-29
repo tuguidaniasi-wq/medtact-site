@@ -17,14 +17,14 @@
   font-size: .9rem;
   font-weight: 650;
 }
-.site-header .main-nav a:hover { background: #f8f6f3; color: #991329; }
-.site-header .main-nav a.active { background: #faedef; color: #a80d29; }
+.site-header .main-nav a:hover { background: #f8f6f3; color: #b31031; }
+.site-header .main-nav a.active { background: #faedef; color: #b31031; }
 .site-header .main-nav a.nav-offer {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 42px; background: #c4122f; color: white; border: 1px solid #c4122f;
+  min-height: 42px; background: #b31031; color: white; border: 1px solid #b31031;
   font-weight: 800; white-space: nowrap; padding-inline: 12px;
 }
-.site-header .main-nav a.nav-offer:hover { background: #9e0f27; color: white; border-color: #9e0f27; }
+.site-header .main-nav a.nav-offer:hover { background: #8a0c26; color: white; border-color: #8a0c26; }
 @media (min-width: 981px) {
   .site-header .main-nav a { white-space: nowrap; }
 }
@@ -69,7 +69,7 @@
 .medtact-review .review-choice .btn, .medtact-review .review-form-box .btn {
   border-radius: 8px; padding: 10px 14px; white-space: normal; min-height: 44px; line-height: 1.4;
 }
-.medtact-review .review-page :focus-visible { outline-color: #a80d29; }
+.medtact-review .review-page :focus-visible { outline-color: #b31031; }
 .medtact-quiz .page-hero { background: #f8f6f3 !important; color: #19181b; padding-block: clamp(34px, 5vw, 68px); }
 .medtact-quiz .page-hero::before, .medtact-quiz .page-hero::after { display: none; }
 .medtact-quiz .page-hero p { color: #4b454d; }
