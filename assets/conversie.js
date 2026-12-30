@@ -43,7 +43,7 @@
     var nume = String(loc || "").trim();
     if (!nume) return "Alegeți localitatea. Deplasarea nu este calculată în suma afișată.";
     if (/^(?:municipiul\s+)?ia[sșş]i$/i.test(nume)) return "Deplasarea în municipiul Iași este inclusă în suma afișată.";
-    return "Deplasarea se confirmă separat și nu este inclusă în suma afișată.";
+    return "Carburantul pentru deplasare nu este inclus în suma afișată. Costul lui poate fi redus sau zero, în funcție de numărul cursanților.";
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -162,7 +162,7 @@
       trimite(subiect, c, endpoint).then(function () {
         form.classList.add("is-sent");
         st.className = "form-status ok";
-        st.innerHTML = esc(form.getAttribute("data-ok") || "Am primit cererea. Vă sun în cel mai scurt timp, de obicei în aceeași zi.");
+        st.innerHTML = esc(form.getAttribute("data-ok") || "Am primit cererea. Vă răspund în cel mult 3 zile.");
         btn.textContent = "Trimis";
       }).catch(function (err) {
         st.className = "form-status err";
@@ -308,7 +308,7 @@
         }
       }
       if (out.transport && locInput) out.transport.textContent = locInput.value.trim() ? explicatieDeplasare(locInput.value)
-        : "În municipiul Iași, deplasarea este inclusă. În alte localități, costul se confirmă separat.";
+        : "În municipiul Iași, deplasarea este inclusă. În alte localități se adaugă carburantul. Costul lui poate fi redus sau zero, în funcție de numărul cursanților.";
       var pct = Math.min(k, 30) / 30 * 100;
       if (marker) marker.style.left = pct + "%";
       if (+range.value !== Math.min(k, 30)) range.value = Math.min(k, 30);
