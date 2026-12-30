@@ -22,26 +22,17 @@
 <link rel="stylesheet" href="assets/medtact-navigation.css?v=2">
 <style>
 .loc-text { max-width:70ch; line-height:1.6; }
-.loc-table { width:100%; border-collapse:collapse; margin:22px 0 10px; }
-.loc-table th, .loc-table td { text-align:left; padding:14px 14px 14px 0; border-bottom:1px solid #d5dde6; vertical-align:baseline; }
-.loc-table thead th { font-size:.92rem; color:#4b5b6d; }
-.loc-table tbody th { font-size:1.2rem; color:#14283f; }
-.loc-table td { font-variant-numeric:tabular-nums; }
-.loc-table a { font-weight:700; }
-.loc-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(20px,4vw,48px); align-items:center; }
-.loc-grid figure { margin:0; }
-.loc-grid img { display:block; width:100%; height:auto; border-radius:12px; }
-.loc-grid figcaption { margin-top:8px; font-size:.9rem; color:#4b5b6d; }
-@media (max-width:760px) {
-  .loc-grid { grid-template-columns:minmax(0,1fr); }
-  .loc-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  .loc-table, .loc-table tbody, .loc-table tr, .loc-table th, .loc-table td { display:block; }
-  .loc-table tr { padding:16px 0; border-bottom:1px solid #d5dde6; }
-  .loc-table tbody th, .loc-table td { border:0; padding:3px 0; }
-  .loc-table td[data-et] { display:flex; justify-content:space-between; gap:16px; }
-  .loc-table td[data-et]::before { content:attr(data-et); color:#4b5b6d; }
-  .loc-table td a { display:inline-block; padding:10px 0; }
-}
+.loc-orase { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px clamp(22px,4vw,52px); margin-top:26px; }
+.loc-oras figure { margin:0; }
+.loc-oras img { display:block; width:100%; height:auto; border-radius:12px; }
+.loc-oras figcaption { margin-top:8px; font-size:.9rem; color:#4b5b6d; }
+.loc-oras h3 { margin:16px 0 6px; font-size:1.5rem; }
+.loc-oras dl { margin:0 0 8px; }
+.loc-oras dl div { display:flex; justify-content:space-between; gap:16px; padding:7px 0; border-bottom:1px solid #d5dde6; }
+.loc-oras dt { color:#4b5b6d; }
+.loc-oras dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+.loc-oras > a { display:inline-block; padding:10px 0; font-weight:700; }
+@media (max-width:700px) { .loc-orase { grid-template-columns:minmax(0,1fr); gap:38px; } }
 </style>
 </head>
 <body class="route-page">
@@ -83,30 +74,43 @@
   <div class="wrap">
     <h2 id="loc-titlu">Unde am ținut deja cursuri</h2>
     <p class="loc-text">Cifrele vin din <a href="https://tuguidaniasi-wq.github.io/medtact-verify/" target="_blank" rel="noopener">registrul public de certificate</a> și se actualizează după fiecare curs.</p>
-    <table class="loc-table" data-live-loc>
-      <thead><tr><th scope="col">Localitate</th><th scope="col">Zile de curs</th><th scope="col">Certificate emise</th><th scope="col">Ultimul curs</th><th scope="col">Preț</th></tr></thead>
-      <tbody>
-          <tr data-loc="Iași"><th scope="row">Iași</th><td data-et="Zile de curs" data-loc-zile>11</td><td data-et="Certificate emise" data-loc-n>243</td><td data-et="Ultimul curs" data-loc-ultim>18 decembrie 2026</td><td><a href="firme.html?l=Ia%C8%99i#calculator" data-ev="localitate-pret">Calculați prețul pentru Iași</a></td></tr>
-          <tr data-loc="Pașcani"><th scope="row">Pașcani</th><td data-et="Zile de curs" data-loc-zile>1</td><td data-et="Certificate emise" data-loc-n>30</td><td data-et="Ultimul curs" data-loc-ultim>24 noiembrie 2026</td><td><a href="firme.html?l=Pa%C8%99cani#calculator" data-ev="localitate-pret">Calculați prețul pentru Pașcani</a></td></tr>
-          <tr data-loc="Roman"><th scope="row">Roman</th><td data-et="Zile de curs" data-loc-zile>1</td><td data-et="Certificate emise" data-loc-n>28</td><td data-et="Ultimul curs" data-loc-ultim>25 noiembrie 2026</td><td><a href="firme.html?l=Roman#calculator" data-ev="localitate-pret">Calculați prețul pentru Roman</a></td></tr>
-          <tr data-loc="Târgu Frumos"><th scope="row">Târgu Frumos</th><td data-et="Zile de curs" data-loc-zile>1</td><td data-et="Certificate emise" data-loc-n>23</td><td data-et="Ultimul curs" data-loc-ultim>23 noiembrie 2026</td><td><a href="firme.html?l=T%C3%A2rgu%20Frumos#calculator" data-ev="localitate-pret">Calculați prețul pentru Târgu Frumos</a></td></tr>
-      </tbody>
-    </table>
+    <div class="loc-orase" data-live-loc>
+      <article class="loc-oras" data-loc="Iași">
+        <figure><img src="assets/curs-localitate-iasi.webp" width="960" height="720" loading="lazy" decoding="async" alt="Dan Țugui predă certificatul unei cursante."><figcaption>Predarea certificatelor, 20 noiembrie 2026</figcaption></figure>
+        <h3>Iași</h3>
+        <dl><div><dt>Zile de curs</dt><dd data-loc-zile>11</dd></div><div><dt>Certificate emise</dt><dd data-loc-n>243</dd></div><div><dt>Ultimul curs</dt><dd data-loc-ultim>18 decembrie 2026</dd></div></dl>
+        <a href="firme.html?l=Ia%C8%99i#calculator" data-ev="localitate-pret">Calculați prețul pentru Iași</a>
+      </article>
+      <article class="loc-oras" data-loc="Pașcani">
+        <figure><img src="assets/curs-localitate-pascani.webp" width="960" height="720" loading="lazy" decoding="async" alt="Grupa de la Pașcani cu certificatele în mână, lângă manechine și defibrilatorul de antrenament."><figcaption>Grupa de la Pașcani, la finalul cursului</figcaption></figure>
+        <h3>Pașcani</h3>
+        <dl><div><dt>Zile de curs</dt><dd data-loc-zile>1</dd></div><div><dt>Certificate emise</dt><dd data-loc-n>30</dd></div><div><dt>Ultimul curs</dt><dd data-loc-ultim>24 noiembrie 2026</dd></div></dl>
+        <a href="firme.html?l=Pa%C8%99cani#calculator" data-ev="localitate-pret">Calculați prețul pentru Pașcani</a>
+      </article>
+      <article class="loc-oras" data-loc="Roman">
+        <figure><img src="assets/curs-localitate-roman.webp" width="960" height="720" loading="lazy" decoding="async" alt="Dan Țugui și grupa de la Roman, cu manechinul și defibrilatorul de antrenament pe podea."><figcaption>Grupa de la Roman, la finalul cursului</figcaption></figure>
+        <h3>Roman</h3>
+        <dl><div><dt>Zile de curs</dt><dd data-loc-zile>1</dd></div><div><dt>Certificate emise</dt><dd data-loc-n>28</dd></div><div><dt>Ultimul curs</dt><dd data-loc-ultim>25 noiembrie 2026</dd></div></dl>
+        <a href="firme.html?l=Roman#calculator" data-ev="localitate-pret">Calculați prețul pentru Roman</a>
+      </article>
+      <article class="loc-oras" data-loc="Târgu Frumos">
+        <figure><img src="assets/curs-localitate-targu-frumos.webp" width="960" height="720" loading="lazy" decoding="async" alt="Un cursant exersează dezobstrucția căilor aeriene pe un coleg care poartă vesta de antrenament."><figcaption>Dezobstrucție pe vesta de antrenament, la Târgu Frumos</figcaption></figure>
+        <h3>Târgu Frumos</h3>
+        <dl><div><dt>Zile de curs</dt><dd data-loc-zile>1</dd></div><div><dt>Certificate emise</dt><dd data-loc-n>23</dd></div><div><dt>Ultimul curs</dt><dd data-loc-ultim>23 noiembrie 2026</dd></div></dl>
+        <a href="firme.html?l=T%C3%A2rgu%20Frumos#calculator" data-ev="localitate-pret">Calculați prețul pentru Târgu Frumos</a>
+      </article>
+    </div>
   </div>
 </section>
 
 <section class="alt" aria-labelledby="loc-grupa">
-  <div class="wrap loc-grid">
-    <div>
+  <div class="wrap">
+    <div class="loc-text">
       <h2 id="loc-grupa">Cât costă în afara Iașului</h2>
       <p>Tariful cursului este același în toate localitățile. În noiembrie 2026, la Roman, Pașcani și Târgu Frumos au fost între 23 și 30 de cursanți într-o zi. De la 21 de persoane, cursul BLS-AED costă 100 lei de cursant. Pentru 28 de persoane, costul instruirii este 2.800 lei.</p>
       <p>În municipiul Iași, deplasarea este inclusă. În alte localități se adaugă carburantul. Costul lui poate fi redus sau zero, în funcție de numărul cursanților.</p>
       <a class="btn btn-primary" href="firme.html#calculator">Calculați oferta</a>
     </div>
-    <figure>
-      <img src="assets/thumb/curs-compresii-sediu.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Un participant exersează compresiile toracice pe un manechin, lângă ceilalți cursanți.">
-      <figcaption>Compresii toracice pe manechin, la un curs pentru angajați.</figcaption>
-    </figure>
   </div>
 </section>
 
