@@ -130,6 +130,27 @@
 .firm-case-photos img { display:block; width:100%; height:auto; aspect-ratio:4/3; }
 .firm-case-photos figcaption { padding:9px 12px; color:#4b454d; font-size:.88rem; line-height:1.45; }
 @media (max-width:640px) { .firm-case-photos { grid-template-columns:minmax(0,1fr); } }
+.firm-page .calc { grid-template-areas:"count price" "course form"; }
+.calc-a-count { grid-area:count; } .calc-a-price { grid-area:price; } .calc-a-course { grid-area:course; } .calc-a-form { grid-area:form; }
+.calc-a-count, .calc-a-price { align-self:stretch; }
+.calc-a-price .calc-receipt { height:100%; }
+.calc-curs { margin:4px 0 0; color:var(--firm-muted); font-size:.95rem; }
+.calc-prag { margin:10px 0 2px; min-height:44px; padding:9px 14px; border:1px solid #b31031; border-radius:8px; background:#fff; color:#b31031; font:inherit; font-size:.95rem; font-weight:700; cursor:pointer; text-align:left; }
+.calc-prag:hover { background:#b31031; color:#fff; }
+.calc-prag:focus-visible { outline:3px solid #b31031; outline-offset:2px; }
+.calc-prag[hidden] { display:none; }
+@media (max-width:760px) { .firm-page .calc-section { padding-top:26px !important; } .firm-page .calc-section .section-head { margin-bottom:14px; } .firm-page .calc-n-row input { font-size:2rem; } .firm-page #calc-n-range { margin:10px 0 4px; } .firm-page .calc-receipt { padding-top:18px; } }
+@media (max-width:900px) { .firm-page .calc { grid-template-areas:"count" "price" "course" "form"; } }
+.firm-case-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(20px,4vw,48px); align-items:center; }
+.firm-case-photo { grid-template-columns:minmax(0,1fr); margin:0; }
+.firm-why { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:clamp(20px,4vw,56px); margin-bottom:26px; }
+.firm-why p { line-height:1.6; }
+.firm-faq { max-width:820px; border-top:1px solid var(--firm-line); }
+.firm-faq details { border-bottom:1px solid var(--firm-line); scroll-margin-top:90px; }
+.firm-faq summary { min-height:48px; padding:13px 0; font-weight:700; font-size:1.05rem; cursor:pointer; }
+.firm-faq summary:focus-visible { outline:3px solid #b31031; outline-offset:2px; }
+.firm-faq p { margin:0 0 14px; max-width:70ch; line-height:1.6; }
+@media (max-width:760px) { .firm-case-grid, .firm-why { grid-template-columns:minmax(0,1fr); } }
 </style>
 <link rel="stylesheet" href="assets/medtact-brand.css?v=2">
 <link rel="stylesheet" href="assets/medtact-navigation.css?v=2">
@@ -191,20 +212,12 @@
     <div class="section-head">
       <p class="firm-kicker">Estimare online</p>
       <h2 id="firm-calc-title">Calculator de ofertă pentru firme</h2>
-      <p>Introduceți localitatea și alegeți cursul și numărul de participanți. Vedeți costul instruirii fără date de contact.</p>
+      <p>Alegeți câți oameni vin la curs. Prețul apare imediat, fără date de contact.</p>
     </div>
     <div class="calc" data-calc>
-      <div class="calc-in">
-        <div class="firm-location"><label for="calc-loc">Localitatea cursului</label><input id="calc-loc" maxlength="100" placeholder="De exemplu: Iași, Pașcani sau Bacău" autocomplete="address-level2" aria-describedby="calc-loc-help" list="calc-loc-list"><datalist id="calc-loc-list"><option>Iași</option><option>Pașcani</option><option>Roman</option><option>Târgu Frumos</option><option>Hârlău</option><option>Botoșani</option><option>Piatra Neamț</option><option>Vaslui</option><option>Bacău</option><option>Suceava</option></datalist><small id="calc-loc-help">În municipiul Iași, deplasarea este inclusă. În alte localități, costul se confirmă separat.</small></div>
-        <fieldset class="calc-course">
-          <legend>1. Alegeți cursul</legend>
-          <label><input type="radio" name="curs" value="bls" checked><span><b>Curs complet BLS-AED</b><small>Resuscitare, AED, urgențe medicale și traumă · 6 ore</small></span></label>
-          <label><input type="radio" name="curs" value="angajati"><span><b>Instructaj pentru angajați</b><small>Lucrători desemnați, Legea 319/2006 · 4-6 ore</small></span></label>
-          <label><input type="radio" name="curs" value="mobile"><span><b>Echipe mobile și agenți</b><small>Urgențe pe drum și la client · 3 ore</small></span></label>
-        </fieldset>
-        <p class="calc-course-help"><a href="cursuri.html#cursuri-echipa">Comparați conținutul și durata celor trei cursuri</a>.</p>
+      <div class="calc-in calc-a-count">
         <div class="calc-count">
-          <label for="calc-n">2. Introduceți numărul de participanți</label>
+          <label for="calc-n">1. Câți participanți sunt?</label>
           <div class="calc-n-row">
             <button type="button" class="calc-step" data-d="-1" aria-label="Mai puțini">−</button>
             <input type="number" id="calc-n" min="1" max="500" value="12" inputmode="numeric">
@@ -215,21 +228,34 @@
             <span class="calc-marker"></span>
             <div class="calc-tier"><span>1-10</span><b>199 lei / angajat</b></div>
             <div class="calc-tier"><span>11-20</span><b>150 lei / angajat</b></div>
-            <div class="calc-tier"><span>21 sau mai mulți</span><b>100 lei / angajat</b></div>
+            <div class="calc-tier"><span>De la 21</span><b>100 lei / angajat</b></div>
           </div>
         </div>
       </div>
-      <div class="calc-out">
+      <div class="calc-out calc-a-price">
         <div class="calc-receipt" aria-live="polite">
           <span class="calc-label">Costul instruirii</span>
           <output class="calc-total" data-out="total">1.800 lei</output>
-          <p class="calc-pp"><b data-out="pp">150 lei</b> <span data-out="unit">/ angajat</span></p>
-          <p class="calc-hint">Tariful pe persoană se aplică întregii grupe. La pragurile de 11 și 21 de participanți, tariful scade pentru toți, așa că totalul poate fi mai mic decât pentru o grupă mai mică.</p>
+          <p class="calc-pp"><b data-out="pp">150 lei</b> <span data-out="unit">/ angajat</span>, tarif aplicat întregii grupe</p>
+          <p class="calc-curs" data-out="curs">Curs complet BLS-AED, 6 ore</p>
           <p class="calc-hint" data-out="hint"></p>
-          <p class="calc-hint" data-out="transport">Introduceți localitatea pentru detalii despre deplasare.</p>
+          <button type="button" class="calc-prag" data-out="prag" hidden></button>
+          <p class="calc-hint" data-out="transport">În municipiul Iași, deplasarea este inclusă. În alte localități, costul se confirmă separat.</p>
         </div>
+      </div>
+      <div class="calc-in calc-a-course">
+        <fieldset class="calc-course">
+          <legend>2. Alegeți cursul</legend>
+          <label><input type="radio" name="curs" value="bls" checked><span><b>Curs complet BLS-AED</b><small>Resuscitare, AED, urgențe medicale și traumă · 6 ore</small></span></label>
+          <label><input type="radio" name="curs" value="angajati"><span><b>Instructaj pentru angajați</b><small>Lucrători desemnați, Legea 319/2006 · 4-6 ore</small></span></label>
+          <label><input type="radio" name="curs" value="mobile"><span><b>Echipe mobile și agenți</b><small>Urgențe pe drum și la client · 3 ore</small></span></label>
+        </fieldset>
+        <p class="calc-course-help"><a href="cursuri.html#cursuri-echipa">Comparați conținutul și durata celor trei cursuri</a>.</p>
+      </div>
+      <div class="calc-out calc-a-form">
         <form id="calc-form" data-quote-endpoint="https://formspree.io/f/xvkrgkpj" novalidate>
           <div class="firm-form-intro"><h3>Doriți oferta în PDF?</h3><p>Introduceți localitatea și lăsați un telefon sau un e-mail. Butonul deschide oferta și trimite cererea către MedTact.</p></div>
+          <div class="firm-location"><label for="calc-loc">Localitatea cursului</label><input id="calc-loc" maxlength="100" placeholder="De exemplu: Iași, Pașcani sau Bacău" autocomplete="address-level2" aria-describedby="calc-loc-help" list="calc-loc-list"><datalist id="calc-loc-list"><option>Iași</option><option>Pașcani</option><option>Roman</option><option>Târgu Frumos</option><option>Hârlău</option><option>Botoșani</option><option>Piatra Neamț</option><option>Vaslui</option><option>Bacău</option><option>Suceava</option></datalist><small id="calc-loc-help">În municipiul Iași, deplasarea este inclusă. În alte localități, costul se confirmă separat.</small></div>
           <div class="form-row-2">
             <div><label for="calc-firma">Firma</label><input id="calc-firma" autocomplete="organization" placeholder="SC Exemplu SRL"></div>
             <div><label for="calc-pers">Persoană de contact</label><input id="calc-pers" autocomplete="name"></div>
@@ -245,7 +271,7 @@
           <p class="form-status" role="status" aria-live="polite"></p>
           <div class="firm-next">
             <h4>Ce urmează după ce trimiteți cererea?</h4>
-            <p>Vă contactez pentru a confirma localitatea și numărul participanților. Stabilim împreună data cursului. După curs, firma primește certificatele de participare în format electronic și o copie a fișei de prezență.</p>
+            <p>Vă contactez pentru a confirma localitatea și numărul participanților. Stabilim împreună data cursului.</p>
             <a href="#studiu-acvo-apavital">Vedeți studiul de caz ApaVital</a>
           </div>
           <p class="form-legal">Țugui Dan PFA (MEDTACT) folosește datele cererii pentru a pregăti oferta și a răspunde. Formularul este transmis prin Formspree către căsuța Gmail MEDTACT. Dacă solicitarea nu duce la un contract, păstrăm corespondența timp de 6 luni de la ultima interacțiune. Pentru întrebări legate de datele personale, scrieți la <a href="mailto:tuguidaniasi@gmail.com">tuguidaniasi@gmail.com</a>.</p>
@@ -264,7 +290,7 @@
 
 <section class="firm-reviews" id="recenzii-firme" aria-labelledby="recenzii-firme-title">
   <div class="wrap">
-    <div class="section-head"><p class="firm-kicker">Încredere</p><h2 id="recenzii-firme-title">Ce spun cursanții MedTact</h2><p>Evaluarea din Google Maps și câteva dintre mesajele primite prin formularul MedTact, publicate anonim cu acordul cursanților.</p></div>
+    <div class="section-head"><h2 id="recenzii-firme-title">Ce spun cursanții MedTact</h2></div>
     <aside id="recenzii-google-firme" aria-label="Evaluarea MedTact pe Google Maps" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin:0 0 24px;padding:clamp(18px,3vw,26px);border:1px solid var(--firm-line);border-left:4px solid var(--firm-accent);border-radius:12px;background:var(--firm-paper);color:var(--firm-ink);">
       <div style="min-width:0;">
         <p style="margin:0 0 4px;font-size:1.55rem;font-weight:800;line-height:1.3;">5,0/5 <span aria-hidden="true" style="color:#9a6510;letter-spacing:.08em;">★★★★★</span></p>
@@ -273,16 +299,12 @@
       </div>
       <a href="https://www.google.com/maps/place/MEDTACT/@47.1342193,26.6040213,8z/data=!4m8!3m7!1s0x718f6cd623f0c7d:0x8fad1993ad14fc16!8m2!3d47.1342193!4d26.6040213!9m1!1b1!16s%2Fg%2F11_1wn76fy" class="btn btn-primary" style="max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word;">Citiți toate recenziile pe Google Maps</a>
     </aside>
-    <div class="firm-reviews-grid"><figure style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;margin:0;padding:clamp(18px,3vw,24px);border:1px solid var(--firm-line);border-left:4px solid var(--firm-accent);border-radius:12px;background:var(--firm-paper);color:var(--firm-ink);">
+    <div class="firm-reviews-grid firm-reviews-2"><figure style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;margin:0;padding:clamp(18px,3vw,24px);border:1px solid var(--firm-line);border-left:4px solid var(--firm-accent);border-radius:12px;background:var(--firm-paper);color:var(--firm-ink);">
         <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Un curs cu informații de bază și cu exerciții, bine structurat și de folos. Trainerul a explicat foarte clar, a răspuns la întrebări și a exemplificat fiecare situație.</blockquote>
         <figcaption style="color:var(--firm-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
       </figure>
 <figure style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;margin:0;padding:clamp(18px,3vw,24px);border:1px solid var(--firm-line);border-left:4px solid var(--firm-accent);border-radius:12px;background:var(--firm-paper);color:var(--firm-ink);">
         <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Un curs valoros, cu lecții care pot face diferența între viață și moarte. Pentru că orice viață contează! Recomand cu încredere!</blockquote>
-        <figcaption style="color:var(--firm-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
-      </figure>
-<figure style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;margin:0;padding:clamp(18px,3vw,24px);border:1px solid var(--firm-line);border-left:4px solid var(--firm-accent);border-radius:12px;background:var(--firm-paper);color:var(--firm-ink);">
-        <blockquote style="margin:0;font-size:1.05rem;line-height:1.65;overflow-wrap:break-word;">Un curs foarte complex și cu informații utile. Chiar consider că am învățat multe.</blockquote>
         <figcaption style="color:var(--firm-muted);font-size:.875rem;font-weight:600;">Feedback primit prin formularul MedTact</figcaption>
       </figure></div>
     <p><a href="./#ce-spun-cursantii">Citiți toate recenziile publicate pe site</a></p>
@@ -290,187 +312,36 @@
 </section>
 
 <section class="alt firm-case-apavital" id="studiu-acvo-apavital" aria-labelledby="studiu-acvo-apavital-titlu">
-  <article class="wrap">
-    <p class="firm-kicker">Studiu de caz</p>
-    <h2 id="studiu-acvo-apavital-titlu">Cum am organizat cursuri de prim ajutor pentru 242 de cursanți</h2>
-    <ul class="firm-case-facts" aria-label="Programul de instruire în cifre">
-      <li><strong>242</strong> de cursanți</li>
-      <li><strong>9</strong> grupe</li>
-    </ul>
-    <p>ApaVital a apelat la MedTact prin intermediul asociației ACVO. Am susținut cursurile de prim ajutor pentru 242 de cursanți, împărțiți în 9 grupe.</p>
-    <p>Pentru o echipă numeroasă, organizarea contează la fel de mult ca alegerea cursului. În locul unei singure sesiuni pentru toți, instruirea s-a desfășurat în 9 grupe. Așa a fost împărțit un program cu peste 240 de participanți în sesiuni pentru grupuri mai mici.</p>
-    <div class="firm-case-photos">
+  <article class="wrap firm-case-grid">
+    <div>
+      <h2 id="studiu-acvo-apavital-titlu">ApaVital: 242 de cursanți în 9 grupe</h2>
+      <p>ApaVital a apelat la MedTact prin intermediul asociației ACVO. Instruirea s-a desfășurat în 9 grupe, nu într-o singură sesiune pentru toți.</p>
+      <p>La sediul Iașisting, participanții au exersat resuscitarea și folosirea defibrilatorului. Au și un material de recapitulare: <a href="assets/materiale/notiuni-prim-ajutor-iasisting.pdf" target="_blank" rel="noopener">Noțiuni de prim ajutor, PDF, 5 pagini</a>.</p>
+      <a class="btn btn-primary" href="#calculator" data-ev="studiu-apavital-calculator">Calculați oferta pentru firmă</a>
+    </div>
+    <div class="firm-case-photos firm-case-photo">
       <figure>
         <img src="assets/thumb/curs-firma-rcp.jpg" srcset="assets/thumb/curs-firma-rcp.jpg 1000w, assets/curs-firma-rcp.jpg 1600w" sizes="(max-width: 640px) 94vw, 430px" width="1000" height="750" loading="lazy" decoding="async" alt="Participanții exersează compresiile toracice pe mai multe manechine.">
         <figcaption>Exerciții de resuscitare pe manechine, în sala de curs.</figcaption>
       </figure>
-      <figure>
-        <img src="assets/thumb/curs-compresii-sediu.jpg" srcset="assets/thumb/curs-compresii-sediu.jpg 1000w, assets/curs-compresii-sediu.jpg 1600w" sizes="(max-width: 640px) 94vw, 430px" width="1000" height="750" loading="lazy" decoding="async" alt="Un participant exersează compresiile toracice pe un manechin, lângă ceilalți cursanți.">
-        <figcaption>Un participant exersează compresiile toracice.</figcaption>
-      </figure>
     </div>
-    <p><strong>Aveți mai multe echipe de instruit?</strong></p>
-    <a class="btn btn-primary" href="#calculator" data-ev="studiu-apavital-calculator">Calculați oferta pentru firmă</a>
   </article>
 </section>
 
-<section aria-labelledby="exemplu-iasisting">
+<section aria-labelledby="cine-tine-cursul">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="exemplu-iasisting">Exemplu de curs la sediul firmei: Iașisting</h2>
-      <p>La cursul practic de prim ajutor organizat la sediul Iașisting, participanții au exersat resuscitarea și folosirea defibrilatorului. Materialul de mai jos recapitulează aceste manevre și include secțiuni despre sufocare, urgențe medicale și traumă, după ghidurile ERC 2025.</p>
-    </div>
-    <a class="material-card" href="assets/materiale/notiuni-prim-ajutor-iasisting.pdf" target="_blank" rel="noopener">
-      <img src="assets/materiale/notiuni-prim-ajutor-iasisting-coperta.jpg" alt="Coperta materialului Noțiuni de prim ajutor, Iașisting și MedTact" width="496" height="702" loading="lazy">
+    <div class="firm-why">
       <div>
-        <h3>Noțiuni de prim ajutor · Iașisting</h3>
-        <p>PDF, 5 pagini A4, 330&nbsp;KB</p>
-        <span class="btn btn-primary">Descărcați PDF</span>
-      </div>
-    </a>
-  </div>
-</section>
-
-<section id="pregatirea-salii" aria-labelledby="pregatirea-salii-titlu">
-  <div class="wrap">
-    <article class="box">
-      <div class="section-head">
-        <h2 id="pregatirea-salii-titlu">Ce spațiu pregătiți pentru un curs de prim ajutor la sediu?</h2>
-      </div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-labelledby="pregatirea-salii-svg-titlu" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto 1.5rem;">
-        <title id="pregatirea-salii-svg-titlu">Vedere de sus a sălii: scaune la margine și spațiu central liber pentru exerciții</title>
-        <rect x="14" y="12" width="612" height="276" rx="22" fill="#f3f5f8" stroke="#14283f" stroke-width="4"/>
-        <g fill="#e1e8f4" stroke="#14283f" stroke-width="3">
-          <rect x="47" y="48" width="49" height="48" rx="9"/><rect x="47" y="126" width="49" height="48" rx="9"/><rect x="47" y="204" width="49" height="48" rx="9"/>
-          <rect x="544" y="48" width="49" height="48" rx="9"/><rect x="544" y="126" width="49" height="48" rx="9"/><rect x="544" y="204" width="49" height="48" rx="9"/>
-        </g>
-        <path d="M56 59v26m0 52v26m0 52v26m528-182v26m0 52v26m0 52v26" stroke="#14283f" stroke-width="4" stroke-linecap="round"/>
-        <rect x="135" y="55" width="370" height="190" rx="20" fill="#fff" stroke="#b31031" stroke-width="3" stroke-dasharray="9 7"/>
-        <text x="320" y="158" fill="#14283f" text-anchor="middle" font-family="Inter, sans-serif" font-size="29" font-weight="700">Spațiu liber</text>
-      </svg>
-      <p>Nu aveți nevoie de o sală specială. O sală de ședințe poate fi suficientă dacă scaunele se pot muta și rămâne loc liber pe podea pentru exerciții. Lăsați căile de acces libere și alegeți, pe cât posibil, o sală în care echipa poate lucra fără întreruperi.</p>
-      <p>Spuneți-mi câte persoane vor participa și dacă lucrează în ture. Stabilim împreună dimensiunea grupelor și programul. MedTact aduce manechinele și defibrilatorul de antrenament.</p>
-      <div class="btn-row"><a href="https://wa.me/40790383235?text=Bun%C4%83%20ziua!%20Doresc%20o%20ofert%C4%83%20pentru%20un%20curs%20de%20prim%20ajutor%20la%20sediul%20firmei.%20Localitatea%3A%20%E2%80%A6%20Num%C4%83rul%20de%20participan%C8%9Bi%3A%20%E2%80%A6" class="btn btn-primary" target="_blank" rel="noopener" data-ev="pregatirea-salii-whatsapp">Solicitați o ofertă pentru firma dumneavoastră</a></div>
-    </article>
-  </div>
-</section>
-
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <h2>De ce firmele aleg MEDTACT</h2>
-    </div>
-    <div class="grid grid-3">
-      <div class="box box-navy">
-       <h3>Instruire la sediu</h3>
-        <p>Nu trimiteți echipa în altă parte. Aduc manechinele, defibrilatorul de antrenament și materialele direct la sediu.</p>
-      </div>
-      <div class="box box-yellow">
-       <h3>Temei legal clar</h3>
-        <p>Pregătesc lucrătorii desemnați pentru prim ajutor (art. 10, Legea 319/2006) și vă dau fișa de prezență pentru dosarul SSM. Normele metodologice sunt aprobate prin HG 1425/2006.</p>
-      </div>
-      <div class="box box-red">
-       <h3>Experiență cu echipament real</h3>
+        <h2 id="cine-tine-cursul">Cine ține cursul</h2>
         <p>Dan Țugui este și trainer pentru cel mai mare producător de ambulanțe și autospeciale de intervenție din Europa de Est și instruiește personalul medical pe echipamentele din ambulanțe, autospeciale pentru victime multiple și elicoptere. Ce predă la curs nu vine doar din carte.</p>
+        <p><a href="despre.html">Despre instructor</a></p>
+      </div>
+      <div>
+        <h2>Temei legal clar</h2>
+        <p>Pregătesc lucrătorii desemnați pentru prim ajutor (art. 10, Legea 319/2006) și vă dau fișa de prezență pentru dosarul SSM. Normele metodologice sunt aprobate prin HG 1425/2006.</p>
       </div>
     </div>
     <div class="promo-strip"><p>Nu sunteți sigur ce lipsește în dosarul SSM? Verificați în 8 întrebări.</p><a class="btn btn-outline-dark" href="control-itm.html" data-ev="firme-test">Faceți testul orientativ</a></div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Cum decurge o colaborare</h2>
-    </div>
-    <div class="grid grid-4 steps">
-      <div class="card">
-        <h3>Discuție</h3>
-        <p>Îmi spuneți câți angajați aveți, ce program aveți și dacă e nevoie de ceva specific (ex.: echipe cu risc de accidente, personal auto).</p>
-      </div>
-      <div class="card">
-        <h3>Ofertă</h3>
-        <p>Primiți o ofertă cu preț pe grup, durată și data propusă.</p>
-      </div>
-      <div class="card">
-        <h3>Curs la sediu</h3>
-        <p>Vin cu tot echipamentul necesar. Cursul se ține pe grupe, ca activitatea să nu se oprească.</p>
-      </div>
-      <div class="card">
-        <h3>Certificat de participare</h3>
-        <p>Fiecare angajat primește certificat individual, cu serie unică, verificabil online.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="oferta-curs-prim-ajutor" aria-labelledby="oferta-curs-titlu">
-  <article class="wrap">
-    <div class="section-head">
-      <p><time datetime="2026-12-08">8 decembrie 2026</time></p>
-      <h2 id="oferta-curs-titlu">Cum estimați bugetul pentru un curs de prim ajutor la sediul firmei?</h2>
-      <p>Introduceți localitatea, alegeți cursul și numărul participanților. Calculatorul MedTact afișează costul instruirii și precizează dacă deplasarea este inclusă. Puteți salva oferta în PDF pentru aprobare internă.</p>
-      <p>Vin la sediul firmei cu manechine și defibrilator de antrenament. Fiecare participant exersează, iar firma primește fișa de prezență și certificatele individuale verificabile online.</p>
-      <p><a href="#calculator"><img src="assets/flyer-medtact-buget-curs-v2.jpg" alt="Deschideți calculatorul MedTact și descărcați oferta pentru cursul echipei dumneavoastră." width="800" height="1000" loading="lazy" decoding="async" style="width:min(100%,520px);height:auto;"></a></p>
-      <a class="btn btn-primary" href="#calculator">Calculați oferta pentru echipa dumneavoastră</a>
-    </div>
-  </article>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Materiale de recapitulare după curs</h2>
-      <p>Participanții la cursurile MEDTACT găsesc suportul BLS-AED în format PDF și un test de recapitulare în rubrica <a href="cursanti.html">Materiale de curs</a>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <div class="verify-box">
-      <div>
-       <h3>Verificați un certificat MEDTACT</h3>
-      <p>Fiecare certificat are o serie unică. Introduceți seria și vedeți imediat dacă documentul este valabil.</p>
-      </div>
-      <a href="https://tuguidaniasi-wq.github.io/medtact-verify/" class="btn btn-outline-dark" target="_blank" rel="noopener">Verificați certificatul</a>
-    </div>
-  </div>
-</section>
-
-<section class="renew">
-  <div class="wrap renew-grid">
-    <div class="renew-clock" aria-hidden="true"><b>12</b><span>luni</span></div>
-    <div>
-      <h2>Vă anunț eu când expiră certificatele</h2>
-      <p>Certificatul MEDTACT e valabil 12 luni. Țin evidența fiecărei grupe și vă sun cu o lună înainte de expirare, ca să programăm reîmprospătarea înainte de un control SSM. Nu trebuie să țineți minte nimic.</p>
-      <p>Fiecare angajat își poate verifica oricând certificatul online și vede data până la care e valabil.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Curs de prim ajutor pentru angajați: întrebări frecvente</h2>
-    </div>
-    <div class="grid grid-3">
-      <div class="box" id="zona-cursuri"><h3>Unde se organizează cursul?</h3><p>Vin la sediul dumneavoastră în județele Iași, Botoșani, Neamț, Vaslui, Bacău și Suceava, inclusiv în localități din afara municipiilor reședință de județ.</p></div>
-      <div class="box"><h3>Cât durează cursul BLS-AED?</h3><p>Programul de 6 ore include exerciții practice de resuscitare, utilizarea defibrilatorului de antrenament și gestionarea urgențelor.</p></div>
-      <div class="box"><h3>Cât costă instruirea angajaților?</h3><p>Tariful depinde de numărul participanților. Folosiți calculatorul pentru o ofertă adaptată echipei.</p><a href="#calculator">Calculați prețul cursului</a></div>
-      <div class="box"><h3>Este necesară experiență medicală?</h3><p>Cursul de prim ajutor de bază este destinat și angajaților fără pregătire medicală.</p></div>
-      <div class="box"><h3>Ce documente primim?</h3><p>Fiecare participant primește un certificat de participare cu serie unică, verificabil online. Firma primește certificatele în format electronic, precum și o copie a fișei de prezență. Certificatul nu reprezintă o calificare profesională acreditată.</p></div>
-      <div class="box"><h3>Cum programăm un curs?</h3><p>Contactați MEDTACT pentru stabilirea datei, localității și numărului de participanți.</p><a href="contact.html?tip=firma">Solicitați o ofertă</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="cta-banner">
-  <div class="wrap">
-    <h2>Discutați despre cursul echipei dumneavoastră</h2>
-    <p>Estimați costul sau sunați pentru a discuta despre localitate, numărul de participanți și data cursului.</p>
-    <div class="btn-row"><a href="#calculator" class="btn btn-outline">Calculați prețul</a><a href="tel:0790383235" class="btn btn-outline">Sunați: 0790 383 235</a></div>
   </div>
 </section>
 
@@ -480,7 +351,9 @@
       <div class="section-head" style="margin-bottom:0;">
         <h2>Documentele pe care le primiți după curs</h2>
         <p>Fiecare participant primește un certificat de participare cu serie unică, verificabil online. Firma primește certificatele în format electronic și o copie a fișei de prezență.</p>
-        <a href="#calculator" class="btn btn-primary">Calculați oferta</a>
+        <p>Certificatul MEDTACT e valabil 12 luni. Țin evidența fiecărei grupe și vă sun cu o lună înainte de expirare, ca să programăm reîmprospătarea.</p>
+        <p><a href="https://tuguidaniasi-wq.github.io/medtact-verify/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Verificați un certificat</a></p>
+        <p><a href="cursanti.html" style="color:inherit;text-decoration:underline;">Materiale de recapitulare pentru cursanți</a></p>
       </div>
       <figure style="margin:0;max-width:380px;justify-self:center;width:100%;">
         <a href="assets/certificat-model-medtact.webp?v=3" target="_blank" rel="noopener" aria-label="Deschideți modelul de certificat la dimensiune mare (filă nouă)">
@@ -489,6 +362,28 @@
         <figcaption style="margin-top:12px;text-align:center;">Model demonstrativ. <a href="assets/certificat-model-medtact.webp?v=3" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Vedeți modelul mărit</a>.</figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<section aria-labelledby="intrebari-firme">
+  <div class="wrap">
+    <div class="section-head"><h2 id="intrebari-firme">Curs de prim ajutor pentru angajați: întrebări frecvente</h2></div>
+    <div class="firm-faq">
+      <details id="zona-cursuri" open><summary>Unde se organizează cursul?</summary><p>Vin la sediul dumneavoastră în județele Iași, Botoșani, Neamț, Vaslui, Bacău și Suceava, inclusiv în localități din afara municipiilor reședință de județ.</p></details>
+      <details><summary>Cât durează cursul BLS-AED?</summary><p>Programul de 6 ore include exerciții practice de resuscitare, utilizarea defibrilatorului de antrenament și gestionarea urgențelor.</p></details>
+      <details><summary>Este necesară experiență medicală?</summary><p>Cursul de prim ajutor de bază este destinat și angajaților fără pregătire medicală.</p></details>
+      <details id="pregatirea-salii"><summary>Ce spațiu pregătim la sediu?</summary><p>Nu aveți nevoie de o sală specială. O sală de ședințe poate fi suficientă dacă scaunele se pot muta și rămâne loc liber pe podea pentru exerciții. Lăsați căile de acces libere și alegeți, pe cât posibil, o sală în care echipa poate lucra fără întreruperi.</p><p>Spuneți-mi câte persoane vor participa și dacă lucrează în ture. Stabilim împreună dimensiunea grupelor și programul. MedTact aduce manechinele și defibrilatorul de antrenament.</p></details>
+      <details><summary>Ce documente primim?</summary><p>Fiecare participant primește un certificat de participare cu serie unică, verificabil online. Firma primește certificatele în format electronic, precum și o copie a fișei de prezență. Certificatul nu reprezintă o calificare profesională acreditată.</p></details>
+      <details><summary>Cum programăm un curs?</summary><p>Contactați MEDTACT pentru stabilirea datei, localității și numărului de participanți.</p><a href="contact.html?tip=firma">Solicitați o ofertă</a></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="wrap">
+    <h2>Discutați despre cursul echipei dumneavoastră</h2>
+    <p>Estimați costul sau sunați pentru a discuta despre localitate, numărul de participanți și data cursului.</p>
+    <div class="btn-row"><a href="#calculator" class="btn btn-outline">Calculați prețul</a><a href="tel:0790383235" class="btn btn-outline">Sunați: 0790 383 235</a></div>
   </div>
 </section>
 </main>
@@ -541,7 +436,7 @@
 </nav>
 <dialog class="lightbox" aria-label="Fotografie mărită"><button class="lightbox-close" aria-label="Închide">×</button><img alt=""><p></p></dialog>
 <script src="assets/main.js?v=20"></script>
-<script src="assets/conversie.js?v=21"></script>
+<script src="assets/conversie.js?v=23"></script>
 <script data-goatcounter="https://medtact.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

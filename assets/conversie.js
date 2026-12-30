@@ -274,7 +274,8 @@
     var root = $("[data-calc]"); if (!root) return;
     var range = $("#calc-n-range", root), num = $("#calc-n", root), out = {
       total: $("[data-out=total]", root), pp: $("[data-out=pp]", root), tier: $("[data-out=tier]", root),
-      hint: $("[data-out=hint]", root), unit: $("[data-out=unit]", root), transport: $("[data-out=transport]", root)
+      hint: $("[data-out=hint]", root), unit: $("[data-out=unit]", root), transport: $("[data-out=transport]", root),
+      curs: $("[data-out=curs]", root), prag: $("[data-out=prag]", root)
     };
     var marker = $(".calc-marker", root), form = $("#calc-form", root), locInput = $("#calc-loc", root);
     function curs() { var r = $("input[name=curs]:checked", root); return CURSURI[r ? r.value : "angajati"]; }
@@ -293,7 +294,21 @@
       out.hint.textContent = !next ? "Ați ajuns la cel mai mic preț de " + c.unit + "."
         : lipsa <= 3 ? "Cu încă " + lipsa + " " + (lipsa === 1 ? c.unit : PL[c.unit]) + " intrați la " + next[2] + " lei de " + c.unit + "."
         : "De la " + next[0] + (next[0] >= 20 ? " de " : " ") + PL[c.unit] + ", prețul scade la " + next[2] + " lei de " + c.unit + ".";
-      if (out.transport && locInput) out.transport.textContent = explicatieDeplasare(locInput.value);
+      if (out.curs) out.curs.textContent = c.nume + ", " + c.durata;
+      // Pragul următor costă mai puțin în total: o spunem și lăsăm un buton care schimbă numărul.
+      var gNext = next ? pretGrupa(c, next[0]) : null;
+      var maiIeftin = !!gNext && gNext.total < g.total;
+      if (out.prag) {
+        out.prag.hidden = !maiIeftin;
+        if (maiIeftin) {
+          var de = next[0] >= 20 ? " de " : " ";
+          out.hint.textContent = "Cu " + next[0] + de + PL[c.unit] + " plătiți " + lei(gNext.total) + ", mai puțin decât acum.";
+          out.prag.textContent = "Calculați pentru " + next[0] + de + PL[c.unit];
+          out.prag.dataset.n = next[0];
+        }
+      }
+      if (out.transport && locInput) out.transport.textContent = locInput.value.trim() ? explicatieDeplasare(locInput.value)
+        : "În municipiul Iași, deplasarea este inclusă. În alte localități, costul se confirmă separat.";
       var pct = Math.min(k, 30) / 30 * 100;
       if (marker) marker.style.left = pct + "%";
       if (+range.value !== Math.min(k, 30)) range.value = Math.min(k, 30);
@@ -306,6 +321,7 @@
     if (qs.get("f")) $("#calc-firma", root).value = qs.get("f");
     if (qs.get("p")) $("#calc-pers", root).value = qs.get("p");
     if (qs.get("c") && $('input[name=curs][value="' + qs.get("c").replace(/[^a-z]/g, "") + '"]', root)) $('input[name=curs][value="' + qs.get("c").replace(/[^a-z]/g, "") + '"]', root).checked = true;
+    if (out.prag) out.prag.addEventListener("click", function () { num.value = out.prag.dataset.n; calc(); num.focus({ preventScroll: true }); ev("calculator-prag"); });
     range.addEventListener("input", function () { num.value = range.value; calc(); });
     num.addEventListener("input", calc);
     $$("input[name=curs]", root).forEach(function (r) { r.addEventListener("change", calc); });
