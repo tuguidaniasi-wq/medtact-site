@@ -202,6 +202,24 @@
     }).catch(function () {});
   })();
 
+  /* ---------- Cifre pe localități (localitati.html), din același registru ---------- */
+  (function () {
+    var box = $("[data-live-loc]"); if (!box) return;
+    var LUNI = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
+    fetch(CFG.certificate, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("Registrul nu a răspuns"); return r.json(); }).then(function (db) {
+      if (!Array.isArray(db)) return;
+      $$("[data-loc]", box).forEach(function (tr) {
+        var ale = db.filter(function (c) { return c.loc === tr.dataset.loc && /^\d{2}\.\d{2}\.\d{4}$/.test(c.data); });
+        if (!ale.length) return;
+        var zile = {}; ale.forEach(function (c) { zile[c.data.split(".").reverse().join("-")] = 1; });
+        var ord = Object.keys(zile).sort(), u = ord[ord.length - 1].split("-");
+        $("[data-loc-zile]", tr).textContent = ord.length;
+        $("[data-loc-n]", tr).textContent = ale.length;
+        $("[data-loc-ultim]", tr).textContent = (+u[2]) + " " + LUNI[+u[1] - 1] + " " + u[0];
+      });
+    }).catch(function () {});
+  })();
+
   /* ---------- Bandă rapidă de pe prima pagină ---------- */
   $$("form[data-qq]").forEach(function (f) {
     f.addEventListener("submit", function (e) {

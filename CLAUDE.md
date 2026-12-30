@@ -22,6 +22,7 @@ de obicei în 1-2 minute. Dan nu e programator: explică în română, simplu, f
 | `index.html` | Prima pagină: metronom RCP, cifre reale din registru, bandă spre calculator, galerie |
 | `cursuri.html` | Cele 3 cursuri pentru firme cu prețuri și date structurate Course |
 | `firme.html` | Calculator de preț (instructaj angajați, echipe mobile, BLS-AED complet) cu ofertă PDF, reînnoirea certificatelor, material PDF Iașisting |
+| `localitati.html` | Localitățile în care s-au ținut cursuri, cu cifre din registru; rând nou în tabel la o localitate nouă |
 | `parteneri.html` | Program pentru consultanți SSM, comision 5%, formular de înscriere |
 | `control-itm.html` | Test de 8 întrebări pentru angajatori (Legea 319/2006, art. 10), scor, lipsuri, raport pe email (FormSubmit `_autoresponse`) |
 | `recomanda.html` | Absolvenții recomandă o firmă; recompensa: reîmprospătare gratuită dacă firma face cursul |
