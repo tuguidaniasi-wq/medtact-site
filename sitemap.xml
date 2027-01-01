@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://medtact.ro/sfaturi.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -113,6 +113,11 @@
   <url>
     <loc>https://medtact.ro/criza-astm-prim-ajutor.html</loc>
     <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://medtact.ro/durere-piept-prim-ajutor.html</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
